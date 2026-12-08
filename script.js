@@ -4,7 +4,7 @@ const CONFIG = {
   verified: true,
   verifiedUrl: "",
   bio: "Creator · Designer · Developer. Chào mừng đến với không gian của mình.",
-  status: "Online",
+  status: "Đang Hoạt Động",
   timezone: "Asia/Ho_Chi_Minh",
   song: "Đang tải nhạc từ GitHub...",
   defaultVolume: 0.5,
