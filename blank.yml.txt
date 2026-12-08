@@ -1,0 +1,6 @@
+on: [workflow_dispatch]
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -L "LinkBio Chính.zip" -o a.zip && unzip -o a.zip -d ./out
