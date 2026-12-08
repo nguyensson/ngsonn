@@ -3,7 +3,7 @@ const CONFIG = {
   nameColor: "linear-gradient(90deg, #ff2d55, #8b5cf6, #00c6ff)",
   verified: true,
   verifiedUrl: "",
-  bio: "Creator · Designer · Developer. Chào mừng đến với không gian của mình.",
+  bio: "​Gặp được nhau đã là duyên, giữ được nhau mới là thương.",
   status: "Đang Hoạt Động",
   timezone: "Asia/Ho_Chi_Minh",
   song: "Đang tải nhạc từ GitHub...",
