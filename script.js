@@ -54,7 +54,7 @@ const CONFIG = {
     sectionTitle: "THÔNG TIN NGÂN HÀNG",
     sectionDesc: "Chạm Để Sao Chép STK Hoặc Quét Mã CK",
     defaultNote: "CHUYEN KHOAN NNGUYEN NGOC SON",
-    autoVietQR: true, // Tự sinh mã QR theo bankCode + accountNumber + accountName + note nếu qrUrl trống
+    autoVietQR: true,
     accounts: [
       {
         bank: "Techcombank",
@@ -92,52 +92,75 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} }
 };
-const iconHTML = i => (i && /[\/.]/.test(i)) ? `<img src="${i}" alt="" loading="lazy">` : (ICONS[i] || ICONS.web);
+const iconHTML = i => (i && /[\/.]/.test(i)) ? `<img src="${i}" alt="" loading="lazy" decoding="async">` : (ICONS[i] || ICONS.web);
 
 function injectStyles() {
   if ($("#kaysInjectedStyle")) return;
   const st = document.createElement("style");
   st.id = "kaysInjectedStyle";
   st.textContent = `
+    html, body {
+      scroll-behavior: auto;
+      overscroll-behavior-y: none;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body, .kays-pay-card, .link, .dock {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeSpeed;
+    }
+    #bg, #sakuraCanvas, .tilt, .mag, .link, .dock {
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+    .tilt {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
     .verified-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       vertical-align: middle;
       flex-shrink: 0;
-      animation: verifiedPulse 2.4s ease-in-out infinite;
+      animation: verifiedPulse 2.6s ease-in-out infinite;
     }
     .verified-badge svg { display: block; width: 20px; height: 20px; }
     @keyframes verifiedPulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(29, 155, 240, 0)); }
-      50% { transform: scale(1.08); filter: drop-shadow(0 0 6px rgba(29, 155, 240, 0.7)); }
+      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(0, 0, 0); }
     }
 
-    /* Tên bài hát đưa tới đưa lui */
     .kays-marquee {
       overflow: hidden !important;
       white-space: nowrap !important;
       text-overflow: clip !important;
       position: relative;
       display: block;
+      contain: strict;
+      height: 1.35em;
     }
     .kays-marquee-inner {
       display: inline-block;
+      transform: translate3d(0, 0, 0);
       will-change: transform;
+      backface-visibility: hidden;
     }
     .kays-marquee-inner.pingpong {
-      animation: kaysPingPong var(--mq-dur, 8s) ease-in-out infinite alternate;
+      animation: kaysPingPong var(--mq-dur, 8s) linear infinite alternate;
     }
     @keyframes kaysPingPong {
-      0%, 15% { transform: translateX(0); }
-      85%, 100% { transform: translateX(calc(-1 * var(--mq-shift, 0px))); }
+      0%, 12% { transform: translate3d(0, 0, 0); }
+      88%, 100% { transform: translate3d(calc(-1 * var(--mq-shift, 0px)), 0, 0); }
     }
 
-    /* Nút lùi / qua bài đặt 2 bên nút play */
     .kays-nav-btn {
       width: 28px;
       height: 28px;
@@ -152,10 +175,10 @@ function injectStyles() {
       padding: 0;
       flex: 0 0 auto;
       vertical-align: middle;
-      transition: transform 0.14s ease, background 0.14s ease;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.1s ease;
     }
     .kays-nav-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.9) translate3d(0, 0, 0);
       background: rgba(255, 255, 255, 0.3);
     }
     .kays-nav-btn svg {
@@ -164,7 +187,6 @@ function injectStyles() {
       fill: currentColor;
     }
 
-    /* Hàng dưới gồm thanh tua + cụm âm lượng đẹp mắt, tách biệt */
     .kays-media-subrow {
       display: flex;
       align-items: center;
@@ -207,7 +229,6 @@ function injectStyles() {
       height: 11px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
       cursor: pointer;
     }
     .kays-seek-inp::-moz-range-thumb {
@@ -216,21 +237,17 @@ function injectStyles() {
       border: none;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
       cursor: pointer;
     }
 
-    /* Cụm âm lượng kính mờ đẹp */
     .kays-vol-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(24, 24, 34, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       flex: 0 0 auto;
     }
     .kays-mute-btn {
@@ -271,7 +288,6 @@ function injectStyles() {
       height: 11px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 0 8px rgba(139, 92, 246, 0.85);
       cursor: pointer;
     }
     .kays-vol-pill input[type="range"]#vol::-moz-range-thumb {
@@ -280,7 +296,6 @@ function injectStyles() {
       border: none;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 0 8px rgba(139, 92, 246, 0.85);
       cursor: pointer;
     }
     .kays-vol-pct {
@@ -293,13 +308,13 @@ function injectStyles() {
       flex: 0 0 auto;
     }
 
-    /* Giao diện chuyển khoản CK & STK + QR */
     .kays-pay-wrap {
       width: 100%;
       margin-top: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      contain: layout style;
     }
     .kays-pay-head {
       display: flex;
@@ -327,19 +342,17 @@ function injectStyles() {
       position: relative;
       border-radius: 16px;
       padding: 13px 14px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(20, 20, 30, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
       gap: 9px;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.1s ease, background 0.1s ease;
     }
     .kays-pay-card:hover {
-      transform: translateY(-2px);
-      border-color: color-mix(in srgb, var(--pc, #8b5cf6) 65%, rgba(255, 255, 255, 0.35));
-      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-2px) translate3d(0, 0, 0);
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(28, 28, 42, 0.82);
     }
     .kays-pay-top {
       display: flex;
@@ -389,7 +402,7 @@ function injectStyles() {
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
     }
     .kays-pay-btn:hover {
       background: rgba(255, 255, 255, 0.2);
@@ -465,11 +478,10 @@ function injectStyles() {
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: #ffffff;
       padding: 4px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      transition: transform 0.16s ease;
+      transition: transform 0.1s ease;
     }
     .kays-pay-qr-box:hover .kays-pay-qr-thumb {
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
     .kays-pay-qr-thumb img {
       width: 100%;
@@ -485,7 +497,6 @@ function injectStyles() {
       letter-spacing: 0.2px;
     }
 
-    /* Modal xem QR phóng to */
     .kays-qr-modal {
       position: fixed;
       inset: 0;
@@ -494,9 +505,7 @@ function injectStyles() {
       align-items: center;
       justify-content: center;
       padding: 18px;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.78);
     }
     .kays-qr-modal.open {
       display: flex;
@@ -506,7 +515,7 @@ function injectStyles() {
       max-width: 320px;
       border-radius: 20px;
       padding: 18px;
-      background: rgba(24, 24, 34, 0.94);
+      background: rgba(24, 24, 34, 0.98);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #fff;
       text-align: center;
@@ -645,6 +654,7 @@ function renderPayment() {
   `;
 
   const listEl = $("#kaysPayList", wrap);
+  const frag = document.createDocumentFragment();
 
   pay.accounts.forEach(acc => {
     const bank = acc.bank || "Ngân hàng";
@@ -690,14 +700,14 @@ function renderPayment() {
         ${qrUrl ? `
         <div class="kays-pay-qr-box" title="Chạm để phóng to mã QR">
           <div class="kays-pay-qr-thumb">
-            <img src="${qrUrl}" alt="Mã QR ${bank}" loading="lazy">
+            <img src="${qrUrl}" alt="Mã QR ${bank}" loading="lazy" decoding="async">
           </div>
           <span class="kays-pay-qr-cap">Mã QR</span>
         </div>` : ""}
       </div>
     `;
 
-    listEl.appendChild(card);
+    frag.appendChild(card);
 
     const flashBtn = (btn, labelDone = "Đã chép") => {
       if (!btn) return;
@@ -748,11 +758,13 @@ function renderPayment() {
     if (qrBtn) qrBtn.onclick = openQr;
     if (qrBox) qrBox.onclick = openQr;
   });
+
+  listEl.appendChild(frag);
 }
 
 function render() {
   injectStyles();
-  document.title = `${CONFIG.name} | Nguyễn Ngọc Sơn`
+  document.title = `${CONFIG.name} | Nguyễn Ngọc Sơn`;
 
   const badge = CONFIG.verified === false
     ? ""
@@ -777,7 +789,7 @@ function render() {
   }
 
   const root = document.documentElement.style;
-  root.setProperty("--blur", CONFIG.bg.blur + "px");
+  root.setProperty("--blur", (isLowEnd ? Math.min(CONFIG.bg.blur, 2) : CONFIG.bg.blur) + "px");
   root.setProperty("--ov", CONFIG.bg.overlay);
 
   $("#socials").innerHTML = CONFIG.socials.map(s =>
@@ -815,7 +827,7 @@ function updateMarquee(text) {
     const textW = inner.scrollWidth || 0;
     const overflow = textW - boxW;
     if (overflow > 6) {
-      const dur = Math.max(4.5, Math.min(14, overflow / 24));
+      const dur = Math.max(4.5, Math.min(14, overflow / 28));
       inner.style.setProperty("--mq-shift", `${overflow + 10}px`);
       inner.style.setProperty("--mq-dur", `${dur.toFixed(1)}s`);
       inner.classList.add("pingpong");
@@ -834,8 +846,19 @@ function theme() {
 function clock() {
   const tf = new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: CONFIG.timezone });
   const df = new Intl.DateTimeFormat("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric", timeZone: CONFIG.timezone });
-  const tick = () => { const d = new Date(); $("#clock").textContent = tf.format(d); $("#date").textContent = df.format(d); };
-  tick(); setInterval(tick, 1000);
+  const clockEl = $("#clock");
+  const dateEl = $("#date");
+  let lastSec = -1;
+  const tick = () => {
+    const d = new Date();
+    const s = d.getSeconds();
+    if (s === lastSec) return;
+    lastSec = s;
+    if (clockEl) clockEl.textContent = tf.format(d);
+    if (dateEl) dateEl.textContent = df.format(d);
+  };
+  tick();
+  setInterval(tick, 250);
 }
 
 function accent() {
@@ -843,8 +866,8 @@ function accent() {
   img.onload = () => {
     try {
       const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
-      c.width = c.height = 24; x.drawImage(img, 0, 0, 24, 24);
-      const d = x.getImageData(0, 0, 24, 24).data;
+      c.width = c.height = 12; x.drawImage(img, 0, 0, 12, 12);
+      const d = x.getImageData(0, 0, 12, 12).data;
       let r = 0, g = 0, b = 0, w = 0;
       for (let i = 0; i < d.length; i += 4) {
         const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
@@ -997,14 +1020,16 @@ function music() {
     }
   };
 
+  let lastPct = -1;
   const setVol = v => {
     const c = Math.max(0, Math.min(1, v));
     a.volume = c;
     if (c > 0.01) lastNonZeroVol = c;
     const pct = Math.round(c * 100);
+    if (pct === lastPct) return;
+    lastPct = pct;
     if (vol) {
       vol.value = c;
-      vol.style.setProperty("--v", pct + "%");
       vol.style.background = `linear-gradient(90deg, #ff2d55 0%, #8b5cf6 ${pct * 0.6}%, #00c6ff ${pct}%, rgba(255,255,255,0.24) ${pct}%)`;
     }
     if (volPct) volPct.textContent = pct + "%";
@@ -1015,8 +1040,8 @@ function music() {
   setVol(isNaN(v0) ? CONFIG.defaultVolume : v0);
 
   if (vol) {
-    vol.addEventListener("input", () => setVol(+vol.value));
-    vol.addEventListener("change", () => setVol(+vol.value));
+    vol.addEventListener("input", () => setVol(+vol.value), { passive: true });
+    vol.addEventListener("change", () => setVol(+vol.value), { passive: true });
   }
   if (muteBtn) {
     muteBtn.onclick = () => {
@@ -1035,14 +1060,19 @@ function music() {
   let history = [];
   let histPos = -1;
   let seeking = false;
+  let lastSeekPct = -1;
 
   const paintSeek = pct => {
     if (!seekInp) return;
     const c = Math.max(0, Math.min(100, pct || 0));
-    seekInp.style.background = `linear-gradient(90deg, #ff2d55 0%, #8b5cf6 ${c * 0.6}%, #00c6ff ${c}%, rgba(255,255,255,0.26) ${c}%)`;
+    const rounded = Math.round(c * 2) / 2;
+    if (rounded === lastSeekPct) return;
+    lastSeekPct = rounded;
+    seekInp.style.background = `linear-gradient(90deg, #ff2d55 0%, #8b5cf6 ${rounded * 0.6}%, #00c6ff ${rounded}%, rgba(255,255,255,0.26) ${rounded}%)`;
   };
 
   const resetSeek = () => {
+    lastSeekPct = -1;
     if (seekInp) {
       seekInp.value = 0;
       paintSeek(0);
@@ -1128,13 +1158,13 @@ function music() {
       if (isFinite(a.duration) && a.duration > 0 && curTxt) {
         curTxt.textContent = fmtTime((pct / 100) * a.duration);
       }
-    });
+    }, { passive: true });
     seekInp.addEventListener("change", () => {
       if (isFinite(a.duration) && a.duration > 0) {
         a.currentTime = (+seekInp.value / 100) * a.duration;
       }
       seeking = false;
-    });
+    }, { passive: true });
   }
 
   a.onloadedmetadata = () => {
@@ -1189,83 +1219,88 @@ function particles() {
     cv = document.createElement("canvas");
     cv.id = "sakuraCanvas";
     cv.style.cssText =
-      "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;will-change:transform";
+      "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;transform:translate3d(0,0,0);will-change:transform";
     document.body.appendChild(cv);
   }
   const oldFx = $("#fx");
   if (oldFx) oldFx.style.display = "none";
 
-  const ctx = cv.getContext("2d", { alpha: true });
-  let W = 0, H = 0, petals = [], dpr = 1, run = true, rafId = 0;
+  const ctx = cv.getContext("2d", { alpha: true, desynchronized: true });
+  let W = 0, H = 0, petals = [], dpr = 1, run = true, rafId = 0, prevTs = 0;
   let wind = 0;
   const speedMul = Math.min(3.5, Math.max(0.5, CONFIG.sakuraSpeed || 2.2));
   const colors = ["#ffc2d9", "#ffb3cf", "#ffa1c4", "#ffd6e5"];
 
+  const sprites = colors.map(col => {
+    const sc = document.createElement("canvas");
+    sc.width = sc.height = 40;
+    const sctx = sc.getContext("2d");
+    const r = 12;
+    sctx.translate(20, 20);
+    sctx.beginPath();
+    sctx.moveTo(0, -r * 0.9);
+    sctx.bezierCurveTo(r * 0.85, -r * 0.85, r * 1.05, r * 0.15, 0, r * 0.95);
+    sctx.bezierCurveTo(-r * 1.05, r * 0.15, -r * 0.85, -r * 0.85, 0, -r * 0.9);
+    sctx.closePath();
+    sctx.fillStyle = col;
+    sctx.fill();
+    sctx.beginPath();
+    sctx.moveTo(0, -r * 0.88);
+    sctx.lineTo(0, -r * 0.52);
+    sctx.strokeStyle = "rgba(255,255,255,0.65)";
+    sctx.lineWidth = 1;
+    sctx.stroke();
+    return sc;
+  });
+
   const makePetal = (randomY = true) => ({
     x: Math.random() * (W + 80) - 40,
     y: randomY ? Math.random() * H : -24 - Math.random() * 50,
-    s: Math.random() * 6 + 7.5,
+    scale: (Math.random() * 0.42 + 0.6) * (0.72 + Math.random() * 0.36),
     z: Math.random() * 0.7 + 0.4,
-    vy: (Math.random() * 1.1 + 1.2) * speedMul,
+    vy: (Math.random() * 1.1 + 1.2) * speedMul * 60,
     swayAmp: Math.random() * 0.9 + 0.5,
-    swaySpd: (Math.random() * 0.022 + 0.015) * Math.min(speedMul, 2.2),
+    swaySpd: (Math.random() * 0.022 + 0.015) * Math.min(speedMul, 2.2) * 60,
     phase: Math.random() * 6.2832,
     angle: Math.random() * 6.2832,
-    spin: (Math.random() - 0.5) * 0.036 * Math.min(speedMul, 2.2),
+    spin: (Math.random() - 0.5) * 0.036 * Math.min(speedMul, 2.2) * 60,
     flipPhase: Math.random() * 6.2832,
-    flipSpd: (Math.random() * 0.035 + 0.02) * Math.min(speedMul, 2.2),
-    fill: colors[(Math.random() * colors.length) | 0],
+    flipSpd: (Math.random() * 0.035 + 0.02) * Math.min(speedMul, 2.2) * 60,
+    spr: sprites[(Math.random() * sprites.length) | 0],
     alpha: 0.55 + Math.random() * 0.35
   });
 
   const sizeCanvas = () => {
-    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    dpr = Math.min(devicePixelRatio || 1, isLowEnd ? 1.2 : 1.5);
     W = window.innerWidth || document.documentElement.clientWidth || 390;
     H = window.innerHeight || document.documentElement.clientHeight || 844;
     cv.width = Math.max(1, Math.floor(W * dpr));
     cv.height = Math.max(1, Math.floor(H * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const maxCount = W < 700 ? 32 : 48;
+    const maxCount = W < 700 ? (isLowEnd ? 18 : 26) : (isLowEnd ? 24 : 38);
     const count = Math.min(CONFIG.particles || 45, maxCount);
     petals = Array.from({ length: count }, () => makePetal(true));
   };
 
   const drawPetal = p => {
-    const scaleX = Math.max(0.3, Math.abs(Math.cos(p.flipPhase)));
-    const r = p.s * (0.72 + p.z * 0.4);
-
+    const scaleX = Math.max(0.3, Math.abs(Math.cos(p.flipPhase))) * p.scale;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.angle);
-    ctx.scale(scaleX, 1);
+    ctx.scale(scaleX, p.scale);
     ctx.globalAlpha = p.alpha;
-
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 0.9);
-    ctx.bezierCurveTo(r * 0.85, -r * 0.85, r * 1.05, r * 0.15, 0, r * 0.95);
-    ctx.bezierCurveTo(-r * 1.05, r * 0.15, -r * 0.85, -r * 0.85, 0, -r * 0.9);
-    ctx.closePath();
-
-    ctx.fillStyle = p.fill;
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 0.88);
-    ctx.lineTo(0, -r * 0.52);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
+    ctx.drawImage(p.spr, -20, -20);
     ctx.restore();
   };
 
   const onMove = e => {
-    wind = ((e.clientX / (W || 1)) - 0.5) * 0.8;
+    wind = ((e.clientX / (W || 1)) - 0.5) * 44;
   };
   const onResize = () => sizeCanvas();
   const onVis = () => {
     run = !document.hidden;
     cancelAnimationFrame(rafId);
+    prevTs = 0;
     if (run && !reduce) rafId = requestAnimationFrame(loop);
   };
 
@@ -1273,17 +1308,20 @@ function particles() {
   addEventListener("resize", onResize, { passive: true });
   document.addEventListener("visibilitychange", onVis);
 
-  const loop = () => {
+  const loop = ts => {
     if (!run) return;
-    ctx.clearRect(0, 0, W, H);
+    if (!prevTs) prevTs = ts;
+    const dt = Math.min((ts - prevTs) / 1000, 0.04);
+    prevTs = ts;
 
+    ctx.clearRect(0, 0, W, H);
     for (let i = 0; i < petals.length; i++) {
       const p = petals[i];
-      p.phase += p.swaySpd;
-      p.flipPhase += p.flipSpd;
-      p.angle += p.spin;
-      p.y += p.vy * (0.72 + p.z * 0.45);
-      p.x += Math.sin(p.phase) * p.swayAmp * p.z + wind * p.z;
+      p.phase += p.swaySpd * dt;
+      p.flipPhase += p.flipSpd * dt;
+      p.angle += p.spin * dt;
+      p.y += p.vy * (0.72 + p.z * 0.45) * dt;
+      p.x += (Math.sin(p.phase) * p.swayAmp * p.z * 60 + wind * p.z) * dt;
 
       if (p.y > H + 28 || p.x < -70 || p.x > W + 70) {
         petals[i] = makePetal(false);
@@ -1296,7 +1334,7 @@ function particles() {
 
   sizeCanvas();
   if (reduce) {
-    petals.slice(0, 12).forEach(drawPetal);
+    petals.slice(0, 10).forEach(drawPetal);
   } else {
     rafId = requestAnimationFrame(loop);
   }
@@ -1308,7 +1346,7 @@ function interactions() {
 
   const flush = () => {
     dirty = false;
-    if (bg) bg.style.transform = `translate3d(${ox.toFixed(1)}px,${(oy - sy * 0.04).toFixed(1)}px,0) scale(1.02)`;
+    if (bg) bg.style.transform = `translate3d(${ox.toFixed(1)}px,${(oy - sy * 0.03).toFixed(1)}px,0) scale(1.015)`;
     if (lightEl) {
       lightEl.style.setProperty("--lx", lx + "px");
       lightEl.style.setProperty("--ly", ly + "px");
@@ -1320,8 +1358,8 @@ function interactions() {
 
   addEventListener("pointermove", e => {
     lx = e.clientX; ly = e.clientY;
-    ox = (0.5 - e.clientX / (innerWidth || 1)) * 20;
-    oy = (0.5 - e.clientY / (innerHeight || 1)) * 20;
+    ox = (0.5 - e.clientX / (innerWidth || 1)) * 14;
+    oy = (0.5 - e.clientY / (innerHeight || 1)) * 14;
     schedule();
   }, { passive: true });
 
@@ -1329,85 +1367,88 @@ function interactions() {
 
   addEventListener("deviceorientation", e => {
     if (e.gamma == null) return;
-    ox = Math.max(-1, Math.min(1, e.gamma / 30)) * -16;
-    oy = Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * -16;
+    ox = Math.max(-1, Math.min(1, e.gamma / 30)) * -12;
+    oy = Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * -12;
     schedule();
   }, { passive: true });
 
-  $$(".tilt").forEach(el => {
-    let tRaf = 0;
-    el.addEventListener("pointermove", e => {
-      if (tRaf) return;
-      tRaf = requestAnimationFrame(() => {
-        tRaf = 0;
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / (r.width || 1);
-        const y = (e.clientY - r.top) / (r.height || 1);
-        el.style.setProperty("--px", (x * 100).toFixed(1) + "%");
-        el.style.setProperty("--py", (y * 100).toFixed(1) + "%");
-        if (e.pointerType === "mouse") {
-          const k = el.classList.contains("card") ? 5 : 7;
-          el.style.setProperty("--rx", ((0.5 - y) * k).toFixed(2) + "deg");
-          el.style.setProperty("--ry", ((x - 0.5) * k * 1.4).toFixed(2) + "deg");
-        }
-      });
-    }, { passive: true });
-    el.addEventListener("pointerleave", () => {
-      el.style.setProperty("--rx", "0deg");
-      el.style.setProperty("--ry", "0deg");
-    });
-  });
-
-  if (fine) $$(".mag").forEach(el => {
-    el.addEventListener("pointermove", e => {
-      const r = el.getBoundingClientRect();
-      el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.35).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1)}px) scale(1.08)`;
-    }, { passive: true });
-    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-  });
-
   if (fine) {
+    $$(".tilt").forEach(el => {
+      let tRaf = 0, rect = null;
+      el.addEventListener("pointerenter", () => { rect = el.getBoundingClientRect(); }, { passive: true });
+      el.addEventListener("pointermove", e => {
+        if (tRaf) return;
+        const cx = e.clientX, cy = e.clientY;
+        tRaf = requestAnimationFrame(() => {
+          tRaf = 0;
+          const r = rect || el.getBoundingClientRect();
+          const x = (cx - r.left) / (r.width || 1);
+          const y = (cy - r.top) / (r.height || 1);
+          el.style.setProperty("--px", (x * 100).toFixed(1) + "%");
+          el.style.setProperty("--py", (y * 100).toFixed(1) + "%");
+          const k = el.classList.contains("card") ? 4 : 5.5;
+          el.style.setProperty("--rx", ((0.5 - y) * k).toFixed(2) + "deg");
+          el.style.setProperty("--ry", ((x - 0.5) * k * 1.25).toFixed(2) + "deg");
+        });
+      }, { passive: true });
+      el.addEventListener("pointerleave", () => {
+        rect = null;
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      }, { passive: true });
+    });
+
+    $$(".mag").forEach(el => {
+      let mRaf = 0, rect = null;
+      el.addEventListener("pointerenter", () => { rect = el.getBoundingClientRect(); }, { passive: true });
+      el.addEventListener("pointermove", e => {
+        if (mRaf) return;
+        const cx = e.clientX, cy = e.clientY;
+        mRaf = requestAnimationFrame(() => {
+          mRaf = 0;
+          const r = rect || el.getBoundingClientRect();
+          el.style.transform = `translate3d(${((cx - r.left - r.width / 2) * 0.28).toFixed(1)}px,${((cy - r.top - r.height / 2) * 0.28).toFixed(1)}px,0) scale(1.05)`;
+        });
+      }, { passive: true });
+      el.addEventListener("pointerleave", () => { rect = null; el.style.transform = ""; }, { passive: true });
+    });
+
     const c = $("#cur"), d = $("#curDot");
-    let x = 0, y = 0, tx = 0, ty = 0;
+    let x = 0, y = 0, tx = 0, ty = 0, cRaf = 0;
     if (c && d) {
+      const stepCursor = () => {
+        x += (tx - x) * 0.34;
+        y += (ty - y) * 0.34;
+        c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+        if (Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1) {
+          cRaf = requestAnimationFrame(stepCursor);
+        } else {
+          cRaf = 0;
+        }
+      };
       addEventListener("pointermove", e => {
         tx = e.clientX; ty = e.clientY;
         d.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+        if (!cRaf) cRaf = requestAnimationFrame(stepCursor);
       }, { passive: true });
-      (function f() {
-        x += (tx - x) * 0.2; y += (ty - y) * 0.2;
-        c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-        requestAnimationFrame(f);
-      })();
       document.addEventListener("pointerover", e => c.classList.toggle("hv", !!e.target.closest("a,button,input")), { passive: true });
     }
   }
 
-  addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse") return;
-    const r = document.createElement("span");
-    r.className = "rip";
-    r.style.left = e.clientX + "px";
-    r.style.top = e.clientY + "px";
-    document.body.appendChild(r);
-    setTimeout(() => r.remove(), 650);
-    if (navigator.vibrate && e.target.closest("a,button")) navigator.vibrate(8);
-  }, { passive: true });
-
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) {
       const t = en.target; t.classList.add("in"); io.unobserve(t);
-      setTimeout(() => { t.style.transitionDelay = ""; }, 1200);
+      setTimeout(() => { t.style.transitionDelay = ""; }, 700);
     }
-  }), { threshold: 0.12 });
-  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = Math.min(i, 8) * 80 + "ms"; io.observe(el); });
+  }), { threshold: 0.06 });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = Math.min(i, 5) * 45 + "ms"; io.observe(el); });
 }
 
 render(); theme(); clock(); accent(); music(); particles(); interactions();
-const hide = () => { const ld = $("#loader"); if (ld) setTimeout(() => ld.classList.add("off"), 600); };
+const hide = () => { const ld = $("#loader"); if (ld) setTimeout(() => ld.classList.add("off"), 300); };
 const bgi = $("#bgImg");
 if (bgi) {
-  (bgi.complete ? hide : () => { bgi.onload = bgi.onerror = hide; setTimeout(hide, 3500); })();
+  (bgi.complete ? hide : () => { bgi.onload = bgi.onerror = hide; setTimeout(hide, 2000); })();
 } else {
   hide();
 }
