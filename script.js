@@ -50,8 +50,8 @@ const CONFIG = {
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
       },
       {
-        title: "Bài 8 - Nhạc Sàn Quẩy",
-        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
+        title: "Tìm Em (ctri Remix) - Hngle, Bảo Anh | Anh Hãy Thôi Chờ Em Đi Anh Nhé Đôi Mình Đã Xa Remix TikTok",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/timem.mp3"
       },
       {
         title: "Hoa Phận Ái Lưu Drill (JEAK DRILL) - Thiên An | Người Ta Thiếu Nữ Lá Ngọc Cành Vàng",
