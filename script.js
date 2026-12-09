@@ -22,8 +22,8 @@ const CONFIG = {
     folder: "Assets/music",
     tracks: [
       {
-        title: "Thương Nhau Đến Thế – GIA HUY (Bản Full Lời Cực Hay)",
-        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+        title: "Thành Đô Drill ( Young Tachi ) GUrbane - Ngày Nào Mà Còn Thiếu Vắng Bóng Em Thì Ngày Còn Dài Như Đêm",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
       },
       {
         title: "Người Dưng – JACK - J97 x Duzme | Đến Bao Giờ Em Thấu Tình Yêu Ấy",
