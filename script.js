@@ -30,8 +30,8 @@ const CONFIG = {
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
       },
       {
-        title: "Bài 3 - Chữ Văn Vương",
-        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+        title: "Đêm Trắng (Full Chuẩn Tiktok) - Haiyang Remix - Anh Muốn Có Em Ở Trong Phút Giây Này Remix",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/demtrang.mp3"
       },
       {
         title: "Bài 4 - Bản Mix Nhạc Trẻ",
