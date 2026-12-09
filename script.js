@@ -38,8 +38,8 @@ const CONFIG = {
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/emthuacota.mp3"
       },
       {
-        title: "Bài 5 - Lofi Chill Đêm Khuya",
-        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+        title: "Ngày mình chia tay X Lo người ướt áo ( nhạc thập cẩm )",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/ngayminhchiatay.mp3"
       },
       {
         title: "Bài 6 - Remix Căng Cực",
