@@ -26,7 +26,7 @@ const CONFIG = {
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
       },
       {
-        title: "Bài 2 - Thương Nhau Đến Thế",
+        title: "Thành Đô Drill ( Young Tachi ) GUrbane - Ngày Nào Mà Còn Thiếu Vắng Bóng Em Thì Ngày Còn Dài Như Đêm",
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
       },
       {
