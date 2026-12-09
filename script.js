@@ -3,7 +3,7 @@ const CONFIG = {
   nameColor: "linear-gradient(90deg, #ff2d55, #8b5cf6, #00c6ff)",
   verified: true,
   verifiedUrl: "",
-  bio: "​Gặp được nhau đã là duyên, giữ được nhau mới là thương.",
+  bio: "Creator · Designer · Developer. Chào mừng đến với không gian của mình.",
   status: "Đang Hoạt Động",
   timezone: "Asia/Ho_Chi_Minh",
   song: "Đang tải nhạc từ GitHub...",
@@ -22,12 +22,44 @@ const CONFIG = {
     folder: "Assets/music",
     tracks: [
       {
-        title: "Thành Đô Drill ( Young Tachi ) GUrbane - Ngày Nào Mà Còn Thiếu Vắng Bóng Em Thì Ngày Còn Dài Như Đêm",
+        title: "Bài 1 - Người Dưng",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+      },
+      {
+        title: "Bài 2 - Thương Nhau Đến Thế",
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
       },
       {
-        title: "Người Dưng – JACK - J97 x Duzme | Đến Bao Giờ Em Thấu Tình Yêu Ấy",
+        title: "Bài 3 - Chữ Văn Vương",
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+      },
+      {
+        title: "Bài 4 - Bản Mix Nhạc Trẻ",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
+      },
+      {
+        title: "Bài 5 - Lofi Chill Đêm Khuya",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+      },
+      {
+        title: "Bài 6 - Remix Căng Cực",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
+      },
+      {
+        title: "Bài 7 - Ballad Buồn",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+      },
+      {
+        title: "Bài 8 - Nhạc Sàn Quẩy",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
+      },
+      {
+        title: "Bài 9 - Acoustic Nhẹ Nhàng",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3"
+      },
+      {
+        title: "Bài 10 - Bonus Track",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
       }
     ]
   },
@@ -46,7 +78,7 @@ const CONFIG = {
     { icon: "youtube",  title: "YouTube",   desc: "Kênh video chính",        url: "https://youtube.com/@",  color: "#ff0033", fx: "float" },
     { icon: "discord",  title: "Discord",   desc: "Tham gia cộng đồng",      url: "https://discord.gg/",    color: "#5865f2", fx: "wave"  },
     { icon: "zalo",     title: "Zalo",      desc: "Nhắn tin trực tiếp",      url: "https://zalo.me/0396173650",       color: "#0068ff", fx: "pulse" },
-    { icon: "web",      title: "Website cá nhân", desc: "Portfolio & dự án", url: "nguyensson.github.io/ngsonn",   color: "#8b5cf6", fx: "shine" }
+    { icon: "web",      title: "Website cá nhân", desc: "Portfolio & dự án", url: "https://nguyensson.github.io/ngsonn",   color: "#8b5cf6", fx: "shine" }
   ],
 
   payment: {
