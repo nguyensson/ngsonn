@@ -34,8 +34,8 @@ const CONFIG = {
         url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/demtrang.mp3"
       },
       {
-        title: "Bài 4 - Bản Mix Nhạc Trẻ",
-        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thanhdo.mp3"
+        title: "Em thua cô ta - Remix ( bản chuẩn tiktok ) ",
+        url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/emthuacota.mp3"
       },
       {
         title: "Bài 5 - Lofi Chill Đêm Khuya",
