@@ -955,9 +955,44 @@ function fmtTime(sec) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+function syncMediaSession(a, trackTitle, handlers) {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: trackTitle || CONFIG.song || "Đang phát nhạc",
+      artist: CONFIG.name || "Nguyễn Ngọc Sơn",
+      album: CONFIG.bio || "Playlist",
+      artwork: [
+        { src: "Assets/background.gif", sizes: "512x512", type: "image/gif" }
+      ]
+    });
+    navigator.mediaSession.playbackState = a.paused ? "paused" : "playing";
+
+    navigator.mediaSession.setActionHandler("play", () => {
+      handlers.onPlay && handlers.onPlay();
+    });
+    navigator.mediaSession.setActionHandler("pause", () => {
+      handlers.onPause && handlers.onPause();
+    });
+    navigator.mediaSession.setActionHandler("previoustrack", () => {
+      handlers.onPrev && handlers.onPrev();
+    });
+    navigator.mediaSession.setActionHandler("nexttrack", () => {
+      handlers.onNext && handlers.onNext();
+    });
+    navigator.mediaSession.setActionHandler("seekto", details => {
+      if (typeof details.seekTime === "number" && isFinite(a.duration)) {
+        a.currentTime = Math.max(0, Math.min(a.duration, details.seekTime));
+      }
+    });
+  } catch {}
+}
+
 function music() {
   const a = new Audio();
-  a.preload = "metadata";
+  a.preload = "auto";
+  a.playsInline = true;
+  a.crossOrigin = "anonymous";
   const dock = $(".dock");
   const vol = $("#vol");
   const playBtn = $("#play");
@@ -965,6 +1000,9 @@ function music() {
 
   const v0 = parseFloat(store.get("plb-vol", CONFIG.defaultVolume));
   let lastNonZeroVol = isNaN(v0) || v0 <= 0 ? CONFIG.defaultVolume : Math.min(1, v0);
+  let userPaused = false;
+  let resumeOnShow = false;
+  let currentTrackTitle = CONFIG.song || "";
 
   let prevBtn = $("#kaysPrevBtn");
   let nextBtn = $("#kaysNextBtn");
@@ -1122,16 +1160,37 @@ function music() {
     return list[Math.floor(Math.random() * list.length)];
   };
 
+  const startPlay = () => {
+    userPaused = false;
+    return a.play().catch(() => {
+      updateMarquee("Không phát được – kiểm tra link nhạc GitHub");
+    });
+  };
+
+  const pausePlay = () => {
+    userPaused = true;
+    resumeOnShow = false;
+    a.pause();
+  };
+
   const applyTrack = (tr, autoPlay = false) => {
     if (!tr) {
-      updateMarquee("Chưa có link nhạc GitHub hợp lệ");
+      currentTrackTitle = "Chưa có link nhạc GitHub hợp lệ";
+      updateMarquee(currentTrackTitle);
       return;
     }
     resetSeek();
     a.src = tr.url;
     a.load();
-    updateMarquee(tr.title);
-    if (autoPlay) a.play().catch(() => {});
+    currentTrackTitle = tr.title;
+    updateMarquee(currentTrackTitle);
+    syncMediaSession(a, currentTrackTitle, {
+      onPlay: startPlay,
+      onPause: pausePlay,
+      onPrev: () => playPrevSong(!a.paused || !userPaused),
+      onNext: () => playNextRandom(!a.paused || !userPaused)
+    });
+    if (autoPlay) startPlay();
   };
 
   const playNextRandom = (autoPlay = false) => {
@@ -1176,9 +1235,7 @@ function music() {
     playBtn.onclick = () => {
       if (!a.src) playNextRandom(false);
       if (!a.src) return;
-      a.paused
-        ? a.play().catch(() => { updateMarquee("Không phát được – kiểm tra link nhạc GitHub"); })
-        : a.pause();
+      a.paused ? startPlay() : pausePlay();
     };
   }
 
@@ -1206,7 +1263,7 @@ function music() {
   };
 
   a.ontimeupdate = () => {
-    if (seeking) return;
+    if (seeking || document.hidden) return;
     if (curTxt) curTxt.textContent = fmtTime(a.currentTime);
     if (durTxt && isFinite(a.duration) && a.duration > 0) {
       durTxt.textContent = fmtTime(a.duration);
@@ -1218,8 +1275,18 @@ function music() {
     }
   };
 
-  a.onplay = () => { if (dock) dock.classList.add("on"); };
-  a.onpause = () => { if (dock) dock.classList.remove("on"); };
+  a.onplay = () => {
+    userPaused = false;
+    if (dock) dock.classList.add("on");
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
+  };
+  a.onpause = () => {
+    if (dock) dock.classList.remove("on");
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused";
+    if (document.hidden && !userPaused) {
+      resumeOnShow = true;
+    }
+  };
   a.onended = () => {
     if (gh.autoRandomOnEnd !== false) playNextRandom(true);
     else if (dock) dock.classList.remove("on");
@@ -1228,6 +1295,13 @@ function music() {
     updateMarquee("Lỗi tải nhạc GitHub – bấm qua bài");
     if (dock) dock.classList.remove("on");
   };
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && resumeOnShow && !userPaused && a.paused && a.src) {
+      resumeOnShow = false;
+      a.play().catch(() => {});
+    }
+  });
 
   addEventListener("resize", () => {
     const curTitle = $("#songMarqueeInner") ? $("#songMarqueeInner").textContent : "";
