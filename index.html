@@ -14,34 +14,34 @@
             --bg-main: #090d16;
             --bg-overlay: radial-gradient(circle at 20% 12%, rgba(56, 189, 248, 0.22), transparent 45%),
                           radial-gradient(circle at 85% 24%, rgba(168, 85, 247, 0.2), transparent 48%),
-                          linear-gradient(180deg, rgba(9, 13, 22, 0.42), rgba(9, 13, 22, 0.74));
-            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(17, 24, 39, 0.56) 45%, rgba(15, 23, 42, 0.74));
+                          linear-gradient(180deg, rgba(9, 13, 22, 0.48), rgba(9, 13, 22, 0.8));
+            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(17, 24, 39, 0.64) 45%, rgba(15, 23, 42, 0.82));
             --card-border: rgba(255, 255, 255, 0.24);
-            --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+            --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.36);
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
-            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
-            --chip-border: rgba(255, 255, 255, 0.2);
+            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+            --chip-border: rgba(255, 255, 255, 0.18);
             --accent: #38bdf8;
             --accent-2: #a855f7;
-            --panel-bg: linear-gradient(160deg, rgba(30, 41, 59, 0.88), rgba(9, 13, 22, 0.96));
+            --panel-bg: linear-gradient(160deg, rgba(24, 34, 52, 0.96), rgba(9, 13, 22, 0.98));
         }
 
         body.light-theme {
             --bg-main: #eef2ff;
             --bg-overlay: radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.28), transparent 46%),
                           radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.22), transparent 50%),
-                          linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(226, 232, 240, 0.62));
-            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.52) 55%, rgba(241, 245, 249, 0.72));
-            --card-border: rgba(255, 255, 255, 0.78);
-            --glass-shine: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+                          linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(226, 232, 240, 0.74));
+            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.66) 55%, rgba(241, 245, 249, 0.84));
+            --card-border: rgba(255, 255, 255, 0.84);
+            --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.92);
             --text-main: #0f172a;
             --text-muted: #475569;
-            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.42));
-            --chip-border: rgba(255, 255, 255, 0.85);
+            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5));
+            --chip-border: rgba(255, 255, 255, 0.88);
             --accent: #0284c7;
             --accent-2: #7c3aed;
-            --panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.98));
+            --panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(241, 245, 249, 0.99));
         }
 
         * {
@@ -71,12 +71,24 @@
             user-drag: none;
         }
 
+        html,
+        body {
+            width: 100%;
+            min-width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            transform: none !important;
+            zoom: 1 !important;
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
             background-color: var(--bg-main);
             background-image: url('https://i.imgur.com/pI02YUO.jpeg');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -84,23 +96,18 @@
             align-items: center;
             justify-content: center;
             padding: 20px 16px 88px;
-            overflow-x: hidden;
             position: relative;
-            transition: background-image 0.35s ease, color 0.25s ease;
+            transition: background-image 0.3s ease, color 0.2s ease;
         }
 
         .bg-backdrop {
             position: fixed;
             inset: 0;
             background: var(--bg-overlay);
-            backdrop-filter: blur(8px) saturate(135%);
-            -webkit-backdrop-filter: blur(8px) saturate(135%);
-            z-index: 0;
-            pointer-events: none;
-        }
-        body.perf-saver .bg-backdrop {
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .click-fx-layer {
@@ -117,7 +124,7 @@
             border-radius: 50%;
             transform: translate(-50%, -50%) scale(0.2);
             border: 2px solid var(--accent);
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.72);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
             animation: clickRippleAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .click-spark {
@@ -141,8 +148,12 @@
         .wrapper {
             position: relative;
             z-index: 2;
-            width: 100%;
-            max-width: 440px;
+            width: 100% !important;
+            max-width: 440px !important;
+            margin-left: auto;
+            margin-right: auto;
+            transform: none !important;
+            zoom: 1 !important;
         }
 
         .top-bar {
@@ -153,10 +164,10 @@
             margin-bottom: 14px;
             padding: 8px 12px;
             background: var(--card-bg);
-            backdrop-filter: blur(24px) saturate(175%);
-            -webkit-backdrop-filter: blur(24px) saturate(175%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--card-border);
-            box-shadow: var(--glass-shine), 0 10px 28px rgba(0, 0, 0, 0.25);
+            box-shadow: var(--glass-shine), 0 8px 20px rgba(0, 0, 0, 0.22);
             border-radius: 999px;
             font-size: 0.78rem;
         }
@@ -214,7 +225,7 @@
             cursor: pointer;
             font-size: 0.98rem;
             flex-shrink: 0;
-            transition: 0.2s;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .icon-btn:hover { transform: scale(1.06); border-color: var(--accent); }
 
@@ -230,18 +241,15 @@
             line-height: 1.2;
             padding: 6px 11px;
             border-radius: 12px;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px) saturate(165%);
-            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid var(--card-border);
             box-shadow: var(--glass-shine), 0 8px 20px rgba(0, 0, 0, 0.32);
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
-            transition: background 0.25s ease, border-color 0.25s ease;
         }
         .fps-label { color: #c084fc; }
         .fps-status { color: #fb7185; }
-        body.light-theme .fps-badge { background: rgba(255, 255, 255, 0.86); border-color: rgba(255, 255, 255, 0.95); }
+        body.light-theme .fps-badge { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.14); }
         body.light-theme .fps-label { color: #6b21a8; }
         body.light-theme .fps-status { color: #b91c1c; }
 
@@ -249,16 +257,14 @@
             position: relative;
             overflow: hidden;
             background: var(--card-bg);
-            backdrop-filter: blur(30px) saturate(185%);
-            -webkit-backdrop-filter: blur(30px) saturate(185%);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
             border: 1px solid var(--card-border);
             border-radius: 30px;
             padding: 28px 18px 24px;
             text-align: center;
-            box-shadow:
-                var(--glass-shine),
-                0 24px 55px rgba(0, 0, 0, 0.38),
-                0 0 0 1px rgba(56, 189, 248, 0.08);
+            box-shadow: var(--glass-shine), 0 18px 42px rgba(0, 0, 0, 0.34);
+            transform: translateZ(0);
         }
         .card::before {
             content: "";
@@ -267,14 +273,10 @@
             left: -35%;
             width: 170%;
             height: 78%;
-            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, rgba(125, 211, 252, 0.08) 45%, transparent 72%);
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2) 0%, rgba(125, 211, 252, 0.07) 45%, transparent 72%);
             transform: rotate(-8deg);
             pointer-events: none;
             z-index: 1;
-        }
-        body.perf-saver .card {
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
         }
         .card-content { position: relative; z-index: 2; }
         #cardSakuraCanvas {
@@ -285,6 +287,19 @@
             z-index: 4;
             pointer-events: none;
             border-radius: 30px;
+        }
+
+        body.perf-saver .top-bar,
+        body.perf-saver .card,
+        body.perf-saver .setting-drawer {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        body.perf-saver .card {
+            background: rgba(15, 23, 42, 0.92);
+        }
+        body.light-theme.perf-saver .card {
+            background: rgba(255, 255, 255, 0.95);
         }
 
         .avatar-box {
@@ -335,7 +350,6 @@
             font-size: 1.38rem;
             font-weight: 800;
             margin-bottom: 4px;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
         }
         .verified-badge {
             position: relative;
@@ -422,8 +436,6 @@
             border: 1px solid var(--chip-border);
             box-shadow: var(--glass-shine);
             color: var(--text-main);
-            backdrop-filter: blur(12px) saturate(150%);
-            -webkit-backdrop-filter: blur(12px) saturate(150%);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -449,33 +461,15 @@
             color: var(--text-main);
             background: var(--chip-bg);
             border: 1px solid var(--chip-border);
-            box-shadow: var(--glass-shine), 0 6px 18px rgba(0, 0, 0, 0.16);
-            backdrop-filter: blur(14px) saturate(160%);
-            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            box-shadow: var(--glass-shine), 0 4px 12px rgba(0, 0, 0, 0.14);
             font-size: 0.86rem;
             font-weight: 600;
             line-height: 1;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-        }
-        .social-link::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 75%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
-            transform: skewX(-22deg);
-            transition: left 0.55s ease;
-            pointer-events: none;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .social-link:hover {
             transform: translateY(-2px);
             border-color: var(--accent);
-            box-shadow: var(--glass-shine), 0 12px 24px rgba(56, 189, 248, 0.18);
-        }
-        .social-link:hover::after {
-            left: 140%;
         }
         .social-icon {
             width: 22px;
@@ -501,9 +495,7 @@
             border-radius: 17px;
             background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(251, 113, 133, 0.1));
             border: 1px solid rgba(251, 113, 133, 0.42);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px rgba(244, 63, 94, 0.14);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
             font-size: 0.84rem;
             font-weight: 600;
             margin-bottom: 14px;
@@ -518,9 +510,7 @@
             border-radius: 20px;
             background: var(--chip-bg);
             border: 1px solid var(--chip-border);
-            box-shadow: var(--glass-shine), 0 10px 24px rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(16px) saturate(165%);
-            -webkit-backdrop-filter: blur(16px) saturate(165%);
+            box-shadow: var(--glass-shine), 0 6px 16px rgba(0, 0, 0, 0.16);
             text-align: left;
             margin-bottom: 18px;
         }
@@ -592,19 +582,16 @@
             cursor: pointer;
             font-size: 1rem;
             flex-shrink: 0;
-            transition: 0.2s;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        .ctrl-btn:hover {
-            border-color: var(--accent);
-            transform: scale(1.06);
-        }
+        .ctrl-btn:hover { border-color: var(--accent); transform: scale(1.06); }
         .mini-btn {
             width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4);
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(56, 189, 248, 0.35);
             color: #fff; display: inline-flex; align-items: center; justify-content: center;
             cursor: pointer; font-size: 1.1rem; flex-shrink: 0;
-            transition: 0.2s;
+            transition: transform 0.2s ease;
         }
         .mini-btn:hover { transform: scale(1.06); }
 
@@ -651,11 +638,6 @@
             border: 2px solid var(--accent);
             box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
             cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-        .seek-slider:hover::-webkit-slider-thumb,
-        .seek-slider:active::-webkit-slider-thumb {
-            transform: scale(1.2);
         }
         .seek-slider::-moz-range-thumb {
             width: 13px;
@@ -673,16 +655,14 @@
         .bank-hint { font-size: 0.7rem; color: var(--text-muted); text-align: right; line-height: 1.35; }
 
         .bank-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(15, 23, 42, 0.56));
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(15, 23, 42, 0.62));
             border: 1px solid var(--chip-border);
-            box-shadow: var(--glass-shine), 0 8px 20px rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--glass-shine), 0 6px 16px rgba(0, 0, 0, 0.18);
             border-radius: 20px;
             padding: 12px;
             margin-bottom: 10px;
         }
-        body.light-theme .bank-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(241, 245, 249, 0.62)); }
+        body.light-theme .bank-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.66)); }
 
         .bank-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
         .bank-brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
@@ -693,7 +673,7 @@
             font-size: 0.68rem; font-weight: 700; padding: 4px 8px; border-radius: 999px;
             border: 1px solid var(--chip-border); background: var(--chip-bg);
             box-shadow: var(--glass-shine); color: var(--text-main);
-            cursor: pointer; white-space: nowrap; line-height: 1.2; transition: 0.2s;
+            cursor: pointer; white-space: nowrap; line-height: 1.2; transition: border-color 0.2s ease;
         }
         .pill-btn:hover { border-color: var(--accent); }
 
@@ -732,28 +712,28 @@
 
         .toast-msg {
             position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
-            background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(16px); color: #fff; border: 1px solid rgba(125, 211, 252, 0.55);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px rgba(0, 0, 0, 0.35);
+            background: rgba(15, 23, 42, 0.94); color: #fff; border: 1px solid rgba(125, 211, 252, 0.55);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
             padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
             opacity: 0; pointer-events: none; z-index: 40; transition: 0.25s;
         }
         .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px); z-index: 35; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 35; display: none; align-items: center; justify-content: center; padding: 20px; }
         .qr-modal.open { display: flex; }
-        .qr-modal-box { width: 100%; max-width: 320px; background: var(--panel-bg); backdrop-filter: blur(26px); border: 1px solid var(--card-border); box-shadow: var(--glass-shine), 0 24px 50px rgba(0, 0, 0, 0.45); border-radius: 24px; padding: 18px 16px; text-align: center; color: var(--text-main); }
+        .qr-modal-box { width: 100%; max-width: 320px; background: var(--panel-bg); border: 1px solid var(--card-border); box-shadow: var(--glass-shine), 0 24px 50px rgba(0, 0, 0, 0.45); border-radius: 24px; padding: 18px 16px; text-align: center; color: var(--text-main); }
         .qr-modal-box img { width: 230px; height: 230px; object-fit: contain; background: #fff; border-radius: 14px; padding: 6px; margin: 12px auto 10px; display: block; }
         .qr-modal-title { font-size: 1rem; font-weight: 800; }
         .qr-modal-stk { font-size: 0.92rem; font-weight: 800; color: #f8fafc; margin-bottom: 4px; }
         .qr-modal-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
         .qr-close-btn { width: 100%; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--chip-border); background: var(--chip-bg); box-shadow: var(--glass-shine); color: var(--text-main); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
 
-        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.52); backdrop-filter: blur(4px); z-index: 20; display: none; }
+        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56); z-index: 20; display: none; }
         .drawer-backdrop.open { display: block; }
 
         .setting-drawer {
             position: fixed; top: 0; right: -100%; width: 100%; max-width: 350px; height: 100vh;
-            background: var(--panel-bg); backdrop-filter: blur(28px) saturate(175%); -webkit-backdrop-filter: blur(28px) saturate(175%); border-left: 1px solid var(--card-border);
+            background: var(--panel-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-left: 1px solid var(--card-border);
             box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.24), -18px 0 40px rgba(0, 0, 0, 0.35);
             z-index: 21; padding: 20px 18px 28px; overflow-y: auto; transition: right 0.28s ease; color: var(--text-main);
         }
@@ -788,26 +768,6 @@
         .song-item-info { flex: 1; min-width: 0; }
         .song-item-title { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .song-item-artist { font-size: 0.72rem; color: var(--text-muted); }
-
-        html,
-        body {
-            width: 100%;
-            min-width: 100%;
-            max-width: 100vw;
-            overflow-x: hidden;
-            transform: none !important;
-            zoom: 1 !important;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        .wrapper {
-            width: 100% !important;
-            max-width: 440px !important;
-            margin-left: auto;
-            margin-right: auto;
-            transform: none !important;
-            zoom: 1 !important;
-        }
     </style>
 </head>
 <body>
@@ -821,7 +781,7 @@
                 <span>Đang Hoạt Động</span>
             </div>
             <div class="top-actions">
-                <span class="clock" id="clock">Thứ 6, 18/12/2026|9:19:00</span>
+                <span class="clock" id="clock">Thứ 6, 18/12/2026 | 09:19:00</span>
                 <button class="icon-btn" id="openSettingBtn" type="button" title="Cài đặt">
                     <i class="ri-settings-3-line"></i>
                 </button>
@@ -1199,6 +1159,7 @@
             let smoothFps = null;
 
             function applyMode(nextMode) {
+                if (mode === nextMode && document.body.classList.contains('perf-saver') === (nextMode === 'saver')) return;
                 mode = nextMode;
                 document.body.classList.toggle('perf-saver', mode === 'saver');
                 listeners.forEach((fn) => fn(mode));
@@ -1208,7 +1169,7 @@
                 const isSaver = settings.perfPolicy === 'saver';
                 autoBtn.classList.toggle('active', !isSaver);
                 saverBtn.classList.toggle('active', isSaver);
-                applyMode(isSaver ? 'saver' : (mode === 'saver' ? 'balanced' : mode));
+                applyMode(isSaver ? 'saver' : 'high');
             }
 
             function reportFps(rawFps) {
@@ -1220,18 +1181,18 @@
                     return fps;
                 }
 
-                if (fps < 42) {
+                if (fps < 36) {
                     lowCount++;
                     highCount = 0;
-                    if (lowCount >= 2) applyMode('saver');
-                } else if (fps < 55) {
+                    if (lowCount >= 3) applyMode('saver');
+                } else if (fps < 52) {
                     lowCount = 0;
                     highCount = 0;
                     applyMode('balanced');
                 } else {
                     highCount++;
                     lowCount = 0;
-                    if (highCount >= 2) applyMode('high');
+                    if (highCount >= 3) applyMode('high');
                 }
                 return fps;
             }
@@ -1293,7 +1254,7 @@
             const d = String(now.getDate()).padStart(2, '0');
             const m = String(now.getMonth() + 1).padStart(2, '0');
             const y = now.getFullYear();
-            const h = String(now.getHours());
+            const h = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
             const ss = String(now.getSeconds()).padStart(2, '0');
             document.getElementById('clock').textContent = `${dayLabel}, ${d}/${m}/${y} | ${h}:${mm}:${ss}`;
@@ -1384,79 +1345,129 @@
             const SAKURA_SPEED = 3.0;
             const card = document.getElementById('profileCard');
             const canvas = document.getElementById('cardSakuraCanvas');
-            const ctx = canvas.getContext('2d');
+            const ctx = canvas.getContext('2d', { alpha: true });
             const onBtn = document.getElementById('sakuraOnBtn');
             const offBtn = document.getElementById('sakuraOffBtn');
-            let width = 1, height = 1, activeCount = settings.perfPolicy === 'saver' ? 10 : 28;
+
+            let width = 1;
+            let height = 1;
+            let dpr = 1;
+            let activeCount = settings.perfPolicy === 'saver' ? 6 : 18;
+
+            const palettes = [
+                ['#fff0f5', '#f9a8d4', '#ec4899'],
+                ['#ffe4ec', '#f472b6', '#db2777'],
+                ['#fdf2f8', '#fbcfe8', '#f43f5e']
+            ];
+
+            const sprites = palettes.map(([c0, c1, c2]) => {
+                const size = 36;
+                const off = document.createElement('canvas');
+                off.width = size;
+                off.height = size;
+                const octx = off.getContext('2d');
+                const s = 11;
+
+                octx.save();
+                octx.translate(size / 2, size / 2);
+                const grad = octx.createRadialGradient(-s * 0.15, -s * 0.2, s * 0.08, 0, 0, s * 1.15);
+                grad.addColorStop(0, c0);
+                grad.addColorStop(0.55, c1);
+                grad.addColorStop(1, c2);
+                octx.fillStyle = grad;
+                octx.beginPath();
+                octx.moveTo(0, s * 0.78);
+                octx.bezierCurveTo(s * 0.76, s * 0.35, s * 0.88, -s * 0.48, s * 0.17, -s * 0.82);
+                octx.lineTo(0, -s * 0.48);
+                octx.lineTo(-s * 0.17, -s * 0.82);
+                octx.bezierCurveTo(-s * 0.88, -s * 0.48, -s * 0.76, s * 0.35, 0, s * 0.78);
+                octx.closePath();
+                octx.fill();
+                octx.restore();
+                return off;
+            });
+
             function syncSakuraButtons() {
                 onBtn.classList.toggle('active', settings.sakura);
                 offBtn.classList.toggle('active', !settings.sakura);
             }
+
             function resizeCardCanvas() {
                 const rect = card.getBoundingClientRect();
-                width = canvas.width = Math.max(1, Math.floor(rect.width));
-                height = canvas.height = Math.max(1, Math.floor(rect.height));
+                width = Math.max(1, Math.floor(rect.width));
+                height = Math.max(1, Math.floor(rect.height));
+                dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
+
             resizeCardCanvas();
-            window.addEventListener('resize', resizeCardCanvas);
+            window.addEventListener('resize', resizeCardCanvas, { passive: true });
             if (window.ResizeObserver) new ResizeObserver(resizeCardCanvas).observe(card);
 
-            const palettes = [['#fff0f5', '#f9a8d4', '#ec4899'], ['#ffe4ec', '#f472b6', '#db2777'], ['#fdf2f8', '#fbcfe8', '#f43f5e']];
             class Petal {
                 constructor(initial = false) { this.reset(initial); }
                 reset(initial = false) {
-                    this.x = Math.random() * (width + 50) - 25;
-                    this.y = initial ? Math.random() * height : -18 - Math.random() * 50;
-                    this.size = 7.5 + Math.random() * 6;
-                    this.speedY = (0.65 + Math.random() * 0.85) * SAKURA_SPEED;
-                    this.speedX = (-0.25 - Math.random() * 0.45) * SAKURA_SPEED;
-                    this.swayAmp = 0.6 + Math.random() * 0.9;
-                    this.swaySpeed = (0.015 + Math.random() * 0.016) * SAKURA_SPEED;
+                    this.x = Math.random() * (width + 40) - 20;
+                    this.y = initial ? Math.random() * height : -18 - Math.random() * 40;
+                    this.scale = 0.65 + Math.random() * 0.55;
+                    this.speedY = (38 + Math.random() * 48) * SAKURA_SPEED;
+                    this.speedX = (-14 - Math.random() * 24) * SAKURA_SPEED;
+                    this.swayAmp = 10 + Math.random() * 14;
+                    this.swaySpeed = (1.1 + Math.random() * 1.1) * SAKURA_SPEED;
                     this.swayPhase = Math.random() * Math.PI * 2;
                     this.angle = Math.random() * Math.PI * 2;
-                    this.spinSpeed = (Math.random() - 0.5) * 0.035 * SAKURA_SPEED;
+                    this.spinSpeed = (Math.random() - 0.5) * 2.1 * SAKURA_SPEED;
                     this.flipPhase = Math.random() * Math.PI * 2;
-                    this.flipSpeed = (0.03 + Math.random() * 0.035) * SAKURA_SPEED;
+                    this.flipSpeed = (1.8 + Math.random() * 2.0) * SAKURA_SPEED;
                     this.alpha = 0.65 + Math.random() * 0.2;
-                    this.palette = palettes[Math.floor(Math.random() * palettes.length)];
+                    this.sprite = sprites[Math.floor(Math.random() * sprites.length)];
                 }
-                update(time) {
-                    this.swayPhase += this.swaySpeed; this.flipPhase += this.flipSpeed; this.angle += this.spinSpeed;
-                    const breeze = Math.sin(time * 0.002) * 0.25 * SAKURA_SPEED;
-                    this.x += this.speedX + breeze + Math.sin(this.swayPhase) * this.swayAmp * 0.35;
-                    this.y += this.speedY + Math.cos(this.swayPhase) * 0.1;
+                update(dt, time) {
+                    this.swayPhase += this.swaySpeed * dt;
+                    this.flipPhase += this.flipSpeed * dt;
+                    this.angle += this.spinSpeed * dt;
+                    const breeze = Math.sin(time * 0.002) * 14 * SAKURA_SPEED;
+                    this.x += (this.speedX + breeze) * dt + Math.sin(this.swayPhase) * this.swayAmp * dt;
+                    this.y += this.speedY * dt;
                     if (this.y > height + 24 || this.x < -50 || this.x > width + 50) this.reset(false);
                 }
                 draw() {
-                    const s = this.size, flipScale = Math.max(0.3, Math.abs(Math.cos(this.flipPhase)));
-                    ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle); ctx.scale(1, flipScale); ctx.globalAlpha = this.alpha;
-                    const grad = ctx.createRadialGradient(-s * 0.15, -s * 0.2, s * 0.08, 0, 0, s * 1.15);
-                    grad.addColorStop(0, this.palette[0]); grad.addColorStop(0.55, this.palette[1]); grad.addColorStop(1, this.palette[2]);
-                    ctx.fillStyle = grad;
-                    ctx.beginPath();
-                    ctx.moveTo(0, s * 0.78);
-                    ctx.bezierCurveTo(s * 0.76, s * 0.35, s * 0.88, -s * 0.48, s * 0.17, -s * 0.82);
-                    ctx.lineTo(0, -s * 0.48); ctx.lineTo(-s * 0.17, -s * 0.82);
-                    ctx.bezierCurveTo(-s * 0.88, -s * 0.48, -s * 0.76, s * 0.35, 0, s * 0.78);
-                    ctx.closePath(); ctx.fill();
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'; ctx.lineWidth = 0.7;
-                    ctx.beginPath(); ctx.moveTo(0, s * 0.65); ctx.quadraticCurveTo(s * 0.04, 0, 0, -s * 0.46); ctx.stroke();
+                    const flipScale = Math.max(0.32, Math.abs(Math.cos(this.flipPhase)));
+                    const drawSize = 36 * this.scale;
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.scale(1, flipScale);
+                    ctx.drawImage(this.sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
                     ctx.restore();
                 }
             }
-            const petals = Array.from({ length: 28 }, () => new Petal(true));
+
+            const petals = Array.from({ length: 18 }, () => new Petal(true));
             perfController.onModeChange((mode) => {
-                activeCount = mode === 'high' ? 28 : mode === 'balanced' ? 18 : 10;
+                activeCount = mode === 'high' ? 18 : mode === 'balanced' ? 12 : 6;
             });
-            function animate(now = 0) {
+
+            let lastTime = performance.now();
+            function animate(now = performance.now()) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
                 ctx.clearRect(0, 0, width, height);
                 if (settings.sakura && !document.hidden) {
                     const count = Math.min(activeCount, petals.length);
-                    for (let i = 0; i < count; i++) { petals[i].update(now); petals[i].draw(); }
+                    for (let i = 0; i < count; i++) {
+                        petals[i].update(dt, now);
+                        petals[i].draw();
+                    }
                 }
                 requestAnimationFrame(animate);
             }
-            animate();
+            requestAnimationFrame(animate);
+
             onBtn.addEventListener('click', () => { settings.sakura = true; saveSettings(); syncSakuraButtons(); });
             offBtn.addEventListener('click', () => { settings.sakura = false; saveSettings(); syncSakuraButtons(); });
             syncSakuraButtons();
