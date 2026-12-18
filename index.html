@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d16">
+    <meta name="referrer" content="no-referrer">
+    <title>Nguyễn Ngọc Sơn | Profile</title>
+    <link rel="shortcut icon" href="https://i.imgur.com/YRViTbO.jpeg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-overlay: rgba(9, 13, 22, 0.58);
+            --card-bg: rgba(17, 24, 39, 0.68);
+            --card-border: rgba(255, 255, 255, 0.14);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --chip-bg: rgba(255, 255, 255, 0.09);
+            --chip-border: rgba(255, 255, 255, 0.12);
+            --accent: #38bdf8;
+            --accent-2: #a855f7;
+            --panel-bg: rgba(15, 23, 42, 0.96);
+        }
+
+        body.light-theme {
+            --bg-main: #eef2ff;
+            --bg-overlay: rgba(255, 255, 255, 0.42);
+            --card-bg: rgba(255, 255, 255, 0.76);
+            --card-border: rgba(15, 23, 42, 0.1);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --chip-bg: rgba(15, 23, 42, 0.06);
+            --chip-border: rgba(15, 23, 42, 0.09);
+            --accent: #0284c7;
+            --accent-2: #7c3aed;
+            --panel-bg: rgba(255, 255, 255, 0.97);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .bank-section,
+        .bank-section * {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            -webkit-touch-callout: default;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: url('https://i.imgur.com/pI02YUO.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px 88px;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-image 0.35s ease, color 0.25s ease;
+        }
+
+        .bg-backdrop {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-overlay);
+            backdrop-filter: blur(5px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        body.perf-saver .bg-backdrop {
+            backdrop-filter: none;
+        }
+
+        .click-fx-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 38;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .click-ripple {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.2);
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+            animation: clickRippleAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .click-spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--spark-color, #f472b6);
+            transform: translate(-50%, -50%);
+            animation: clickSparkAnim 0.55s ease-out forwards;
+        }
+        @keyframes clickRippleAnim {
+            0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(4.6); }
+        }
+        @keyframes clickSparkAnim {
+            0% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.15); }
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            padding: 8px 11px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            font-size: 0.78rem;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .dot {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: dotBeat 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        .dot::after {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 2px solid rgba(34, 197, 94, 0.75);
+            animation: dotPing 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes dotBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+        @keyframes dotPing { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.35); opacity: 0; } }
+
+        .top-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
+        .clock {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.72rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: var(--chip-bg);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.98rem;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .icon-btn:hover { transform: scale(1.06); border-color: var(--accent); }
+
+        .fps-badge {
+            position: fixed;
+            bottom: 14px;
+            left: 14px;
+            z-index: 30;
+            pointer-events: none;
+            font-style: italic;
+            font-weight: 800;
+            font-size: 0.88rem;
+            line-height: 1.2;
+            padding: 6px 11px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+        .fps-label { color: #c084fc; }
+        .fps-status { color: #fb7185; }
+        body.light-theme .fps-badge { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.12); }
+        body.light-theme .fps-label { color: #6b21a8; }
+        body.light-theme .fps-status { color: #b91c1c; }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: var(--card-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 28px 18px 24px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+        body.perf-saver .card {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .card-content { position: relative; z-index: 2; }
+        #cardSakuraCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+            border-radius: 28px;
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 124px;
+            height: 124px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .avatar-photo {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            background: #1e293b;
+        }
+        .avatar-dragon-frame {
+            position: absolute;
+            width: 116px;
+            height: 116px;
+            object-fit: contain;
+            z-index: 3;
+            pointer-events: none;
+            display: none;
+        }
+
+        .name-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 1.38rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .verified-badge {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            margin-left: 2px;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        .verified-badge::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, rgba(59, 130, 246, 0.14) 55%, transparent 75%);
+            filter: blur(5px);
+            animation: verifiedWaveGlow 2.4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .verified-wave-ring {
+            position: absolute;
+            inset: -4px;
+            width: calc(100% + 8px);
+            height: calc(100% + 8px);
+            pointer-events: none;
+            z-index: 0;
+            animation: verifiedSpinWave 7s linear infinite;
+        }
+        .verified-badge svg.verified-main {
+            position: relative;
+            z-index: 1;
+            width: 24px;
+            height: 24px;
+            display: block;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+            animation: verifiedBreath 2.4s ease-in-out infinite;
+        }
+        @keyframes verifiedBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.09); }
+        }
+        @keyframes verifiedWaveGlow {
+            0%, 100% { transform: scale(0.88); opacity: 0.45; }
+            50% { transform: scale(1.28); opacity: 0.95; }
+        }
+        @keyframes verifiedSpinWave {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .verified-badge::before,
+            .verified-wave-ring,
+            .verified-badge svg.verified-main { animation: none; }
+        }
+
+        .typed-line {
+            min-height: 22px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .bio-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .bio-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            color: var(--text-main);
+            backdrop-filter: blur(6px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .social-link {
+            display: grid;
+            grid-template-columns: 22px 1fr;
+            align-items: center;
+            column-gap: 10px;
+            min-height: 48px;
+            padding: 11px 12px 11px 16px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-main);
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            backdrop-filter: blur(6px);
+            font-size: 0.86rem;
+            font-weight: 600;
+            line-height: 1;
+            transition: 0.2s;
+        }
+        .social-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        .social-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            display: block;
+            justify-self: center;
+        }
+        .social-link span {
+            text-align: left;
+            line-height: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .love-pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            border-radius: 15px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            backdrop-filter: blur(6px);
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .love-pill i { color: #f43f5e; }
+
+        .mini-player {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 11px 12px;
+            border-radius: 18px;
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            backdrop-filter: blur(6px);
+            text-align: left;
+            margin-bottom: 18px;
+        }
+        .mini-player-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .vinyl-wrap {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.2), 0 6px 14px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .mini-cover {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            animation: spinDisc 7s linear infinite;
+            animation-play-state: paused;
+        }
+        .mini-player.playing .mini-cover { animation-play-state: running; }
+        @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .mini-meta { flex: 1; min-width: 0; }
+        .mini-title { font-size: 0.85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mini-sub { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 18px; padding: 0 1px; flex-shrink: 0; }
+        .eq-bars span {
+            width: 2.5px; height: 5px; border-radius: 999px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            transition: height 0.2s ease, opacity 0.2s ease; opacity: 0.45;
+        }
+        .mini-player.playing .eq-bars span { opacity: 1; animation: eqWave 0.78s ease-in-out infinite; }
+        .eq-bars span:nth-child(1) { animation-delay: 0s; height: 7px; }
+        .eq-bars span:nth-child(2) { animation-delay: 0.14s; height: 14px; }
+        .eq-bars span:nth-child(3) { animation-delay: 0.28s; height: 10px; }
+        .eq-bars span:nth-child(4) { animation-delay: 0.42s; height: 16px; }
+        .eq-bars span:nth-child(5) { animation-delay: 0.56s; height: 8px; }
+        @keyframes eqWave { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .ctrl-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: var(--chip-bg);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .ctrl-btn:hover {
+            border-color: var(--accent);
+            transform: scale(1.06);
+        }
+        .mini-btn {
+            width: 34px; height: 34px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff; display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.1rem; flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .mini-btn:hover { transform: scale(1.06); }
+
+        .seek-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 0 2px;
+        }
+        .seek-time {
+            font-size: 0.69rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+            min-width: 34px;
+            flex-shrink: 0;
+        }
+        .seek-time.total { text-align: right; }
+        .seek-slider {
+            --seek-pct: 0%;
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            border-radius: 999px;
+            background: linear-gradient(
+                90deg,
+                var(--accent) 0%,
+                var(--accent-2) var(--seek-pct),
+                rgba(148, 163, 184, 0.28) var(--seek-pct),
+                rgba(148, 163, 184, 0.28) 100%
+            );
+            outline: none;
+            cursor: pointer;
+        }
+        .seek-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .seek-slider:hover::-webkit-slider-thumb,
+        .seek-slider:active::-webkit-slider-thumb {
+            transform: scale(1.2);
+        }
+        .seek-slider::-moz-range-thumb {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+            cursor: pointer;
+        }
+
+        .bank-section { text-align: left; border-top: 1px solid var(--card-border); padding-top: 16px; }
+        .bank-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+        .bank-heading { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.3; }
+        .bank-hint { font-size: 0.7rem; color: var(--text-muted); text-align: right; line-height: 1.35; }
+
+        .bank-card { background: rgba(15, 23, 42, 0.56); border: 1px solid var(--card-border); border-radius: 18px; padding: 12px; margin-bottom: 10px; }
+        body.light-theme .bank-card { background: rgba(255, 255, 255, 0.68); }
+
+        .bank-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+        .bank-brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+        .bank-badge { font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; color: #fff; white-space: nowrap; flex-shrink: 0; }
+        .bank-short { font-size: 0.74rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bank-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .pill-btn {
+            font-size: 0.68rem; font-weight: 700; padding: 4px 8px; border-radius: 999px;
+            border: 1px solid var(--card-border); background: var(--chip-bg); color: var(--text-main);
+            cursor: pointer; white-space: nowrap; line-height: 1.2; transition: 0.2s;
+        }
+        .pill-btn:hover { border-color: var(--accent); }
+
+        .bank-body { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .bank-info { flex: 1; min-width: 0; font-size: 0.76rem; line-height: 1.55; }
+        .stk-line { font-weight: 800; color: #fb7185; font-size: 0.83rem; margin-bottom: 2px; }
+        .bank-sub-line { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bank-sub-line strong { color: var(--text-main); font-weight: 700; }
+
+        .qr-box { width: 78px; flex-shrink: 0; text-align: center; cursor: pointer; }
+        .qr-box img { width: 74px; height: 74px; object-fit: contain; border-radius: 10px; background: #fff; padding: 2px; border: 1px solid rgba(255, 255, 255, 0.2); display: block; margin: 0 auto 3px; }
+        .qr-box span { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+
+        .qr-status-note {
+            display: none;
+            font-size: 0.78rem;
+            color: #fb7185;
+            margin: 8px 0 12px;
+            line-height: 1.4;
+        }
+        .qr-status-note.show { display: block; }
+        .qr-retry-btn {
+            display: none;
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--accent);
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--text-main);
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .qr-retry-btn.show { display: block; }
+
+        .toast-msg {
+            position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 23, 42, 0.95); color: #fff; border: 1px solid rgba(56, 189, 248, 0.45);
+            padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+            opacity: 0; pointer-events: none; z-index: 40; transition: 0.25s;
+        }
+        .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 35; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .qr-modal.open { display: flex; }
+        .qr-modal-box { width: 100%; max-width: 320px; background: var(--panel-bg); border: 1px solid var(--card-border); border-radius: 22px; padding: 18px 16px; text-align: center; color: var(--text-main); }
+        .qr-modal-box img { width: 230px; height: 230px; object-fit: contain; background: #fff; border-radius: 14px; padding: 6px; margin: 12px auto 10px; display: block; }
+        .qr-modal-title { font-size: 1rem; font-weight: 800; }
+        .qr-modal-stk { font-size: 0.92rem; font-weight: 800; color: #f8fafc; margin-bottom: 4px; }
+        .qr-modal-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
+        .qr-close-btn { width: 100%; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(255, 255, 255, 0.08); color: var(--text-main); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+
+        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 20; display: none; }
+        .drawer-backdrop.open { display: block; }
+
+        .setting-drawer {
+            position: fixed; top: 0; right: -100%; width: 100%; max-width: 350px; height: 100vh;
+            background: var(--panel-bg); backdrop-filter: blur(20px); border-left: 1px solid var(--card-border);
+            z-index: 21; padding: 20px 18px 28px; overflow-y: auto; transition: right 0.28s ease; color: var(--text-main);
+        }
+        .setting-drawer.open { right: 0; }
+        .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--card-border); }
+        .drawer-head h3 { font-size: 1.05rem; font-weight: 700; }
+        .sec-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 10px; }
+        .sec-block { margin-bottom: 22px; }
+        .bg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .bg-choice { border: 1px solid var(--card-border); background: var(--chip-bg); color: var(--text-main); border-radius: 12px; padding: 6px; cursor: pointer; text-align: center; font-size: 0.78rem; font-weight: 600; }
+        .bg-choice img { width: 100%; height: 54px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 4px; }
+        .bg-choice.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+        .theme-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .theme-choice { padding: 10px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--chip-bg); color: var(--text-main); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+        .theme-choice.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.16); }
+        .volume-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: var(--chip-bg);
+        }
+        .volume-box input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+        .volume-val { font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; color: var(--accent); }
+        .playlist { display: flex; flex-direction: column; gap: 8px; }
+        .song-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--chip-bg); cursor: pointer; text-align: left; color: var(--text-main); }
+        .song-item.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.15); }
+        .song-item img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, #f472b6, #a855f7); }
+        .song-item-info { flex: 1; min-width: 0; }
+        .song-item-title { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .song-item-artist { font-size: 0.72rem; color: var(--text-muted); }
+
+        html,
+        body {
+            width: 100%;
+            min-width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            transform: none !important;
+            zoom: 1 !important;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .wrapper {
+            width: 100% !important;
+            max-width: 440px !important;
+            margin-left: auto;
+            margin-right: auto;
+            transform: none !important;
+            zoom: 1 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-backdrop"></div>
+    <div class="click-fx-layer" id="clickFxLayer" aria-hidden="true"></div>
+
+    <div class="wrapper">
+        <div class="top-bar">
+            <div class="status-badge">
+                <span class="dot"></span>
+                <span>Đang Hoạt Động</span>
+            </div>
+            <div class="top-actions">
+                <span class="clock" id="clock">Thứ 6, 18/12/2026 • 9:19:00</span>
+                <button class="icon-btn" id="openSettingBtn" type="button" title="Cài đặt">
+                    <i class="ri-settings-3-line"></i>
+                </button>
+            </div>
+        </div>
+
+        <main class="card" id="profileCard">
+            <div class="card-content">
+                <div class="avatar-box">
+                    <img class="avatar-photo" id="avatarPhoto" src="https://i.imgur.com/4h1h9Mt.jpeg" alt="Avatar" referrerpolicy="no-referrer">
+                    <img id="dragonClawFrame" class="avatar-dragon-frame" alt="Móng vuốt rồng" referrerpolicy="no-referrer">
+                </div>
+
+                <h1 class="name-title">
+                    <span>Nguyễn Ngọc Sơn</span>
+                    <span class="verified-badge" aria-label="Đã xác minh" title="Đã xác minh">
+                        <svg class="verified-wave-ring" viewBox="0 0 100 100" aria-hidden="true">
+                            <path
+                                fill="none"
+                                stroke="rgba(125, 211, 252, 0.55)"
+                                stroke-width="2.5"
+                                d="M50,6 C54,6 56,11 60,12 C64,13 68,9 72,11 C75,13 75,19 78,22 C81,25 87,25 89,28 C91,32 87,36 88,40 C89,44 94,46 94,50 C94,54 89,56 88,60 C87,64 91,68 89,72 C87,75 81,75 78,78 C75,81 75,87 72,89 C68,91 64,87 60,88 C56,89 54,94 50,94 C46,94 44,89 40,88 C36,87 32,91 28,89 C25,87 25,81 22,78 C19,75 13,75 11,72 C9,68 13,64 12,60 C11,56 6,54 6,50 C6,46 11,44 12,40 C13,36 9,32 11,28 C13,25 19,25 22,22 C25,19 25,13 28,11 C32,9 36,13 40,12 C44,11 46,6 50,6 Z"
+                            />
+                        </svg>
+                        <svg class="verified-main" viewBox="0 0 100 100" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="waveBadgeGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#7dd3fc" />
+                                    <stop offset="50%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#2563eb" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                fill="url(#waveBadgeGrad)"
+                                d="M50,9 C54.5,9 57.5,14.2 61.8,15.4 C66.1,16.6 71.5,13.2 75.3,15.7 C79.1,18.2 79.4,24.6 82.6,27.8 C85.8,31 92.2,31.3 94.7,35.1 C97.2,38.9 93.8,44.3 95,48.6 C96.2,52.9 96.2,57.1 95,61.4 C93.8,65.7 97.2,71.1 94.7,74.9 C92.2,78.7 85.8,79 82.6,82.2 C79.4,85.4 79.1,91.8 75.3,94.3 C71.5,96.8 66.1,93.4 61.8,94.6 C57.5,95.8 54.5,91 50,91 C45.5,91 42.5,95.8 38.2,94.6 C33.9,93.4 28.5,96.8 24.7,94.3 C20.9,91.8 20.6,85.4 17.4,82.2 C14.2,79 7.8,78.7 5.3,74.9 C2.8,71.1 6.2,65.7 5,61.4 C3.8,57.1 3.8,52.9 5,48.6 C6.2,44.3 2.8,38.9 5.3,35.1 C7.8,31.3 14.2,31 17.4,27.8 C20.6,24.6 20.9,18.2 24.7,15.7 C28.5,13.2 33.9,16.6 38.2,15.4 C42.5,14.2 45.5,9 50,9 Z"
+                            />
+                            <path
+                                d="M34 52.5L45.5 64L68.5 39"
+                                fill="none"
+                                stroke="#f8fafc"
+                                stroke-width="8.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </span>
+                </h1>
+                <div class="typed-line" id="typedText"></div>
+
+                <div class="bio-list">
+                    <span class="bio-chip">🎵 Nghe Nhạc</span>
+                    <span class="bio-chip">☀️ Đi Chơi</span>
+                    <span class="bio-chip">🔍 Chia sẻ nhiệt tình</span>
+                    <span class="bio-chip">🎮 Chơi game giải trí</span>
+                </div>
+
+                <div class="social-grid">
+                    <a class="social-link" href="https://facebook.com/wusthanhdieu" target="_blank" rel="noopener">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" fill="#1877f2"/>
+                            <path d="M13.6 19.5v-6.7h2.2l.3-2.6h-2.5V8.5c0-.7.2-1.3 1.3-1.3h1.3V4.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v2.1H9v2.6h2.1v6.7h2.5z" fill="#fff"/>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+                    <a class="social-link" href="https://zalo.me/" target="_blank" rel="noopener">
+                        <svg class="social-icon" viewBox="0 0 48 48" aria-hidden="true">
+                            <rect x="2" y="2" width="44" height="44" rx="14" fill="#0068ff"/>
+                            <path d="M24 8c-9.4 0-17 6.8-17 15.2 0 4.4 2.1 8.3 5.5 11.1L10.8 40l6.6-3.2c2.1.6 4.3.9 6.6.9 9.4 0 17-6.8 17-15.2S33.4 8 24 8z" fill="#ffffff"/>
+                            <text x="24" y="27.2" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0068ff" letter-spacing="-0.3">Zalo</text>
+                        </svg>
+                        <span>Zalo</span>
+                    </a>
+                    <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16.6 5.2c.7.8 1.6 1.3 2.7 1.4v2.9c-1.1 0-2.1-.3-3-.9v5.9c0 3.1-2.5 5.6-5.6 5.6S5.1 17.1 5.1 14s2.5-5.6 5.6-5.6c.3 0 .6 0 .9.1v3c-.3-.1-.6-.2-.9-.2-1.5 0-2.7 1.2-2.7 2.7s1.2 2.7 2.7 2.7 2.8-1.1 2.8-2.7V4h2.9z" fill="currentColor"/>
+                        </svg>
+                        <span>TikTok</span>
+                    </a>
+                    <a class="social-link" href="https://m.me/ngson666" target="_blank" rel="noopener">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="msgGrad" x1="0" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#006aff"/>
+                                    <stop offset="55%" stop-color="#00b2ff"/>
+                                    <stop offset="100%" stop-color="#a855f7"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 2.5C6.5 2.5 2.2 6.5 2.2 11.7c0 2.9 1.3 5.5 3.5 7.2v3.1l3.2-1.8c1 .3 2 .4 3.1.4 5.5 0 9.8-4 9.8-9.2S17.5 2.5 12 2.5zm1 12.4-2.5-2.6-4.8 2.6 5.3-5.6 2.5 2.6 4.7-2.6-5.2 5.6z" fill="url(#msgGrad)"/>
+                        </svg>
+                        <span>Messenger</span>
+                    </a>
+                </div>
+
+                <div class="love-pill">
+                    <i class="ri-heart-fill"></i>
+                    <span id="loveDaysText">28/03/2024 · ThanhDieu &amp; Ngoc Tram</span>
+                </div>
+
+                <div class="mini-player" id="miniPlayer">
+                    <div class="mini-player-top">
+                        <div class="vinyl-wrap">
+                            <img class="mini-cover" id="miniCover" src="https://i.imgur.com/YRViTbO.jpeg" alt="Cover" referrerpolicy="no-referrer">
+                        </div>
+                        <div class="mini-meta">
+                            <div class="mini-title" id="miniTitle">Người Dưng</div>
+                            <div class="mini-sub" id="miniAuthor">Olly Murs</div>
+                        </div>
+                        <div class="eq-bars" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="player-controls">
+                            <button class="ctrl-btn" id="prevTrackBtn" type="button" title="Bài trước" aria-label="Bài trước">
+                                <i class="ri-skip-back-fill"></i>
+                            </button>
+                            <button class="mini-btn" id="playToggleBtn" type="button" title="Phát / Tạm dừng" aria-label="Phát hoặc tạm dừng">
+                                <i class="ri-play-fill"></i>
+                            </button>
+                            <button class="ctrl-btn" id="nextTrackBtn" type="button" title="Bài tiếp theo" aria-label="Bài tiếp theo">
+                                <i class="ri-skip-forward-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="seek-row">
+                        <span class="seek-time" id="currentTimeText">0:00</span>
+                        <input class="seek-slider" id="seekSlider" type="range" min="0" max="100" step="0.1" value="0" aria-label="Tua nhạc">
+                        <span class="seek-time total" id="durationTimeText">0:00</span>
+                    </div>
+                </div>
+
+                <section class="bank-section" id="bankSection">
+                    <div class="bank-header">
+                        <div class="bank-heading">Thông Tin Ngân Hàng</div>
+                        <div class="bank-hint">Chạm Để Sao Chép STK Hoặc Quét Mã CK</div>
+                    </div>
+                    <div id="bankList"></div>
+                </section>
+            </div>
+
+            <canvas id="cardSakuraCanvas"></canvas>
+        </main>
+    </div>
+
+    <div class="fps-badge" id="fpsBadge">
+        <span class="fps-label">FPS:60</span>
+        <span class="fps-status"> Mượt Quá😘</span>
+    </div>
+
+    <div class="qr-modal" id="qrModal">
+        <div class="qr-modal-box">
+            <div class="qr-modal-title" id="qrModalTitle">Techcombank (Techcombank)</div>
+            <img id="qrModalImg" src="" alt="QR Code" referrerpolicy="no-referrer">
+            <div class="qr-status-note" id="qrStatusNote">Không tải được mã QR từ VietQR. Vui lòng thử lại hoặc dùng STK bên dưới.</div>
+            <div class="qr-modal-stk" id="qrModalStk">STK: 3699999950</div>
+            <div class="qr-modal-sub" id="qrModalSub">Chủ TK: NGUYEN NGOC SON</div>
+            <button class="qr-retry-btn" id="retryQrBtn" type="button">Tải lại mã QR</button>
+            <button class="qr-close-btn" id="closeQrModalBtn" type="button">Đóng</button>
+        </div>
+    </div>
+
+    <div class="toast-msg" id="toastMsg">Đã sao chép!</div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="setting-drawer" id="settingDrawer">
+        <div class="drawer-head">
+            <h3>Cài Đặt Giao Diện</h3>
+            <button class="icon-btn" id="closeSettingBtn" type="button" title="Đóng">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+
+        <div class="sec-block">
+            <div class="sec-label">Chế độ nền</div>
+            <div class="theme-row">
+                <button class="theme-choice active" id="darkModeBtn" type="button">🌙 Tối</button>
+                <button class="theme-choice" id="lightModeBtn" type="button">☀️ Sáng</button>
+            </div>
+        </div>
+
+        <div class="sec-block">
+            <div class="sec-label">Chế độ hiệu năng</div>
+            <div class="theme-row">
+                <button class="theme-choice active" id="perfAutoBtn" type="button">⚡ Tự động</button>
+                <button class="theme-choice" id="perfSaverBtn" type="button">🍃 Tiết kiệm</button>
+            </div>
+        </div>
+
+        <div class="sec-block">
+            <div class="sec-label">Hoa anh đào trong khung (3.0x)</div>
+            <div class="theme-row">
+                <button class="theme-choice active" id="sakuraOnBtn" type="button">🌸 Đang bật</button>
+                <button class="theme-choice" id="sakuraOffBtn" type="button">🚫 Tắt bớt</button>
+            </div>
+        </div>
+
+        <div class="sec-block">
+            <div class="sec-label">Hiệu ứng khi bấm</div>
+            <div class="theme-row">
+                <button class="theme-choice active" id="clickFxOnBtn" type="button">✨ Đang bật</button>
+                <button class="theme-choice" id="clickFxOffBtn" type="button">🚫 Tắt</button>
+            </div>
+        </div>
+
+        <div class="sec-block">
+            <div class="sec-label">Âm lượng nhạc</div>
+            <div class="volume-box">
+                <i class="ri-volume-up-line"></i>
+                <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                <span class="volume-val" id="volumeVal">80%</span>
+            </div>
+        </div>
+
+        <div class="sec-block">
+            <div class="sec-label">Hình nền</div>
+            <div class="bg-grid" id="bgGrid">
+                <button class="bg-choice active" data-bg="https://i.imgur.com/pI02YUO.jpeg" type="button">
+                    <img src="https://i.imgur.com/pI02YUO.jpeg" alt="" referrerpolicy="no-referrer">
+                    <span>Itachi 1</span>
+                </button>
+                <button class="bg-choice" data-bg="https://i.imgur.com/X4E2hXy.jpeg" type="button">
+                    <img src="https://i.imgur.com/X4E2hXy.jpeg" alt="" referrerpolicy="no-referrer">
+                    <span>Itachi 2</span>
+                </button>
+                <button class="bg-choice" data-bg="https://i.imgur.com/d8HyIxu.jpeg" type="button">
+                    <img src="https://i.imgur.com/d8HyIxu.jpeg" alt="" referrerpolicy="no-referrer">
+                    <span>Itachi 3</span>
+                </button>
+                <button class="bg-choice" data-bg="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1400&q=80" type="button">
+                    <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=500&q=70" alt="" referrerpolicy="no-referrer">
+                    <span>Galaxy</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="sec-block">
+            <div class="sec-label">Danh sách nhạc</div>
+            <div class="playlist" id="playlist"></div>
+        </div>
+    </aside>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <script>
+        const DRAGON_CLAW_URL = "https://i.imgur.com/tGajGH3.png";
+        const fallbackCover = 'https://i.imgur.com/YRViTbO.jpeg';
+        const USE_FALLBACK_COVER_FOR_ALL = true;
+        const STORAGE_KEY = "nns_profile_settings_v2";
+
+        function normalizeMediaUrl(rawUrl, kind = "image") {
+            const url = String(rawUrl || "").trim();
+            if (!url) return "";
+            if (url.startsWith("data:") || url.startsWith("blob:") || url.startsWith("./") || url.startsWith("../") || url.startsWith("/")) {
+                return encodeURI(url);
+            }
+
+            try {
+                const u = new URL(url);
+                const host = u.hostname.toLowerCase();
+
+                if (host === "github.com" && u.pathname.includes("/blob/")) {
+                    u.hostname = "raw.githubusercontent.com";
+                    u.pathname = u.pathname.replace("/blob/", "/");
+                    return u.toString();
+                }
+
+                if (host.includes("dropbox.com")) {
+                    u.searchParams.delete("dl");
+                    u.searchParams.set("raw", "1");
+                    return u.toString();
+                }
+
+                const driveMatch = u.pathname.match(/\/file\/d\/([^/]+)/);
+                if (host.includes("drive.google.com") && driveMatch) {
+                    return `https://drive.google.com/uc?export=${kind === "audio" ? "download" : "view"}&id=${driveMatch[1]}`;
+                }
+
+                if (host === "imgur.com" || host === "www.imgur.com") {
+                    const idMatch = u.pathname.match(/^\/(?:a|gallery|t\/[^/]+)?\/?([A-Za-z0-9]+)$/);
+                    if (idMatch && kind === "image") {
+                        return `https://i.imgur.com/${idMatch[1]}.jpeg`;
+                    }
+                }
+
+                return encodeURI(u.toString());
+            } catch {
+                return encodeURI(url);
+            }
+        }
+
+        function resolveCoverUrl(cover) {
+            if (USE_FALLBACK_COVER_FOR_ALL) return normalizeMediaUrl(fallbackCover, "image");
+            return normalizeMediaUrl(cover || fallbackCover, "image") || normalizeMediaUrl(fallbackCover, "image");
+        }
+
+        function attachSmartImageFallback(imgEl, candidates, finalFallback) {
+            const queue = (candidates || []).map((x) => normalizeMediaUrl(x, "image")).filter(Boolean);
+            const fallback = normalizeMediaUrl(finalFallback, "image");
+            if (fallback) queue.push(fallback);
+            const unique = Array.from(new Set(queue));
+            let idx = 0;
+
+            function tryNext() {
+                if (idx >= unique.length) return;
+                const nextUrl = unique[idx++];
+                if (imgEl.dataset.activeSrc === nextUrl) {
+                    tryNext();
+                    return;
+                }
+                imgEl.dataset.activeSrc = nextUrl;
+                imgEl.src = nextUrl;
+            }
+
+            imgEl.onerror = () => tryNext();
+            tryNext();
+        }
+
+        const defaultSettings = {
+            theme: "dark",
+            bg: "https://i.imgur.com/pI02YUO.jpeg",
+            sakura: true,
+            clickFx: true,
+            perfPolicy: "auto",
+            volume: 80,
+            trackIndex: 0
+        };
+
+        function loadSettings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? { ...defaultSettings, ...JSON.parse(raw) } : { ...defaultSettings };
+            } catch {
+                return { ...defaultSettings };
+            }
+        }
+
+        const settings = loadSettings();
+        function saveSettings() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch {}
+        }
+
+        (function protectContentExceptBank() {
+            const isBankTarget = (target) => !!(target && target.closest && target.closest('#bankSection'));
+            const blockEvent = (e) => { if (isBankTarget(e.target)) return; e.preventDefault(); };
+            document.addEventListener('contextmenu', blockEvent);
+            document.addEventListener('selectstart', blockEvent);
+            document.addEventListener('copy', blockEvent);
+            document.addEventListener('cut', blockEvent);
+            document.addEventListener('dragstart', blockEvent);
+            document.addEventListener('keydown', (e) => {
+                const key = (e.key || '').toLowerCase();
+                const mod = e.ctrlKey || e.metaKey;
+                if (e.key === 'F12' || (mod && e.shiftKey && ['i', 'j', 'c'].includes(key)) || (mod && key === 'u')) { e.preventDefault(); return; }
+                if (mod && ['c', 'x', 'a', 's'].includes(key) && !isBankTarget(e.target)) { e.preventDefault(); }
+            });
+        })();
+
+        (function initAvatarAndFrame() {
+            const avatarEl = document.getElementById("avatarPhoto");
+            attachSmartImageFallback(avatarEl, [avatarEl.getAttribute("src")], fallbackCover);
+
+            const el = document.getElementById("dragonClawFrame");
+            const url = normalizeMediaUrl(DRAGON_CLAW_URL, "image");
+            if (!url) { el.style.display = "none"; return; }
+            el.onload = () => { el.style.display = "block"; };
+            el.onerror = () => { el.style.display = "none"; };
+            el.src = url;
+        })();
+
+        const perfController = (() => {
+            const listeners = new Set();
+            const autoBtn = document.getElementById('perfAutoBtn');
+            const saverBtn = document.getElementById('perfSaverBtn');
+            let mode = settings.perfPolicy === 'saver' ? 'saver' : 'high';
+            let lowCount = 0;
+            let highCount = 0;
+            let smoothFps = null;
+
+            function applyMode(nextMode) {
+                mode = nextMode;
+                document.body.classList.toggle('perf-saver', mode === 'saver');
+                listeners.forEach((fn) => fn(mode));
+            }
+
+            function syncButtons() {
+                const isSaver = settings.perfPolicy === 'saver';
+                autoBtn.classList.toggle('active', !isSaver);
+                saverBtn.classList.toggle('active', isSaver);
+                applyMode(isSaver ? 'saver' : (mode === 'saver' ? 'balanced' : mode));
+            }
+
+            function reportFps(rawFps) {
+                smoothFps = smoothFps === null ? rawFps : smoothFps * 0.65 + rawFps * 0.35;
+                const fps = Math.round(smoothFps);
+
+                if (settings.perfPolicy === 'saver') {
+                    applyMode('saver');
+                    return fps;
+                }
+
+                if (fps < 42) {
+                    lowCount++;
+                    highCount = 0;
+                    if (lowCount >= 2) applyMode('saver');
+                } else if (fps < 55) {
+                    lowCount = 0;
+                    highCount = 0;
+                    applyMode('balanced');
+                } else {
+                    highCount++;
+                    lowCount = 0;
+                    if (highCount >= 2) applyMode('high');
+                }
+                return fps;
+            }
+
+            autoBtn.addEventListener('click', () => { settings.perfPolicy = 'auto'; lowCount = 0; highCount = 0; saveSettings(); syncButtons(); });
+            saverBtn.addEventListener('click', () => { settings.perfPolicy = 'saver'; saveSettings(); syncButtons(); });
+            syncButtons();
+
+            return {
+                getMode: () => mode,
+                onModeChange: (fn) => listeners.add(fn),
+                reportFps
+            };
+        })();
+
+        (function initClickEffect() {
+            const layer = document.getElementById('clickFxLayer');
+            const onBtn = document.getElementById('clickFxOnBtn');
+            const offBtn = document.getElementById('clickFxOffBtn');
+            const colors = ['#38bdf8', '#c084fc', '#f472b6', '#fb7185'];
+            function sync() {
+                onBtn.classList.toggle('active', settings.clickFx);
+                offBtn.classList.toggle('active', !settings.clickFx);
+            }
+            function spawnClickFx(x, y) {
+                if (!settings.clickFx) return;
+                const ripple = document.createElement('span');
+                ripple.className = 'click-ripple';
+                ripple.style.left = `${x}px`; ripple.style.top = `${y}px`;
+                layer.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+                const count = perfController.getMode() === 'saver' ? 3 : 6;
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                    const dist = 24 + Math.random() * 18;
+                    const spark = document.createElement('span');
+                    spark.className = 'click-spark';
+                    spark.style.left = `${x}px`; spark.style.top = `${y}px`;
+                    spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                    spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+                    spark.style.setProperty('--spark-color', colors[i % colors.length]);
+                    layer.appendChild(spark);
+                    spark.addEventListener('animationend', () => spark.remove(), { once: true });
+                }
+            }
+            document.addEventListener('pointerdown', (e) => {
+                if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+                spawnClickFx(e.clientX, e.clientY);
+            }, { passive: true });
+            onBtn.addEventListener('click', () => { settings.clickFx = true; saveSettings(); sync(); });
+            offBtn.addEventListener('click', () => { settings.clickFx = false; saveSettings(); sync(); });
+            sync();
+        })();
+
+        function tickClock() {
+            const now = new Date();
+            const dayIdx = now.getDay();
+            const dayLabel = dayIdx === 0 ? 'CN' : `Thứ ${dayIdx + 1}`;
+            const d = String(now.getDate()).padStart(2, '0');
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const y = now.getFullYear();
+            const h = String(now.getHours());
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${dayLabel}, ${d}/${m}/${y} • ${h}:${mm}:${ss}`;
+        }
+        tickClock(); setInterval(tickClock, 1000);
+
+        (function monitorFps() {
+            const badge = document.getElementById('fpsBadge');
+            let frames = 0, lastTime = performance.now();
+            function loop(now) {
+                if (document.hidden) { requestAnimationFrame(loop); return; }
+                frames++;
+                const elapsed = now - lastTime;
+                if (elapsed >= 500) {
+                    const rawFps = (frames * 1000) / elapsed;
+                    const fps = perfController.reportFps(rawFps);
+                    const statusText = settings.perfPolicy === 'saver'
+                        ? ' Tiết Kiệm🍃'
+                        : fps >= 75 ? ' Mượt Quá😘' : fps >= 50 ? ' Ổn Áp👍' : ' Hơi Lag😅';
+                    badge.innerHTML = `<span class="fps-label">FPS:${fps}</span><span class="fps-status">${statusText}</span>`;
+                    frames = 0; lastTime = now;
+                }
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+        })();
+
+        const lines = ["Hello Everybody 👋", "My name is ThanhDieu.", "I really like website design 🌭"];
+        let lIdx = 0, cIdx = 0, isDeleting = false;
+        function typeStep() {
+            const target = document.getElementById('typedText');
+            const word = lines[lIdx];
+            if (!isDeleting) {
+                target.textContent = word.slice(0, ++cIdx) + '|';
+                if (cIdx === word.length) { isDeleting = true; setTimeout(typeStep, 1500); return; }
+            } else {
+                target.textContent = word.slice(0, --cIdx) + '|';
+                if (cIdx === 0) { isDeleting = false; lIdx = (lIdx + 1) % lines.length; }
+            }
+            setTimeout(typeStep, isDeleting ? 45 : 85);
+        }
+        typeStep();
+
+        (function calcDays() {
+            const start = new Date('2024-03-28T00:00:00');
+            const diffDays = Math.max(0, Math.floor((Date.now() - start.getTime()) / 86400000));
+            document.getElementById('loveDaysText').textContent = `${diffDays} ngày · ThanhDieu & Ngoc Tram`;
+        })();
+
+        const drawer = document.getElementById('settingDrawer');
+        const backdrop = document.getElementById('drawerBackdrop');
+        function setDrawer(open) { drawer.classList.toggle('open', open); backdrop.classList.toggle('open', open); }
+        document.getElementById('openSettingBtn').addEventListener('click', () => setDrawer(true));
+        document.getElementById('closeSettingBtn').addEventListener('click', () => setDrawer(false));
+        backdrop.addEventListener('click', () => setDrawer(false));
+
+        const darkBtn = document.getElementById('darkModeBtn');
+        const lightBtn = document.getElementById('lightModeBtn');
+        function applyTheme() {
+            const isLight = settings.theme === 'light';
+            document.body.classList.toggle('light-theme', isLight);
+            lightBtn.classList.toggle('active', isLight);
+            darkBtn.classList.toggle('active', !isLight);
+        }
+        darkBtn.addEventListener('click', () => { settings.theme = 'dark'; saveSettings(); applyTheme(); });
+        lightBtn.addEventListener('click', () => { settings.theme = 'light'; saveSettings(); applyTheme(); });
+        applyTheme();
+
+        const bgButtons = Array.from(document.querySelectorAll('.bg-choice'));
+        function applyBg() {
+            const matched = bgButtons.find((b) => b.dataset.bg === settings.bg) || bgButtons[0];
+            bgButtons.forEach((b) => b.classList.toggle('active', b === matched));
+            const bgUrl = normalizeMediaUrl(matched.dataset.bg, "image") || normalizeMediaUrl(fallbackCover, "image");
+            document.body.style.backgroundImage = `url('${bgUrl}')`;
+        }
+        bgButtons.forEach(btn => {
+            const thumb = btn.querySelector('img');
+            if (thumb) attachSmartImageFallback(thumb, [thumb.getAttribute('src')], fallbackCover);
+            btn.addEventListener('click', () => {
+                settings.bg = btn.dataset.bg;
+                saveSettings();
+                applyBg();
+            });
+        });
+        applyBg();
+
+        (function cardSakuraEffect() {
+            const SAKURA_SPEED = 3.0;
+            const card = document.getElementById('profileCard');
+            const canvas = document.getElementById('cardSakuraCanvas');
+            const ctx = canvas.getContext('2d');
+            const onBtn = document.getElementById('sakuraOnBtn');
+            const offBtn = document.getElementById('sakuraOffBtn');
+            let width = 1, height = 1, activeCount = settings.perfPolicy === 'saver' ? 10 : 28;
+            function syncSakuraButtons() {
+                onBtn.classList.toggle('active', settings.sakura);
+                offBtn.classList.toggle('active', !settings.sakura);
+            }
+            function resizeCardCanvas() {
+                const rect = card.getBoundingClientRect();
+                width = canvas.width = Math.max(1, Math.floor(rect.width));
+                height = canvas.height = Math.max(1, Math.floor(rect.height));
+            }
+            resizeCardCanvas();
+            window.addEventListener('resize', resizeCardCanvas);
+            if (window.ResizeObserver) new ResizeObserver(resizeCardCanvas).observe(card);
+
+            const palettes = [['#fff0f5', '#f9a8d4', '#ec4899'], ['#ffe4ec', '#f472b6', '#db2777'], ['#fdf2f8', '#fbcfe8', '#f43f5e']];
+            class Petal {
+                constructor(initial = false) { this.reset(initial); }
+                reset(initial = false) {
+                    this.x = Math.random() * (width + 50) - 25;
+                    this.y = initial ? Math.random() * height : -18 - Math.random() * 50;
+                    this.size = 7.5 + Math.random() * 6;
+                    this.speedY = (0.65 + Math.random() * 0.85) * SAKURA_SPEED;
+                    this.speedX = (-0.25 - Math.random() * 0.45) * SAKURA_SPEED;
+                    this.swayAmp = 0.6 + Math.random() * 0.9;
+                    this.swaySpeed = (0.015 + Math.random() * 0.016) * SAKURA_SPEED;
+                    this.swayPhase = Math.random() * Math.PI * 2;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spinSpeed = (Math.random() - 0.5) * 0.035 * SAKURA_SPEED;
+                    this.flipPhase = Math.random() * Math.PI * 2;
+                    this.flipSpeed = (0.03 + Math.random() * 0.035) * SAKURA_SPEED;
+                    this.alpha = 0.65 + Math.random() * 0.2;
+                    this.palette = palettes[Math.floor(Math.random() * palettes.length)];
+                }
+                update(time) {
+                    this.swayPhase += this.swaySpeed; this.flipPhase += this.flipSpeed; this.angle += this.spinSpeed;
+                    const breeze = Math.sin(time * 0.002) * 0.25 * SAKURA_SPEED;
+                    this.x += this.speedX + breeze + Math.sin(this.swayPhase) * this.swayAmp * 0.35;
+                    this.y += this.speedY + Math.cos(this.swayPhase) * 0.1;
+                    if (this.y > height + 24 || this.x < -50 || this.x > width + 50) this.reset(false);
+                }
+                draw() {
+                    const s = this.size, flipScale = Math.max(0.3, Math.abs(Math.cos(this.flipPhase)));
+                    ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle); ctx.scale(1, flipScale); ctx.globalAlpha = this.alpha;
+                    const grad = ctx.createRadialGradient(-s * 0.15, -s * 0.2, s * 0.08, 0, 0, s * 1.15);
+                    grad.addColorStop(0, this.palette[0]); grad.addColorStop(0.55, this.palette[1]); grad.addColorStop(1, this.palette[2]);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s * 0.78);
+                    ctx.bezierCurveTo(s * 0.76, s * 0.35, s * 0.88, -s * 0.48, s * 0.17, -s * 0.82);
+                    ctx.lineTo(0, -s * 0.48); ctx.lineTo(-s * 0.17, -s * 0.82);
+                    ctx.bezierCurveTo(-s * 0.88, -s * 0.48, -s * 0.76, s * 0.35, 0, s * 0.78);
+                    ctx.closePath(); ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'; ctx.lineWidth = 0.7;
+                    ctx.beginPath(); ctx.moveTo(0, s * 0.65); ctx.quadraticCurveTo(s * 0.04, 0, 0, -s * 0.46); ctx.stroke();
+                    ctx.restore();
+                }
+            }
+            const petals = Array.from({ length: 28 }, () => new Petal(true));
+            perfController.onModeChange((mode) => {
+                activeCount = mode === 'high' ? 28 : mode === 'balanced' ? 18 : 10;
+            });
+            function animate(now = 0) {
+                ctx.clearRect(0, 0, width, height);
+                if (settings.sakura && !document.hidden) {
+                    const count = Math.min(activeCount, petals.length);
+                    for (let i = 0; i < count; i++) { petals[i].update(now); petals[i].draw(); }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+            onBtn.addEventListener('click', () => { settings.sakura = true; saveSettings(); syncSakuraButtons(); });
+            offBtn.addEventListener('click', () => { settings.sakura = false; saveSettings(); syncSakuraButtons(); });
+            syncSakuraButtons();
+        })();
+
+        const banks = [
+            { badge: "Techcombank", badgeColor: "#e11d48", shortName: "Techcombank", bankBin: "970407", stk: "3699999950", owner: "NGUYEN NGOC SON", content: "KAYS VN DONATE" },
+            { badge: "BIDV", badgeColor: "#be123c", shortName: "BIDV", bankBin: "970418", stk: "8940148270", owner: "NGUYEN NGOC SON", content: "KAYS VN" }
+        ];
+
+        function buildQrUrlFromStk(bank) {
+            const cleanStk = String(bank.stk || '').replace(/\D/g, '');
+            const params = new URLSearchParams({ accountName: bank.owner || '', addInfo: bank.content || '' });
+            return `https://img.vietqr.io/image/${bank.bankBin}-${cleanStk}-compact2.png?${params.toString()}`;
+        }
+
+        const toastEl = document.getElementById('toastMsg');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg; toastEl.classList.add('show');
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
+            else {
+                const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+                ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+            }
+            showToast(`Đã sao chép ${label}`);
+        }
+
+        const qrModal = document.getElementById('qrModal');
+        const qrModalImg = document.getElementById('qrModalImg');
+        const qrStatusNote = document.getElementById('qrStatusNote');
+        const retryQrBtn = document.getElementById('retryQrBtn');
+        let activeQrUrl = '';
+
+        function attachQrImage(imgEl, qrUrl, options = {}) {
+            const { onError, onLoad } = options;
+            let retried = false;
+            imgEl.referrerPolicy = 'no-referrer';
+            imgEl.style.display = 'block';
+            imgEl.onload = () => {
+                if (typeof onLoad === 'function') onLoad();
+            };
+            imgEl.onerror = () => {
+                if (!retried) {
+                    retried = true;
+                    const sep = qrUrl.includes('?') ? '&' : '?';
+                    imgEl.src = `${qrUrl}${sep}_r=${Date.now()}`;
+                } else {
+                    imgEl.removeAttribute('src');
+                    imgEl.style.display = 'none';
+                    if (typeof onError === 'function') onError();
+                }
+            };
+            imgEl.src = qrUrl;
+        }
+
+        function loadModalQr(qrUrl) {
+            activeQrUrl = qrUrl;
+            qrStatusNote.classList.remove('show');
+            retryQrBtn.classList.remove('show');
+            attachQrImage(qrModalImg, qrUrl, {
+                onLoad: () => {
+                    qrStatusNote.classList.remove('show');
+                    retryQrBtn.classList.remove('show');
+                },
+                onError: () => {
+                    qrStatusNote.classList.add('show');
+                    retryQrBtn.classList.add('show');
+                }
+            });
+        }
+
+        retryQrBtn.addEventListener('click', () => {
+            if (activeQrUrl) loadModalQr(activeQrUrl);
+        });
+
+        function openQrModal(b, qrUrl) {
+            document.getElementById('qrModalTitle').textContent = `${b.badge} (${b.shortName})`;
+            document.getElementById('qrModalStk').textContent = `STK: ${b.stk}`;
+            document.getElementById('qrModalSub').textContent = `Chủ TK: ${b.owner}`;
+            loadModalQr(qrUrl);
+            qrModal.classList.add('open');
+        }
+        document.getElementById('closeQrModalBtn').addEventListener('click', () => qrModal.classList.remove('open'));
+        qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+
+        const bankListEl = document.getElementById('bankList');
+        banks.forEach((b) => {
+            const qrUrl = buildQrUrlFromStk(b);
+            const card = document.createElement('div');
+            card.className = 'bank-card';
+            card.innerHTML = `
+                <div class="bank-top">
+                    <div class="bank-brand">
+                        <span class="bank-badge" style="background:${b.badgeColor}">${b.badge}</span>
+                        <span class="bank-short">${b.shortName}</span>
+                    </div>
+                    <div class="bank-actions">
+                        <button class="pill-btn btn-qr" type="button">QR</button>
+                        <button class="pill-btn btn-stk" type="button">Copy STK</button>
+                        <button class="pill-btn btn-info" type="button">Copy info</button>
+                    </div>
+                </div>
+                <div class="bank-body">
+                    <div class="bank-info">
+                        <div class="stk-line">STK: ${b.stk}</div>
+                        <div class="bank-sub-line">Tên TK: <strong>${b.owner}</strong></div>
+                        <div class="bank-sub-line">Nội dung: <strong>${b.content}</strong></div>
+                    </div>
+                    <div class="qr-box" title="Chạm để xem QR lớn">
+                        <img class="qr-thumb" alt="Mã QR ${b.stk}" referrerpolicy="no-referrer">
+                        <span>Mã QR</span>
+                    </div>
+                </div>
+            `;
+            const qrThumb = card.querySelector('.qr-thumb');
+            const qrLabel = card.querySelector('.qr-box span');
+            attachQrImage(qrThumb, qrUrl, {
+                onError: () => { qrLabel.textContent = 'QR lỗi'; }
+            });
+            card.querySelector('.btn-qr').addEventListener('click', () => openQrModal(b, qrUrl));
+            card.querySelector('.qr-box').addEventListener('click', () => openQrModal(b, qrUrl));
+            card.querySelector('.btn-stk').addEventListener('click', () => copyText(b.stk, 'STK'));
+            card.querySelector('.btn-info').addEventListener('click', () => copyText(`${b.badge} - STK: ${b.stk} - CTK: ${b.owner} - ND: ${b.content}`, 'thông tin CK'));
+            bankListEl.appendChild(card);
+        });
+
+        const tracks = [
+            { title: "Người Dưng", author: "Olly Murs", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3", cover: "https://i.imgur.com/dxVZLOG.png" },
+            { title: "Em thu cô ta", author: "Bản Chuẩn tiktok", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/emthuacota.mp3", cover: "https://i.imgur.com/e28b0dD.png" },
+            { title: "Hoa Phận Ái Lưu", author: "Bản tiktok", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/hoaphanailuu.mp3", cover: "https://i.imgur.com/DAaTklq.png" },
+            { title: "Tìm em", author: "Bảo Anh", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/timem.mp3", cover: "https://i.imgur.com/GEOKT8b.png" },
+            { title: "Hoa Cỏ Lau", author: "Phong Max", url: "https://files.catbox.moe/acg0vl.mp3", cover: "https://i.imgur.com/dxVZLOG.png" },
+            { title: "Chữ Văn Vương", author: "GitHub Audio", url: "", cover: "https://i.imgur.com/dxVZLOG.png" },
+            { title: "Người Dưng", author: "GitHub Audio", url: "", cover: "https://i.imgur.com/e28b0dD.png" },
+            { title: "Bài Hát 08", author: "Thêm link MP3", url: "", cover: "https://i.imgur.com/DAaTklq.png" },
+            { title: "Bài Hát 09", author: "Thêm link MP3", url: "", cover: "https://i.imgur.com/GEOKT8b.png" },
+            { title: "Bài Hát 10", author: "Thêm link MP3", url: "", cover: "https://i.imgur.com/dxVZLOG.png" }
+        ];
+
+        const audio = document.getElementById('audioPlayer'), miniPlayer = document.getElementById('miniPlayer'), playBtn = document.getElementById('playToggleBtn'), prevBtn = document.getElementById('prevTrackBtn'), nextBtn = document.getElementById('nextTrackBtn'), miniCover = document.getElementById('miniCover'), playlistEl = document.getElementById('playlist');
+        const volumeSlider = document.getElementById('volumeSlider'), volumeVal = document.getElementById('volumeVal');
+        const seekSlider = document.getElementById('seekSlider'), currentTimeText = document.getElementById('currentTimeText'), durationTimeText = document.getElementById('durationTimeText');
+        let currentTrack = Math.min(Math.max(Number(settings.trackIndex) || 0, 0), tracks.length - 1);
+        let isSeeking = false;
+
+        function formatTime(sec) {
+            if (!Number.isFinite(sec) || sec < 0) return '0:00';
+            const totalSec = Math.floor(sec);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${mins}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateSeekUi(currentSec, durationSec) {
+            const safeDur = Number.isFinite(durationSec) && durationSec > 0 ? durationSec : 0;
+            const safeCur = Math.min(Math.max(Number.isFinite(currentSec) ? currentSec : 0, 0), safeDur || 0);
+            const pct = safeDur > 0 ? (safeCur / safeDur) * 100 : 0;
+            seekSlider.max = safeDur > 0 ? String(safeDur) : '100';
+            seekSlider.value = String(safeCur);
+            seekSlider.style.setProperty('--seek-pct', `${pct}%`);
+            currentTimeText.textContent = formatTime(safeCur);
+            durationTimeText.textContent = formatTime(safeDur);
+        }
+
+        function applyVolume() {
+            const v = Math.min(Math.max(Number(settings.volume) || 0, 0), 100);
+            audio.volume = v / 100;
+            volumeSlider.value = String(v);
+            volumeVal.textContent = `${v}%`;
+        }
+        volumeSlider.addEventListener('input', () => {
+            settings.volume = Number(volumeSlider.value);
+            saveSettings();
+            applyVolume();
+        });
+        applyVolume();
+
+        function renderPlaylist() {
+            playlistEl.innerHTML = '';
+            tracks.forEach((t, idx) => {
+                const item = document.createElement('button'); item.type = 'button';
+                item.className = 'song-item' + (idx === currentTrack ? ' active' : '');
+                item.innerHTML = `<img class="song-thumb" alt=""><div class="song-item-info"><div class="song-item-title">${t.title}</div><div class="song-item-artist">${t.author}</div></div>`;
+                const thumb = item.querySelector('.song-thumb');
+                attachSmartImageFallback(thumb, [resolveCoverUrl(t.cover), t.cover], fallbackCover);
+                item.addEventListener('click', () => selectTrack(idx, true));
+                playlistEl.appendChild(item);
+            });
+        }
+        function syncPlayIcon() {
+            const isPlaying = !audio.paused;
+            miniPlayer.classList.toggle('playing', isPlaying);
+            playBtn.innerHTML = isPlaying ? '<i class="ri-pause-fill"></i>' : '<i class="ri-play-fill"></i>';
+        }
+        function selectTrack(idx, autoplay) {
+            currentTrack = (idx + tracks.length) % tracks.length;
+            settings.trackIndex = currentTrack;
+            saveSettings();
+            const t = tracks[currentTrack];
+            updateSeekUi(0, 0);
+            document.getElementById('miniTitle').textContent = t.title;
+            document.getElementById('miniAuthor').textContent = t.author;
+            attachSmartImageFallback(miniCover, [resolveCoverUrl(t.cover), t.cover], fallbackCover);
+            renderPlaylist();
+
+            const audioUrl = normalizeMediaUrl(t.url, "audio");
+            if (!audioUrl) {
+                audio.pause();
+                audio.removeAttribute('src');
+                audio.load();
+                syncPlayIcon();
+                if (autoplay) showToast('Bài này chưa có link MP3');
+                return;
+            }
+
+            audio.src = audioUrl;
+            audio.load();
+            if (autoplay) audio.play().catch(() => showToast('Không phát được link MP3')).finally(syncPlayIcon);
+            else syncPlayIcon();
+        }
+
+        function prevTrack() {
+            const shouldAutoplay = !audio.paused;
+            if (audio.currentTime > 3) {
+                audio.currentTime = 0;
+                updateSeekUi(0, audio.duration);
+                return;
+            }
+            selectTrack(currentTrack - 1, shouldAutoplay);
+        }
+
+        function nextTrack() {
+            const shouldAutoplay = !audio.paused;
+            selectTrack(currentTrack + 1, shouldAutoplay);
+        }
+
+        prevBtn.addEventListener('click', prevTrack);
+        nextBtn.addEventListener('click', nextTrack);
+
+        seekSlider.addEventListener('pointerdown', () => { isSeeking = true; });
+        seekSlider.addEventListener('input', () => {
+            const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+            const targetSec = Number(seekSlider.value) || 0;
+            const pct = dur > 0 ? (targetSec / dur) * 100 : 0;
+            seekSlider.style.setProperty('--seek-pct', `${pct}%`);
+            currentTimeText.textContent = formatTime(targetSec);
+        });
+        function commitSeek() {
+            if (!isSeeking) return;
+            const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+            if (dur > 0) {
+                audio.currentTime = Math.min(Math.max(Number(seekSlider.value) || 0, 0), dur);
+            }
+            isSeeking = false;
+        }
+        seekSlider.addEventListener('change', commitSeek);
+        seekSlider.addEventListener('pointerup', commitSeek);
+        seekSlider.addEventListener('pointercancel', () => { isSeeking = false; });
+
+        audio.addEventListener('loadedmetadata', () => updateSeekUi(audio.currentTime, audio.duration));
+        audio.addEventListener('durationchange', () => updateSeekUi(audio.currentTime, audio.duration));
+        audio.addEventListener('timeupdate', () => {
+            if (isSeeking) return;
+            updateSeekUi(audio.currentTime, audio.duration);
+        });
+
+        playBtn.addEventListener('click', () => {
+            if (!tracks[currentTrack]?.url) {
+                showToast('Bài này chưa có link MP3');
+                return;
+            }
+            if (audio.paused) audio.play().catch(() => showToast('Không phát được link MP3')).finally(syncPlayIcon);
+            else { audio.pause(); syncPlayIcon(); }
+        });
+        audio.addEventListener('play', syncPlayIcon); audio.addEventListener('pause', syncPlayIcon);
+        audio.addEventListener('ended', () => {
+            updateSeekUi(0, audio.duration);
+            selectTrack(currentTrack + 1, true);
+        });
+        selectTrack(currentTrack, false);
+    </script>
+</body>
+</html>
