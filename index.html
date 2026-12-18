@@ -1572,7 +1572,6 @@
                     <div class="bank-actions">
                         <button class="pill-btn btn-qr" type="button">QR</button>
                         <button class="pill-btn btn-stk" type="button">Copy STK</button>
-                        <button class="pill-btn btn-info" type="button">Copy info</button>
                     </div>
                 </div>
                 <div class="bank-body">
@@ -1595,7 +1594,6 @@
             card.querySelector('.btn-qr').addEventListener('click', () => openQrModal(b, qrUrl));
             card.querySelector('.qr-box').addEventListener('click', () => openQrModal(b, qrUrl));
             card.querySelector('.btn-stk').addEventListener('click', () => copyText(b.stk, 'STK'));
-            card.querySelector('.btn-info').addEventListener('click', () => copyText(`${b.badge} - STK: ${b.stk} - CTK: ${b.owner} - ND: ${b.content}`, 'thông tin CK'));
             bankListEl.appendChild(card);
         });
 
