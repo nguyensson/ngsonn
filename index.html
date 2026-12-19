@@ -368,68 +368,40 @@
         .name-title {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             font-size: 1.38rem;
             font-weight: 800;
             margin-bottom: 4px;
+            overflow: visible;
         }
-        .verified-badge {
+
+        /* Tích xanh sprite 20 frame (tick_0.png -> tick_19.png) + fallback SVG */
+        .verified-slot {
             position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             margin-left: 2px;
             vertical-align: middle;
             flex-shrink: 0;
         }
-        .verified-badge::before {
-            content: "";
-            position: absolute;
-            inset: -5px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, rgba(59, 130, 246, 0.14) 55%, transparent 75%);
-            filter: blur(5px);
-            animation: verifiedWaveGlow 2.4s ease-in-out infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .verified-wave-ring {
-            position: absolute;
-            inset: -4px;
-            width: calc(100% + 8px);
-            height: calc(100% + 8px);
-            pointer-events: none;
-            z-index: 0;
-            animation: verifiedSpinWave 7s linear infinite;
-        }
-        .verified-badge svg.verified-main {
-            position: relative;
-            z-index: 1;
+        .verified-tick-img {
             width: 24px;
             height: 24px;
+            object-fit: contain;
             display: block;
-            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
-            animation: verifiedBreath 2.4s ease-in-out infinite;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65));
         }
-        @keyframes verifiedBreath {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.09); }
+        .verified-fallback-svg {
+            width: 22px;
+            height: 22px;
+            display: none;
+            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.75));
         }
-        @keyframes verifiedWaveGlow {
-            0%, 100% { transform: scale(0.88); opacity: 0.45; }
-            50% { transform: scale(1.28); opacity: 0.95; }
-        }
-        @keyframes verifiedSpinWave {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .verified-badge::before,
-            .verified-wave-ring,
-            .verified-badge svg.verified-main { animation: none; }
-        }
+        .verified-slot.use-fallback .verified-tick-img { display: none; }
+        .verified-slot.use-fallback .verified-fallback-svg { display: block; }
 
         .typed-line {
             min-height: 22px;
@@ -520,6 +492,7 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
             font-size: 0.84rem;
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
             margin-bottom: 14px;
         }
         .love-pill i { color: #fb7185; }
@@ -803,7 +776,7 @@
                 <span>Đang Hoạt Động</span>
             </div>
             <div class="top-actions">
-                <span class="clock" id="clock">Thứ 6, 18/12/2026 | 09:19:00</span>
+                <span class="clock" id="clock">Thứ 7, 19/12/2026 | 07:51:00</span>
                 <button class="icon-btn" id="openSettingBtn" type="button" title="Cài đặt">
                     <i class="ri-settings-3-line"></i>
                 </button>
@@ -815,40 +788,22 @@
                 <div class="avatar-box">
                     <canvas id="avatarFireCanvas" aria-hidden="true"></canvas>
                     <img class="avatar-photo" id="avatarPhoto" src="https://i.imgur.com/4h1h9Mt.jpeg" alt="Avatar" referrerpolicy="no-referrer">
-                    <img id="dragonClawFrame" class="avatar-dragon-frame" alt="Móng vuốt rồng" referrerpolicy="no-referrer">
+                    <img id="dragonClawFrame" class="avatar-dragon-frame" src="https://nguyensson.github.io/ngsonn/mong-vuot-rong.png" alt="Móng vuốt rồng" referrerpolicy="no-referrer">
                 </div>
 
                 <h1 class="name-title">
                     <span>Nguyễn Ngọc Sơn</span>
-                    <span class="verified-badge" aria-label="Đã xác minh" title="Đã xác minh">
-                        <svg class="verified-wave-ring" viewBox="0 0 100 100" aria-hidden="true">
-                            <path
-                                fill="none"
-                                stroke="rgba(125, 211, 252, 0.55)"
-                                stroke-width="2.5"
-                                d="M50,6 C54,6 56,11 60,12 C64,13 68,9 72,11 C75,13 75,19 78,22 C81,25 87,25 89,28 C91,32 87,36 88,40 C89,44 94,46 94,50 C94,54 89,56 88,60 C87,64 91,68 89,72 C87,75 81,75 78,78 C75,81 75,87 72,89 C68,91 64,87 60,88 C56,89 54,94 50,94 C46,94 44,89 40,88 C36,87 32,91 28,89 C25,87 25,81 22,78 C19,75 13,75 11,72 C9,68 13,64 12,60 C11,56 6,54 6,50 C6,46 11,44 12,40 C13,36 9,32 11,28 C13,25 19,25 22,22 C25,19 25,13 28,11 C32,9 36,13 40,12 C44,11 46,6 50,6 Z"
-                            />
-                        </svg>
-                        <svg class="verified-main" viewBox="0 0 100 100" aria-hidden="true">
+                    <span class="verified-slot" id="verifiedSlot" aria-label="Đã xác minh" title="Đã xác minh">
+                        <img src="https://nguyensson.github.io/ngsonn/tick_0.png" class="verified-tick-img" alt="verified">
+                        <svg class="verified-fallback-svg" viewBox="0 0 100 100" aria-hidden="true">
                             <defs>
-                                <linearGradient id="waveBadgeGrad" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#7dd3fc" />
-                                    <stop offset="50%" stop-color="#3b82f6" />
+                                <linearGradient id="pqmStarGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#38bdf8" />
                                     <stop offset="100%" stop-color="#2563eb" />
                                 </linearGradient>
                             </defs>
-                            <path
-                                fill="url(#waveBadgeGrad)"
-                                d="M50,9 C54.5,9 57.5,14.2 61.8,15.4 C66.1,16.6 71.5,13.2 75.3,15.7 C79.1,18.2 79.4,24.6 82.6,27.8 C85.8,31 92.2,31.3 94.7,35.1 C97.2,38.9 93.8,44.3 95,48.6 C96.2,52.9 96.2,57.1 95,61.4 C93.8,65.7 97.2,71.1 94.7,74.9 C92.2,78.7 85.8,79 82.6,82.2 C79.4,85.4 79.1,91.8 75.3,94.3 C71.5,96.8 66.1,93.4 61.8,94.6 C57.5,95.8 54.5,91 50,91 C45.5,91 42.5,95.8 38.2,94.6 C33.9,93.4 28.5,96.8 24.7,94.3 C20.9,91.8 20.6,85.4 17.4,82.2 C14.2,79 7.8,78.7 5.3,74.9 C2.8,71.1 6.2,65.7 5,61.4 C3.8,57.1 3.8,52.9 5,48.6 C6.2,44.3 2.8,38.9 5.3,35.1 C7.8,31.3 14.2,31 17.4,27.8 C20.6,24.6 20.9,18.2 24.7,15.7 C28.5,13.2 33.9,16.6 38.2,15.4 C42.5,14.2 45.5,9 50,9 Z"
-                            />
-                            <path
-                                d="M34 52.5L45.5 64L68.5 39"
-                                fill="none"
-                                stroke="#f8fafc"
-                                stroke-width="8.5"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            />
+                            <path fill="url(#pqmStarGrad)" d="M50 4l11.2 9.4 14.5-1.2 3.2 14.2 12.6 7.4-5.7 13.4 5.7 13.4-12.6 7.4-3.2 14.2-14.5-1.2L50 96l-11.2-9.4-14.5 1.2-3.2-14.2-12.6-7.4 5.7-13.4-5.7-13.4 12.6-7.4 3.2-14.2 14.5 1.2z" />
+                            <path d="M31 52.5L44.5 66L70.5 38" fill="none" stroke="#ffffff" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </span>
                 </h1>
@@ -900,7 +855,7 @@
 
                 <div class="love-pill">
                     <i class="ri-heart-fill"></i>
-                    <span id="loveDaysText">21/07/2006 · Độc Thân</span>
+                    <span id="loveDaysText">Độc Thân 0 | 00:00:00 ngày</span>
                 </div>
 
                 <div class="mini-player" id="miniPlayer">
@@ -1047,7 +1002,7 @@
     <audio id="audioPlayer" preload="metadata"></audio>
 
     <script>
-        const DRAGON_CLAW_URL = "https://i.imgur.com/tGajGH3.png";
+        const DRAGON_CLAW_URL = "https://nguyensson.github.io/ngsonn/mong-vuot-rong.png";
         const fallbackCover = 'https://i.imgur.com/YRViTbO.jpeg';
         const USE_FALLBACK_COVER_FOR_ALL = true;
         const STORAGE_KEY = "nns_profile_settings_v2";
@@ -1231,6 +1186,53 @@
             };
         })();
 
+        /* Cơ chế tích xanh 20 frame (tick_0.png -> tick_19.png) từ GitHub Pages */
+        (function initVerifiedSpriteTicks() {
+            const slot = document.getElementById('verifiedSlot');
+            const verifiedTicks = document.querySelectorAll('.verified-tick-img');
+            if (!verifiedTicks.length) return;
+
+            const totalFrames = 20; // tick_0.png -> tick_19.png
+            const frameSpeed = 50; // 20fps
+            const basePath = 'https://nguyensson.github.io/ngsonn/';
+
+            const probe = new Image();
+            let available = false;
+            let loadedCount = 0;
+            const images = [];
+
+            function enableFallback() {
+                if (slot) slot.classList.add('use-fallback');
+            }
+
+            probe.onload = () => {
+                available = true;
+                if (slot) slot.classList.remove('use-fallback');
+                for (let i = 0; i < totalFrames; i++) {
+                    const img = new Image();
+                    img.decoding = 'async';
+                    img.onload = () => { loadedCount++; };
+                    img.src = `${basePath}tick_${i}.png`;
+                    images.push(img);
+                }
+            };
+            probe.onerror = enableFallback;
+            probe.src = `${basePath}tick_0.png`;
+
+            let frame = 0;
+            setInterval(() => {
+                if (!available || document.hidden || settings.perfPolicy === 'saver') return;
+                if (loadedCount < totalFrames) return;
+                const currentImg = images[frame];
+                if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) {
+                    verifiedTicks.forEach((tick) => {
+                        tick.src = currentImg.src;
+                    });
+                }
+                frame = (frame + 1) % totalFrames;
+            }, frameSpeed);
+        })();
+
         (function avatarFireBorderEffect() {
             const canvas = document.getElementById('avatarFireCanvas');
             if (!canvas) return;
@@ -1244,28 +1246,23 @@
 
             const cx = size / 2;
             const cy = size / 2;
-            const ringRadius = 42.5; // ôm khít viền avatar 82x82 (bán kính 41)
+            const ringRadius = 42.5;
 
             let sparkCount = perfController.getMode() === 'saver' ? 14 : 28;
             const sparks = [];
 
-            function createSpark(randomAngle = true) {
-                const angle = randomAngle
-                    ? Math.random() * Math.PI * 2
-                    : Math.random() * Math.PI * 2;
-                const speed = 18 + Math.random() * 26;
+            function createSpark() {
                 return {
-                    angle,
+                    angle: Math.random() * Math.PI * 2,
                     radiusOffset: (Math.random() - 0.5) * 4,
                     life: Math.random(),
                     decay: 0.9 + Math.random() * 1.15,
                     size: 2.2 + Math.random() * 3.4,
-                    drift: (Math.random() - 0.5) * 0.7,
-                    speed
+                    drift: (Math.random() - 0.5) * 0.7
                 };
             }
 
-            for (let i = 0; i < 32; i++) sparks.push(createSpark(true));
+            for (let i = 0; i < 32; i++) sparks.push(createSpark());
 
             perfController.onModeChange((mode) => {
                 sparkCount = mode === 'high' ? 28 : mode === 'balanced' ? 20 : 14;
@@ -1283,7 +1280,6 @@
                     return;
                 }
 
-                // Vòng lửa chính uốn lượn vừa khít avatar
                 const segs = 72;
                 ctx.save();
                 ctx.beginPath();
@@ -1313,19 +1309,17 @@
                 ctx.shadowBlur = perfController.getMode() === 'saver' ? 6 : 14;
                 ctx.stroke();
 
-                // Lõi lửa sáng bên trong
                 ctx.strokeStyle = 'rgba(255, 250, 220, 0.72)';
                 ctx.lineWidth = 1.6;
                 ctx.shadowBlur = 0;
                 ctx.stroke();
                 ctx.restore();
 
-                // Tia lửa bốc lên quanh viền
                 for (let i = 0; i < sparkCount; i++) {
                     const s = sparks[i];
                     s.life += s.decay * dt;
                     if (s.life >= 1) {
-                        sparks[i] = createSpark(false);
+                        sparks[i] = createSpark();
                         continue;
                     }
                     const p = s.life;
@@ -1442,8 +1436,19 @@
 
         (function calcDays() {
             const start = new Date('2006-07-21T00:00:00');
-            const diffDays = Math.max(0, Math.floor((Date.now() - start.getTime()) / 86400000));
-            document.getElementById('loveDaysText').textContent = `Độc Thân ${diffDays} ngày`;
+            const el = document.getElementById('loveDaysText');
+            function updateSingleTimer() {
+                const diffMs = Math.max(0, Date.now() - start.getTime());
+                const totalSec = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSec / 86400);
+                const remSec = totalSec % 86400;
+                const hours = String(Math.floor(remSec / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((remSec % 3600) / 60)).padStart(2, '0');
+                const secs = String(remSec % 60).padStart(2, '0');
+                el.textContent = `Độc Thân ${days} | ${hours}:${mins}:${secs} ngày`;
+            }
+            updateSingleTimer();
+            setInterval(updateSingleTimer, 1000);
         })();
 
         const drawer = document.getElementById('settingDrawer');
