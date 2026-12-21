@@ -12,36 +12,32 @@
     <style>
         :root {
             --bg-main: #090d16;
-            --bg-overlay: radial-gradient(circle at 20% 12%, rgba(56, 189, 248, 0.22), transparent 45%),
-                          radial-gradient(circle at 85% 24%, rgba(168, 85, 247, 0.2), transparent 48%),
-                          linear-gradient(180deg, rgba(9, 13, 22, 0.48), rgba(9, 13, 22, 0.8));
-            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(17, 24, 39, 0.64) 45%, rgba(15, 23, 42, 0.82));
-            --card-border: rgba(255, 255, 255, 0.24);
-            --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+            --bg-overlay: linear-gradient(180deg, rgba(6, 10, 18, 0.30), rgba(6, 10, 18, 0.56));
+            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(15, 23, 42, 0.26) 100%);
+            --card-border: rgba(255, 255, 255, 0.26);
+            --glass-shine: inset 0 1.2px 0 rgba(255, 255, 255, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
             --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
-            --chip-border: rgba(255, 255, 255, 0.18);
+            --text-muted: #e2e8f0;
+            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+            --chip-border: rgba(255, 255, 255, 0.28);
             --accent: #38bdf8;
             --accent-2: #a855f7;
-            --panel-bg: linear-gradient(160deg, rgba(24, 34, 52, 0.96), rgba(9, 13, 22, 0.98));
+            --panel-bg: linear-gradient(160deg, rgba(15, 23, 42, 0.86), rgba(9, 13, 22, 0.94));
         }
 
         body.light-theme {
             --bg-main: #eef2ff;
-            --bg-overlay: radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.28), transparent 46%),
-                          radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.22), transparent 50%),
-                          linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(226, 232, 240, 0.74));
-            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.66) 55%, rgba(241, 245, 249, 0.84));
-            --card-border: rgba(255, 255, 255, 0.84);
-            --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            --bg-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(226, 232, 240, 0.52));
+            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.30) 55%, rgba(241, 245, 249, 0.50) 100%);
+            --card-border: rgba(255, 255, 255, 0.78);
+            --glass-shine: inset 0 1.2px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
             --text-main: #0f172a;
-            --text-muted: #475569;
-            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5));
-            --chip-border: rgba(255, 255, 255, 0.88);
+            --text-muted: #334155;
+            --chip-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.32));
+            --chip-border: rgba(255, 255, 255, 0.85);
             --accent: #0284c7;
             --accent-2: #7c3aed;
-            --panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(241, 245, 249, 0.99));
+            --panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.90), rgba(241, 245, 249, 0.96));
         }
 
         * {
@@ -164,13 +160,16 @@
             margin-bottom: 14px;
             padding: 8px 12px;
             background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(8px) saturate(130%);
+            -webkit-backdrop-filter: blur(8px) saturate(130%);
             border: 1px solid var(--card-border);
-            box-shadow: var(--glass-shine), 0 8px 20px rgba(0, 0, 0, 0.22);
+            box-shadow: var(--glass-shine), 0 10px 26px rgba(0, 0, 0, 0.28);
             border-radius: 999px;
             font-size: 0.78rem;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
         }
+        body.light-theme .top-bar { text-shadow: none; }
+
         .status-badge {
             display: inline-flex;
             align-items: center;
@@ -241,7 +240,7 @@
             line-height: 1.2;
             padding: 6px 11px;
             border-radius: 12px;
-            background: rgba(15, 23, 42, 0.88);
+            background: rgba(15, 23, 42, 0.86);
             border: 1px solid var(--card-border);
             box-shadow: var(--glass-shine), 0 8px 20px rgba(0, 0, 0, 0.32);
             white-space: nowrap;
@@ -249,7 +248,7 @@
         }
         .fps-label { color: #c084fc; }
         .fps-status { color: #fb7185; }
-        body.light-theme .fps-badge { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.14); }
+        body.light-theme .fps-badge { background: rgba(255, 255, 255, 0.90); border-color: rgba(15, 23, 42, 0.14); }
         body.light-theme .fps-label { color: #6b21a8; }
         body.light-theme .fps-status { color: #b91c1c; }
 
@@ -257,24 +256,27 @@
             position: relative;
             overflow: hidden;
             background: var(--card-bg);
-            backdrop-filter: blur(16px) saturate(140%);
-            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            backdrop-filter: blur(5px) saturate(135%);
+            -webkit-backdrop-filter: blur(5px) saturate(135%);
             border: 1px solid var(--card-border);
             border-radius: 30px;
             padding: 28px 18px 24px;
             text-align: center;
-            box-shadow: var(--glass-shine), 0 18px 42px rgba(0, 0, 0, 0.34);
+            box-shadow: var(--glass-shine), 0 22px 48px rgba(0, 0, 0, 0.38);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.38);
             transform: translateZ(0);
         }
+        body.light-theme .card { text-shadow: none; }
+
         .card::before {
             content: "";
             position: absolute;
-            top: -55%;
-            left: -35%;
-            width: 170%;
-            height: 78%;
-            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2) 0%, rgba(125, 211, 252, 0.07) 45%, transparent 72%);
-            transform: rotate(-8deg);
+            top: -52%;
+            left: -38%;
+            width: 176%;
+            height: 76%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 42%, transparent 72%);
+            transform: rotate(-10deg);
             pointer-events: none;
             z-index: 1;
         }
@@ -296,10 +298,10 @@
             -webkit-backdrop-filter: none !important;
         }
         body.perf-saver .card {
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(15, 23, 42, 0.90);
         }
         body.light-theme.perf-saver .card {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.94);
         }
 
         .avatar-box {
@@ -375,7 +377,6 @@
             overflow: visible;
         }
 
-        /* Tích xanh sprite 20 frame (tick_0.png -> tick_19.png) + fallback SVG */
         .verified-slot {
             position: relative;
             display: inline-flex;
@@ -455,15 +456,16 @@
             color: var(--text-main);
             background: var(--chip-bg);
             border: 1px solid var(--chip-border);
-            box-shadow: var(--glass-shine), 0 4px 12px rgba(0, 0, 0, 0.14);
+            box-shadow: var(--glass-shine), 0 6px 16px rgba(0, 0, 0, 0.22);
             font-size: 0.86rem;
             font-weight: 600;
             line-height: 1;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
         .social-link:hover {
             transform: translateY(-2px);
-            border-color: var(--accent);
+            border-color: rgba(255, 255, 255, 0.55);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
         }
         .social-icon {
             width: 22px;
@@ -487,9 +489,9 @@
             gap: 8px;
             padding: 11px 14px;
             border-radius: 17px;
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(251, 113, 133, 0.1));
-            border: 1px solid rgba(251, 113, 133, 0.42);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(251, 113, 133, 0.08));
+            border: 1px solid rgba(251, 113, 133, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
             font-size: 0.84rem;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
@@ -505,7 +507,7 @@
             border-radius: 20px;
             background: var(--chip-bg);
             border: 1px solid var(--chip-border);
-            box-shadow: var(--glass-shine), 0 6px 16px rgba(0, 0, 0, 0.16);
+            box-shadow: var(--glass-shine), 0 8px 20px rgba(0, 0, 0, 0.22);
             text-align: left;
             margin-bottom: 18px;
         }
@@ -581,7 +583,7 @@
         }
         .ctrl-btn:hover { border-color: var(--accent); transform: scale(1.06); }
         .mini-btn {
-            width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4);
+            width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45);
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(56, 189, 248, 0.35);
             color: #fff; display: inline-flex; align-items: center; justify-content: center;
@@ -617,8 +619,8 @@
                 90deg,
                 var(--accent) 0%,
                 var(--accent-2) var(--seek-pct),
-                rgba(148, 163, 184, 0.28) var(--seek-pct),
-                rgba(148, 163, 184, 0.28) 100%
+                rgba(255, 255, 255, 0.28) var(--seek-pct),
+                rgba(255, 255, 255, 0.28) 100%
             );
             outline: none;
             cursor: pointer;
@@ -644,20 +646,21 @@
             cursor: pointer;
         }
 
-        .bank-section { text-align: left; border-top: 1px solid var(--card-border); padding-top: 16px; }
+        .bank-section { text-align: left; border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 16px; }
+        body.light-theme .bank-section { border-top-color: rgba(15, 23, 42, 0.14); }
         .bank-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
         .bank-heading { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.3; }
         .bank-hint { font-size: 0.7rem; color: var(--text-muted); text-align: right; line-height: 1.35; }
 
         .bank-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(15, 23, 42, 0.62));
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(15, 23, 42, 0.24));
             border: 1px solid var(--chip-border);
-            box-shadow: var(--glass-shine), 0 6px 16px rgba(0, 0, 0, 0.18);
+            box-shadow: var(--glass-shine), 0 8px 20px rgba(0, 0, 0, 0.22);
             border-radius: 20px;
             padding: 12px;
             margin-bottom: 10px;
         }
-        body.light-theme .bank-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.66)); }
+        body.light-theme .bank-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.65), rgba(241, 245, 249, 0.40)); }
 
         .bank-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
         .bank-brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
@@ -707,14 +710,14 @@
 
         .toast-msg {
             position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
-            background: rgba(15, 23, 42, 0.94); color: #fff; border: 1px solid rgba(125, 211, 252, 0.55);
+            background: rgba(15, 23, 42, 0.92); color: #fff; border: 1px solid rgba(125, 211, 252, 0.55);
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
             padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
             opacity: 0; pointer-events: none; z-index: 40; transition: 0.25s;
         }
         .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 35; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: 35; display: none; align-items: center; justify-content: center; padding: 20px; }
         .qr-modal.open { display: flex; }
         .qr-modal-box { width: 100%; max-width: 320px; background: var(--panel-bg); border: 1px solid var(--card-border); box-shadow: var(--glass-shine), 0 24px 50px rgba(0, 0, 0, 0.45); border-radius: 24px; padding: 18px 16px; text-align: center; color: var(--text-main); }
         .qr-modal-box img { width: 230px; height: 230px; object-fit: contain; background: #fff; border-radius: 14px; padding: 6px; margin: 12px auto 10px; display: block; }
@@ -723,13 +726,13 @@
         .qr-modal-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
         .qr-close-btn { width: 100%; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--chip-border); background: var(--chip-bg); box-shadow: var(--glass-shine); color: var(--text-main); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
 
-        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56); z-index: 20; display: none; }
+        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.52); z-index: 20; display: none; }
         .drawer-backdrop.open { display: block; }
 
         .setting-drawer {
             position: fixed; top: 0; right: -100%; width: 100%; max-width: 350px; height: 100vh;
-            background: var(--panel-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-left: 1px solid var(--card-border);
-            box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.24), -18px 0 40px rgba(0, 0, 0, 0.35);
+            background: var(--panel-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-left: 1px solid var(--card-border);
+            box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.28), -18px 0 40px rgba(0, 0, 0, 0.35);
             z-index: 21; padding: 20px 18px 28px; overflow-y: auto; transition: right 0.28s ease; color: var(--text-main);
         }
         .setting-drawer.open { right: 0; }
@@ -1186,14 +1189,13 @@
             };
         })();
 
-        /* Cơ chế tích xanh 20 frame (tick_0.png -> tick_19.png) từ GitHub Pages */
         (function initVerifiedSpriteTicks() {
             const slot = document.getElementById('verifiedSlot');
             const verifiedTicks = document.querySelectorAll('.verified-tick-img');
             if (!verifiedTicks.length) return;
 
-            const totalFrames = 20; // tick_0.png -> tick_19.png
-            const frameSpeed = 50; // 20fps
+            const totalFrames = 20;
+            const frameSpeed = 50;
             const basePath = 'https://nguyensson.github.io/ngsonn/';
 
             const probe = new Image();
@@ -1239,7 +1241,7 @@
             const ctx = canvas.getContext('2d', { alpha: true });
 
             const size = 140;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = size * dpr;
             canvas.height = size * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1248,7 +1250,7 @@
             const cy = size / 2;
             const ringRadius = 42.5;
 
-            let sparkCount = perfController.getMode() === 'saver' ? 14 : 28;
+            let sparkCount = perfController.getMode() === 'saver' ? 12 : 24;
             const sparks = [];
 
             function createSpark() {
@@ -1262,10 +1264,10 @@
                 };
             }
 
-            for (let i = 0; i < 32; i++) sparks.push(createSpark());
+            for (let i = 0; i < 28; i++) sparks.push(createSpark());
 
             perfController.onModeChange((mode) => {
-                sparkCount = mode === 'high' ? 28 : mode === 'balanced' ? 20 : 14;
+                sparkCount = mode === 'high' ? 24 : mode === 'balanced' ? 18 : 12;
             });
 
             let last = performance.now();
@@ -1280,7 +1282,8 @@
                     return;
                 }
 
-                const segs = 72;
+                const segs = 64;
+                const mode = perfController.getMode();
                 ctx.save();
                 ctx.beginPath();
                 for (let i = 0; i <= segs; i++) {
@@ -1306,7 +1309,7 @@
                 ctx.strokeStyle = fireGrad;
                 ctx.lineWidth = 5.4;
                 ctx.shadowColor = 'rgba(251, 146, 60, 0.9)';
-                ctx.shadowBlur = perfController.getMode() === 'saver' ? 6 : 14;
+                ctx.shadowBlur = mode === 'high' ? 12 : 0;
                 ctx.stroke();
 
                 ctx.strokeStyle = 'rgba(255, 250, 220, 0.72)';
@@ -1499,7 +1502,7 @@
             let width = 1;
             let height = 1;
             let dpr = 1;
-            let activeCount = settings.perfPolicy === 'saver' ? 6 : 18;
+            let activeCount = settings.perfPolicy === 'saver' ? 6 : 16;
 
             const palettes = [
                 ['#fff0f5', '#f9a8d4', '#ec4899'],
@@ -1593,9 +1596,9 @@
                 }
             }
 
-            const petals = Array.from({ length: 18 }, () => new Petal(true));
+            const petals = Array.from({ length: 16 }, () => new Petal(true));
             perfController.onModeChange((mode) => {
-                activeCount = mode === 'high' ? 18 : mode === 'balanced' ? 12 : 6;
+                activeCount = mode === 'high' ? 16 : mode === 'balanced' ? 11 : 6;
             });
 
             let lastTime = performance.now();
@@ -1897,6 +1900,68 @@
             updateSeekUi(0, audio.duration);
             selectTrack(currentTrack + 1, true);
         });
+
+        function updateMediaSession() {
+            if (!('mediaSession' in navigator)) return;
+            const t = tracks[currentTrack];
+            if (!t) return;
+
+            const coverUrl = resolveCoverUrl(t.cover);
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: t.title || 'Đang phát nhạc',
+                    artist: t.author || 'Nguyễn Ngọc Sơn',
+                    album: 'Profile Playlist',
+                    artwork: [
+                        { src: coverUrl, sizes: '96x96', type: 'image/jpeg' },
+                        { src: coverUrl, sizes: '128x128', type: 'image/jpeg' },
+                        { src: coverUrl, sizes: '256x256', type: 'image/jpeg' },
+                        { src: coverUrl, sizes: '512x512', type: 'image/jpeg' }
+                    ]
+                });
+            } catch {}
+
+            const handlers = {
+                play: () => audio.play().catch(() => {}),
+                pause: () => audio.pause(),
+                previoustrack: () => prevTrack(),
+                nexttrack: () => nextTrack(),
+                seekto: (details) => {
+                    if (details && Number.isFinite(details.seekTime) && audio.duration > 0) {
+                        audio.currentTime = Math.min(Math.max(details.seekTime, 0), audio.duration);
+                    }
+                }
+            };
+            Object.entries(handlers).forEach(([action, fn]) => {
+                try { navigator.mediaSession.setActionHandler(action, fn); } catch {}
+            });
+        }
+
+        audio.addEventListener('play', () => {
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+            updateMediaSession();
+        });
+        audio.addEventListener('pause', () => {
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+        });
+        audio.addEventListener('timeupdate', () => {
+            if ('mediaSession' in navigator && 'setPositionState' in navigator.mediaSession && Number.isFinite(audio.duration) && audio.duration > 0) {
+                try {
+                    navigator.mediaSession.setPositionState({
+                        duration: audio.duration,
+                        playbackRate: audio.playbackRate || 1,
+                        position: Math.min(audio.currentTime, audio.duration)
+                    });
+                } catch {}
+            }
+        });
+
+        const _origSelectTrack = selectTrack;
+        selectTrack = function(idx, autoplay) {
+            _origSelectTrack(idx, autoplay);
+            updateMediaSession();
+        };
+
         selectTrack(currentTrack, false);
     </script>
 </body>
