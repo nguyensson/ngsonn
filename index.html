@@ -102,6 +102,18 @@
         .bg-video-motif::before { top: 18%; right: 10%; transform: rotate(12deg); }
         .bg-video-motif::after { bottom: 22%; left: 8%; transform: rotate(-18deg); }
 
+        #fxBokeh {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            transform: translateZ(0);
+            transition: opacity 0.25s ease;
+        }
+        body.light-theme #fxBokeh { opacity: 0.28; }
+
         .bg-overlay {
             position: fixed;
             inset: 0;
@@ -113,7 +125,17 @@
             background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.25) 32%, rgba(226, 232, 240, 0.72) 100%);
         }
 
-        /* === INTRO TUYẾT + GIÓ LƯỚT === */
+        .fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: block;
+            transform: translateZ(0);
+        }
+        .rain-canvas { z-index: 2; }
+
         .intro-overlay {
             position: fixed;
             inset: 0;
@@ -391,7 +413,6 @@
         @keyframes viewJumpIdle { 0%, 82%, 100% { transform: translateY(0) scale(1); text-shadow: none; } 88% { transform: translateY(-3px) scale(1.08); text-shadow: 0 0 8px rgba(56, 189, 248, 0.85); } 94% { transform: translateY(0) scale(1); } }
         @keyframes viewJumpBurst { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-5px) scale(1.18); text-shadow: 0 0 10px rgba(56, 189, 248, 0.95); } 70% { transform: translateY(1px) scale(0.97); } 100% { transform: translateY(0) scale(1); } }
 
-        /* === THANH TRẠNG THÁI GỌN ĐẸP (KHÔNG VIỀN CHẠY) === */
         .status-247-card {
             position: relative;
             display: flex;
@@ -455,18 +476,9 @@
             pointer-events: none;
         }
         @keyframes messengerRipple {
-            0% {
-                transform: scale(0.95);
-                opacity: 0.92;
-            }
-            70% {
-                transform: scale(2.85);
-                opacity: 0.18;
-            }
-            100% {
-                transform: scale(3.3);
-                opacity: 0;
-            }
+            0% { transform: scale(0.95); opacity: 0.92; }
+            70% { transform: scale(2.85); opacity: 0.18; }
+            100% { transform: scale(3.3); opacity: 0; }
         }
         body.light-theme .status-247-online-dot { border-color: #ffffff; }
         .status-247-meta {
@@ -488,9 +500,7 @@
             color: rgba(233, 213, 255, 0.72);
             font-weight: 500;
         }
-        body.light-theme .status-247-sub {
-            color: rgba(15, 23, 42, 0.65);
-        }
+        body.light-theme .status-247-sub { color: rgba(15, 23, 42, 0.65); }
         .status-247-badge-right {
             display: inline-flex;
             align-items: center;
@@ -661,7 +671,9 @@
 <body class="intro-pre">
     <div class="bg-layer" id="bgLayer"></div>
     <div class="bg-video-motif" aria-hidden="true"></div>
+    <canvas id="fxBokeh" aria-hidden="true"></canvas>
     <div class="bg-overlay"></div>
+    <canvas class="fx-canvas rain-canvas" id="rainFxCanvas" aria-hidden="true"></canvas>
 
     <div class="intro-overlay" id="introOverlay">
         <canvas class="intro-canvas" id="introCanvas"></canvas>
@@ -750,7 +762,7 @@
             <div class="meta-row">
                 <span class="meta-item eye-counter"><i class="ri-eye-line"></i> <span id="viewCount" class="view-count-num">214</span></span>
                 <span class="meta-item"><i class="ri-map-pin-line"></i> Việt Nam</span>
-                <span class="meta-item"><i class="ri-time-line"></i> <span id="metaClock">15:38</span></span>
+                <span class="meta-item"><i class="ri-time-line"></i> <span id="metaClock">15:38:00</span></span>
                 <span class="meta-item" id="weatherBadge" title="Thời tiết TP. Hồ Chí Minh"><i class="ri-sun-cloudy-line" id="weatherIcon"></i> <span id="weatherText">31°C</span></span>
             </div>
         </section>
@@ -766,7 +778,7 @@
                     <span class="status-247-sub">Đang hoạt động</span>
                 </div>
             </div>
-            <span class="status-247-badge-right"><i class="ri-heart-fill"></i> 24/7</span>
+            <span class="status-247-badge-right"><i class="ri-time-line"></i> 24/7</span>
         </a>
 
         <div class="inline-player" id="inlinePlayer">
@@ -894,6 +906,185 @@
                     e.preventDefault();
                 }
             }, { capture: true });
+
+            (function initBokehBackground() {
+                const canvas = document.getElementById("fxBokeh");
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d", { alpha: true });
+
+                let w = 0, h = 0, dpr = 1, dust = [], orbs = [];
+
+                function makeOrb(soft) {
+                    return {
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: soft ? (24 + Math.random() * 44) : (1.1 + Math.random() * 2.6),
+                        vx: (soft ? -0.35 : -0.1) + Math.random() * (soft ? 0.7 : 0.2),
+                        vy: soft ? (0.35 + Math.random() * 0.85) : (0.14 + Math.random() * 0.45),
+                        alpha: soft ? (0.06 + Math.random() * 0.14) : (0.28 + Math.random() * 0.55),
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.006 + Math.random() * 0.014
+                    };
+                }
+
+                function resize() {
+                    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                    w = window.innerWidth;
+                    h = window.innerHeight;
+                    canvas.width = Math.floor(w * dpr);
+                    canvas.height = Math.floor(h * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    dust = Array.from({ length: 44 }, function () { return makeOrb(false); });
+                    orbs = Array.from({ length: 12 }, function () { return makeOrb(true); });
+                }
+
+                function draw(list, soft) {
+                    for (let i = 0; i < list.length; i++) {
+                        const p = list[i];
+                        p.phase += p.speed;
+                        p.x += p.vx + Math.sin(p.phase) * (soft ? 0.35 : 0.06);
+                        p.y += p.vy;
+                        if (p.y - p.r > h) { p.y = -p.r * 1.5; p.x = Math.random() * w; }
+                        if (p.x < -p.r * 2) p.x = w + p.r;
+                        if (p.x > w + p.r * 2) p.x = -p.r;
+
+                        const a = p.alpha * (0.72 + 0.28 * Math.sin(p.phase));
+                        if (soft) {
+                            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+                            g.addColorStop(0, "rgba(255,255,255," + a + ")");
+                            g.addColorStop(0.4, "rgba(255,255,255," + (a * 0.42) + ")");
+                            g.addColorStop(1, "rgba(255,255,255,0)");
+                            ctx.fillStyle = g;
+                        } else {
+                            ctx.fillStyle = "rgba(255,255,255," + a + ")";
+                        }
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                resize();
+                window.addEventListener("resize", resize, { passive: true });
+
+                let rafId = 0;
+                function loop() {
+                    if (!document.hidden && w > 0 && h > 0) {
+                        ctx.clearRect(0, 0, w, h);
+                        draw(dust, false);
+                        draw(orbs, true);
+                    }
+                    rafId = requestAnimationFrame(loop);
+                }
+
+                document.addEventListener("visibilitychange", function () {
+                    if (!document.hidden && !rafId) loop();
+                });
+                loop();
+            })();
+
+            (function initRainEffect() {
+                const canvas = document.getElementById('rainFxCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d', { alpha: true });
+                let w = 0, h = 0, dpr = 1;
+                const drops = [];
+                const splashes = [];
+                const windX = -1.35;
+
+                function resize() {
+                    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+                    w = window.innerWidth;
+                    h = window.innerHeight;
+                    canvas.width = Math.floor(w * dpr);
+                    canvas.height = Math.floor(h * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+
+                function createDrop(randomY) {
+                    const depth = Math.random();
+                    const len = 10 + depth * 14;
+                    return {
+                        x: Math.random() * (w + 120) - 60,
+                        y: randomY ? Math.random() * h : -len - Math.random() * 120,
+                        len: len,
+                        speed: 8.5 + depth * 8.5,
+                        width: 0.65 + depth * 0.7,
+                        alpha: 0.14 + depth * 0.24,
+                        depth: depth
+                    };
+                }
+
+                function seed() {
+                    drops.length = 0;
+                    const count = Math.max(24, Math.min(44, Math.floor(w / 14)));
+                    for (let i = 0; i < count; i++) drops.push(createDrop(true));
+                }
+
+                function spawnSplash(x, y, depth) {
+                    if (splashes.length >= 14) splashes.shift();
+                    splashes.push({ x: x, y: y, r: 1.2, maxR: 6 + depth * 6, alpha: 0.28 + depth * 0.2 });
+                }
+
+                let lastTime = performance.now();
+                function tick(now) {
+                    const dt = Math.min(1.6, (now - lastTime) / 16.67);
+                    lastTime = now;
+
+                    if (!document.hidden && w > 0 && h > 0) {
+                        ctx.clearRect(0, 0, w, h);
+                        const isLight = document.body.classList.contains('light-theme');
+                        const rgb = isLight ? '2,132,199' : '224,242,254';
+                        const splashRgb = isLight ? '56,189,248' : '244,114,182';
+
+                        ctx.lineCap = 'round';
+                        for (let i = 0; i < drops.length; i++) {
+                            const d = drops[i];
+                            const nx = d.x + windX * (0.6 + d.depth * 0.6) * dt;
+                            const ny = d.y + d.speed * dt;
+
+                            ctx.beginPath();
+                            ctx.moveTo(d.x, d.y);
+                            ctx.lineTo(nx, ny);
+                            ctx.strokeStyle = 'rgba(' + rgb + ',' + d.alpha + ')';
+                            ctx.lineWidth = d.width;
+                            ctx.stroke();
+
+                            d.x = nx;
+                            d.y = ny;
+
+                            if (d.y >= h - 4) {
+                                if (d.depth > 0.65 && Math.random() < 0.25) {
+                                    spawnSplash(d.x, h - 2 - Math.random() * 4, d.depth);
+                                }
+                                drops[i] = createDrop(false);
+                            }
+                        }
+
+                        ctx.lineWidth = 1;
+                        for (let j = splashes.length - 1; j >= 0; j--) {
+                            const s = splashes[j];
+                            s.r += 0.55 * dt;
+                            s.alpha -= 0.035 * dt;
+                            if (s.alpha <= 0.02 || s.r >= s.maxR) {
+                                splashes.splice(j, 1);
+                                continue;
+                            }
+                            ctx.beginPath();
+                            ctx.ellipse(s.x, s.y, s.r, s.r * 0.28, 0, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(' + splashRgb + ',' + s.alpha + ')';
+                            ctx.stroke();
+                        }
+                    }
+                    requestAnimationFrame(tick);
+                }
+
+                resize();
+                seed();
+                requestAnimationFrame(tick);
+                window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });
+            })();
 
             let introWindFired = false;
             function playIntroTransitionWind(volumeScale) {
@@ -1149,12 +1340,12 @@
 
             function tickClock() {
                 const now = new Date();
-                const t = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+                const t = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
                 const metaClock = document.getElementById('metaClock');
                 if (metaClock) metaClock.textContent = t;
             }
             tickClock();
-            setInterval(tickClock, 15000);
+            setInterval(tickClock, 1000);
 
             const lines = ["I really like website design 🎨", "Hello Everybody 👋🏻", "My name is ngson."];
             let lIdx = 0, cIdx = 0, isDel = false;
