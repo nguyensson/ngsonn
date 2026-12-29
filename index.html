@@ -619,9 +619,9 @@
             position: fixed;
             left: 0;
             bottom: 0;
-            width: 1px;
-            height: 1px;
-            opacity: 0.001;
+            width: 24px;
+            height: 24px;
+            opacity: 0.01;
             pointer-events: none;
             overflow: hidden;
             z-index: 0;
@@ -1908,7 +1908,7 @@
             let isSeeking = false, isPlaying = false, isMuted = false;
             let vol = Math.min(Math.max(Number(settings.volume), 0), 1);
             if (!Number.isFinite(vol)) vol = 1;
-            let ytPlayer = null, ytReady = false, pendingYt = null, ytTimer = null, ytBufferRetry = null;
+            let ytPlayer = null, ytReady = false, pendingYt = null, ytTimer = null;
             let lastDeleted = null;
 
             function saveTracks() { try { localStorage.setItem(PLAYLIST_KEY, JSON.stringify(tracks)); } catch (_) {} }
@@ -1969,12 +1969,8 @@
                 syncVolumeUI();
             }
 
-            function clearYtBufferRetry() {
-                if (ytBufferRetry) { clearTimeout(ytBufferRetry); ytBufferRetry = null; }
-            }
             function stopYtTimer() {
                 if (ytTimer) { clearInterval(ytTimer); ytTimer = null; }
-                clearYtBufferRetry();
             }
             function startYtTimer() {
                 stopYtTimer();
@@ -2104,7 +2100,6 @@
                     syncVolumeUI();
                     if (ytPlayer && ytReady) {
                         try {
-                            clearYtBufferRetry();
                             ytPlayer.loadVideoById({ videoId: t.videoId, startSeconds: 0 });
                         } catch (_) { showToast('YouTube không phát được ở khung này'); }
                     } else {
@@ -2259,10 +2254,10 @@
             audioEl.addEventListener('error', function () { isPlaying = false; syncIcons(); renderPlaylist(); showToast('Không tải được file MP3'); });
 
             window.onYouTubeIframeAPIReady = function () {
-                const vars = { autoplay: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1 };
+                const vars = { autoplay: 0, controls: 0, playsinline: 1, enablejsapi: 1, rel: 0, modestbranding: 1 };
                 if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
                 ytPlayer = new YT.Player('ytPlayerHost', {
-                    height: '120', width: '120', playerVars: vars,
+                    height: '24', width: '24', playerVars: vars,
                     events: {
                         onReady: function () {
                             ytReady = true; syncVolumeUI();
@@ -2275,17 +2270,8 @@
                             const t = tracks[currentTrack];
                             if (!t || t.type !== 'yt') return;
                             if (e.data === YT.PlayerState.PLAYING) {
-                                clearYtBufferRetry();
                                 isPlaying = true; syncIcons(); renderPlaylist(); startYtTimer();
-                            } else if (e.data === YT.PlayerState.BUFFERING) {
-                                clearYtBufferRetry();
-                                ytBufferRetry = setTimeout(function () {
-                                    if (tracks[currentTrack] && tracks[currentTrack].type === 'yt' && ytPlayer && ytReady) {
-                                        try { ytPlayer.playVideo(); } catch (_) {}
-                                    }
-                                }, 4500);
                             } else if (e.data === YT.PlayerState.PAUSED) {
-                                clearYtBufferRetry();
                                 isPlaying = false; syncIcons(); renderPlaylist(); stopYtTimer();
                             } else if (e.data === YT.PlayerState.ENDED) {
                                 stopYtTimer(); isPlaying = false;
