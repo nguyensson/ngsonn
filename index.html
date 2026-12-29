@@ -48,10 +48,7 @@
             -webkit-touch-callout: none;
         }
 
-        img, a, button {
-            -webkit-user-drag: none;
-            user-drag: none;
-        }
+        img, a, button { -webkit-user-drag: none; user-drag: none; }
 
         html, body {
             width: 100%;
@@ -125,15 +122,7 @@
             background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.25) 32%, rgba(226, 232, 240, 0.72) 100%);
         }
 
-        .fx-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            display: block;
-            transform: translateZ(0);
-        }
+        .fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block; transform: translateZ(0); }
         .rain-canvas { z-index: 2; }
 
         .intro-overlay {
@@ -146,18 +135,8 @@
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), background 0.55s ease;
             will-change: opacity;
         }
-        .intro-overlay.done {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .intro-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+        .intro-overlay.done { opacity: 0; visibility: hidden; pointer-events: none; }
+        .intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
         .intro-flash {
             position: absolute;
             inset: 0;
@@ -169,17 +148,7 @@
         }
         .intro-overlay.flash .intro-flash { opacity: 0.92; }
 
-        .top-controls {
-            position: fixed;
-            top: 12px;
-            left: 12px;
-            right: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 20;
-            pointer-events: none;
-        }
+        .top-controls { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; z-index: 20; pointer-events: none; }
         .volume-cluster {
             pointer-events: auto;
             display: inline-flex;
@@ -226,9 +195,7 @@
             transition: opacity 0.18s ease;
         }
         .volume-cluster.collapsed .volume-slider { opacity: 0; pointer-events: none; }
-        body.light-theme .volume-slider {
-            background: linear-gradient(90deg, var(--text-main) var(--vol-pct), rgba(15, 23, 42, 0.2) var(--vol-pct));
-        }
+        body.light-theme .volume-slider { background: linear-gradient(90deg, var(--text-main) var(--vol-pct), rgba(15, 23, 42, 0.2) var(--vol-pct)); }
         .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 9px; border-radius: 50%; background: var(--text-main); cursor: pointer; }
 
         .wrapper {
@@ -250,10 +217,7 @@
             will-change: transform, opacity;
         }
         body.intro-pre .wrapper { opacity: 0; transform: translate3d(0, 14px, 0) scale(1.04); }
-        body.light-theme .wrapper {
-            background: rgba(248, 250, 252, 0.88);
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-        }
+        body.light-theme .wrapper { background: rgba(248, 250, 252, 0.88); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); }
 
         .cover-banner {
             position: relative;
@@ -281,53 +245,19 @@
             display: block;
             transition: object-position 0.08s linear, transform 0.08s linear, filter 0.12s ease;
         }
-        .cover-banner::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(9, 10, 16, 0.18) 0%,
-                rgba(9, 10, 16, 0.58) 58%,
-                rgba(9, 10, 16, 0.96) 100%
-            );
-        }
-        body.light-theme .cover-banner::after {
-            background: linear-gradient(
-                180deg,
-                rgba(15, 23, 42, 0.16) 0%,
-                rgba(15, 23, 42, 0.42) 55%,
-                rgba(248, 250, 252, 0.96) 100%
-            );
-        }
+        .cover-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 10, 16, 0.18) 0%, rgba(9, 10, 16, 0.58) 58%, rgba(9, 10, 16, 0.96) 100%); }
+        body.light-theme .cover-banner::after { background: linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0.42) 55%, rgba(248, 250, 252, 0.96) 100%); }
 
         .border-chase-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; overflow: visible; }
-        .border-chase-rect {
-            fill: none;
-            stroke: url(#whiteChaseGrad);
-            stroke-width: 1.9;
-            stroke-dasharray: 160 900;
-            stroke-linecap: round;
-            animation: whiteSvgChase 5.2s linear infinite;
-            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
-        }
+        .border-chase-rect { fill: none; stroke: url(#whiteChaseGrad); stroke-width: 1.9; stroke-dasharray: 160 900; stroke-linecap: round; animation: whiteSvgChase 5.2s linear infinite; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)); }
         body.light-theme .border-chase-rect { filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.35)); }
-        .player-chase-rect {
-            fill: none;
-            stroke: url(#whiteChaseGrad);
-            stroke-width: 1.7;
-            stroke-dasharray: 85 410;
-            stroke-linecap: round;
-            animation: playerSvgChase 3.6s linear infinite;
-            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
-        }
+        .player-chase-rect { fill: none; stroke: url(#whiteChaseGrad); stroke-width: 1.7; stroke-dasharray: 85 410; stroke-linecap: round; animation: playerSvgChase 3.6s linear infinite; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9)); }
         body.light-theme .player-chase-rect { filter: drop-shadow(0 0 3px rgba(2, 132, 199, 0.35)); }
         @keyframes whiteSvgChase { to { stroke-dashoffset: var(--perim, -1200px); } }
         @keyframes playerSvgChase { to { stroke-dashoffset: var(--player-perim, -600px); } }
         .wrapper > :not(.border-chase-svg) { position: relative; z-index: 2; }
 
         .profile-hero { padding: 4px 2px 0; text-align: left; }
-
         .avatar-box { position: relative; width: 116px; height: 116px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
         .avatar-fire-ring {
             position: absolute;
@@ -336,15 +266,7 @@
             border-radius: 50%;
             z-index: 1;
             pointer-events: none;
-            background: conic-gradient(
-                from 0deg,
-                rgba(255, 69, 0, 0.15),
-                rgba(255, 120, 0, 0.95) 18%,
-                rgba(255, 220, 90, 1) 32%,
-                rgba(255, 70, 0, 0.88) 52%,
-                rgba(255, 165, 20, 0.95) 75%,
-                rgba(255, 69, 0, 0.15) 100%
-            );
+            background: conic-gradient(from 0deg, rgba(255, 69, 0, 0.15), rgba(255, 120, 0, 0.95) 18%, rgba(255, 220, 90, 1) 32%, rgba(255, 70, 0, 0.88) 52%, rgba(255, 165, 20, 0.95) 75%, rgba(255, 69, 0, 0.15) 100%);
             -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
             filter: blur(1.4px) drop-shadow(0 0 12px rgba(255, 105, 20, 0.95)) drop-shadow(0 0 22px rgba(255, 50, 0, 0.65));
@@ -362,32 +284,15 @@
             animation: fireAura 1.5s ease-in-out infinite alternate;
         }
         @keyframes fireSpin { to { transform: rotate(360deg); } }
-        @keyframes firePulse {
-            0% { transform: scale(0.98) rotate(0deg); opacity: 0.88; }
-            100% { transform: scale(1.07) rotate(180deg); opacity: 1; }
-        }
-        @keyframes fireAura {
-            0% { transform: scale(0.97); opacity: 0.72; }
-            100% { transform: scale(1.06); opacity: 1; }
-        }
+        @keyframes firePulse { 0% { transform: scale(0.98) rotate(0deg); opacity: 0.88; } 100% { transform: scale(1.07) rotate(180deg); opacity: 1; } }
+        @keyframes fireAura { 0% { transform: scale(0.97); opacity: 0.72; } 100% { transform: scale(1.06); opacity: 1; } }
         .avatar-photo { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 210, 120, 0.95); position: relative; z-index: 3; }
         .avatar-dragon-frame { position: absolute; width: 118px; height: 118px; object-fit: contain; z-index: 4; pointer-events: none; display: block; filter: drop-shadow(0 0 10px rgba(255, 110, 40, 0.72)); }
 
         .name-row { display: inline-flex; align-items: center; gap: 5px; font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); margin-bottom: 6px; }
         body.light-theme .name-row { text-shadow: none; }
 
-        .verified-slot {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 21px;
-            height: 21px;
-            margin-left: 1px;
-            vertical-align: middle;
-            flex-shrink: 0;
-            border-radius: 999px;
-        }
+        .verified-slot { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; margin-left: 1px; vertical-align: middle; flex-shrink: 0; border-radius: 999px; }
         .verified-tick-img { width: 21px; height: 21px; object-fit: contain; display: block; filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65)); }
         .verified-fallback-svg { width: 19px; height: 19px; display: none; filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.75)); }
         .verified-slot.use-fallback .verified-tick-img { display: none; }
@@ -434,58 +339,19 @@
             transition: transform 0.18s ease, border-color 0.2s ease;
         }
         .status-247-card:active { transform: scale(0.985); }
-        body.light-theme .status-247-card {
-            background: rgba(255, 255, 255, 0.92);
-            border-color: rgba(15, 23, 42, 0.12);
-        }
+        body.light-theme .status-247-card { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.12); }
         .status-247-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .status-247-avatar-wrap { position: relative; width: 40px; height: 40px; flex-shrink: 0; }
         .status-247-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(192, 132, 252, 0.75); display: block; }
-        .status-247-online-dot {
-            position: absolute;
-            right: -1px;
-            bottom: -1px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #22c55e;
-            border: 2px solid #181522;
-            box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
-            z-index: 2;
-        }
-        .status-247-online-dot::after {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: 50%;
-            background: rgba(34, 197, 94, 0.65);
-            animation: messengerRipple 1.85s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-            z-index: -1;
-            pointer-events: none;
-        }
-        @keyframes messengerRipple {
-            0% { transform: scale(0.95); opacity: 0.92; }
-            70% { transform: scale(2.85); opacity: 0.18; }
-            100% { transform: scale(3.3); opacity: 0; }
-        }
+        .status-247-online-dot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: #22c55e; border: 2px solid #181522; box-shadow: 0 0 8px rgba(34, 197, 94, 0.9); z-index: 2; }
+        .status-247-online-dot::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: rgba(34, 197, 94, 0.65); animation: messengerRipple 1.85s cubic-bezier(0.16, 1, 0.3, 1) infinite; z-index: -1; pointer-events: none; }
+        @keyframes messengerRipple { 0% { transform: scale(0.95); opacity: 0.92; } 70% { transform: scale(2.85); opacity: 0.18; } 100% { transform: scale(3.3); opacity: 0; } }
         body.light-theme .status-247-online-dot { border-color: #ffffff; }
         .status-247-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
         .status-247-handle { font-size: 0.96rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .status-247-sub { font-size: 0.7rem; color: rgba(233, 213, 255, 0.72); font-weight: 500; }
         body.light-theme .status-247-sub { color: rgba(15, 23, 42, 0.65); }
-        .status-247-badge-right {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: #e9d5ff;
-            background: rgba(139, 92, 246, 0.24);
-            border: 1px solid rgba(192, 132, 252, 0.38);
-            flex-shrink: 0;
-        }
+        .status-247-badge-right { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; color: #e9d5ff; background: rgba(139, 92, 246, 0.24); border: 1px solid rgba(192, 132, 252, 0.38); flex-shrink: 0; }
         body.light-theme .status-247-badge-right { color: #6d28d9; background: rgba(139, 92, 246, 0.14); border-color: rgba(109, 40, 217, 0.25); }
 
         .inline-player {
@@ -531,18 +397,7 @@
         @keyframes eqBar { 0%, 100% { height: 3px; } 50% { height: 11px; } }
         .ip-bar-row { display: flex; align-items: center; gap: 7px; }
         .ip-time { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
-        .seek-slider {
-            --seek-pct: 0%;
-            flex: 1;
-            min-width: 0;
-            -webkit-appearance: none;
-            appearance: none;
-            height: 4px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--text-main) var(--seek-pct), rgba(255, 255, 255, 0.22) var(--seek-pct));
-            outline: none;
-            cursor: pointer;
-        }
+        .seek-slider { --seek-pct: 0%; flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--text-main) var(--seek-pct), rgba(255, 255, 255, 0.22) var(--seek-pct)); outline: none; cursor: pointer; }
         body.light-theme .seek-slider { background: linear-gradient(90deg, var(--text-main) var(--seek-pct), rgba(15, 23, 42, 0.18) var(--seek-pct)); }
         .seek-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--text-main); box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.28); cursor: pointer; }
         .ip-controls { grid-area: controls; display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--glass-border); flex-shrink: 0; }
@@ -550,82 +405,15 @@
         .ip-btn.active { color: #0284c7; }
         .ip-btn.play { width: 48px; height: 34px; font-size: 1.38rem; background: rgba(2, 132, 199, 0.16); }
 
-        .quick-audio-bar {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(14, 15, 22, 0.82));
-            border: 1px solid var(--glass-border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        }
-        body.light-theme .quick-audio-bar {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.9));
-        }
-        .quick-audio-wrap {
-            position: relative;
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            align-items: center;
-        }
-        .quick-audio-icon {
-            position: absolute;
-            left: 10px;
-            color: #fb7185;
-            font-size: 1rem;
-            pointer-events: none;
-            transition: color 0.18s ease;
-        }
-        .quick-audio-input {
-            width: 100%;
-            padding: 8px 10px 8px 31px;
-            border-radius: 11px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(8, 9, 14, 0.58);
-            color: var(--text-main);
-            font-size: 0.77rem;
-            outline: none;
-            user-select: text;
-            -webkit-user-select: text;
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-        body.light-theme .quick-audio-input {
-            background: rgba(255, 255, 255, 0.92);
-            border-color: rgba(15, 23, 42, 0.14);
-        }
-        .quick-audio-input:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-        }
-        .quick-audio-btn {
-            padding: 8px 13px;
-            border-radius: 11px;
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            background: linear-gradient(135deg, #0284c7, #6366f1);
-            color: #fff;
-            font-size: 0.77rem;
-            font-weight: 800;
-            cursor: pointer;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
-        }
+        .quick-audio-bar { display: flex; align-items: center; gap: 7px; padding: 6px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(14, 15, 22, 0.82)); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+        body.light-theme .quick-audio-bar { background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.9)); }
+        .quick-audio-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+        .quick-audio-icon { position: absolute; left: 10px; color: #38bdf8; font-size: 1rem; pointer-events: none; transition: color 0.18s ease; }
+        .quick-audio-input { width: 100%; padding: 8px 10px 8px 31px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(8, 9, 14, 0.58); color: var(--text-main); font-size: 0.77rem; outline: none; user-select: text; -webkit-user-select: text; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+        body.light-theme .quick-audio-input { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.14); }
+        .quick-audio-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+        .quick-audio-btn { padding: 8px 13px; border-radius: 11px; border: 1px solid rgba(125, 211, 252, 0.35); background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff; font-size: 0.77rem; font-weight: 800; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28); }
         .quick-audio-btn:active { transform: scale(0.97); }
-        .yt-host-box {
-            position: fixed;
-            left: 0;
-            bottom: 0;
-            width: 24px;
-            height: 24px;
-            opacity: 0.01;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 0;
-        }
 
         .bank-section { margin-top: 0; }
         .bank-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding: 0 2px; }
@@ -645,41 +433,9 @@
         .qr-box { width: 56px; text-align: center; cursor: pointer; flex-shrink: 0; }
         .qr-box img { width: 54px; height: 54px; border-radius: 9px; background: #fff; padding: 2px; display: block; margin: 0 auto; }
 
-        .toast-msg {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(16px);
-            background: rgba(15, 23, 42, 0.96);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            padding: 8px 14px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            opacity: 0;
-            pointer-events: none;
-            z-index: 40;
-            transition: 0.22s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-            max-width: calc(100vw - 28px);
-        }
+        .toast-msg { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: rgba(15, 23, 42, 0.96); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; opacity: 0; pointer-events: none; z-index: 40; transition: 0.22s; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); max-width: calc(100vw - 28px); }
         .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
-        .toast-action-btn {
-            border: 1px solid rgba(56, 189, 248, 0.5);
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.28));
-            color: #bae6fd;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 999px;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: transform 0.14s ease, background 0.16s ease;
-        }
+        .toast-action-btn { border: 1px solid rgba(56, 189, 248, 0.5); background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.28)); color: #bae6fd; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; cursor: pointer; flex-shrink: 0; transition: transform 0.14s ease, background 0.16s ease; }
         .toast-action-btn:active { transform: scale(0.95); }
 
         .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 35; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -717,227 +473,56 @@
         .bg-choice .bg-swatch { width: 100%; height: 54px; border-radius: 9px; display: block; margin-bottom: 5px; }
 
         .cover-ctrl-row { display: flex; gap: 7px; margin-bottom: 8px; }
-        .cover-action-btn {
-            flex: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            padding: 7px 9px;
-            border-radius: 10px;
-            border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.07);
-            color: var(--text-main);
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
+        .cover-action-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.07); color: var(--text-main); font-size: 0.74rem; font-weight: 700; cursor: pointer; }
         body.light-theme .cover-action-btn { background: rgba(15, 23, 42, 0.06); }
-        .cover-url-input {
-            width: 100%;
-            padding: 8px 10px;
-            border-radius: 10px;
-            border: 1px solid var(--glass-border);
-            background: rgba(0, 0, 0, 0.28);
-            color: var(--text-main);
-            font-size: 0.78rem;
-            outline: none;
-            margin-bottom: 9px;
-            user-select: text;
-            -webkit-user-select: text;
-        }
+        .cover-url-input { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.28); color: var(--text-main); font-size: 0.78rem; outline: none; margin-bottom: 9px; user-select: text; -webkit-user-select: text; }
         body.light-theme .cover-url-input { background: rgba(255, 255, 255, 0.92); }
         .cover-slider-item { margin-bottom: 8px; }
         .cover-slider-item:last-child { margin-bottom: 0; }
         .cover-slider-head { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--text-muted); margin-bottom: 3px; }
         .cover-slider-head strong { color: var(--text-main); font-variant-numeric: tabular-nums; }
-        .cover-range {
-            width: 100%;
-            -webkit-appearance: none;
-            appearance: none;
-            height: 4px;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.35);
-            outline: none;
-            cursor: pointer;
-        }
+        .cover-range { width: 100%; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.35); outline: none; cursor: pointer; }
         .cover-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #38bdf8; cursor: pointer; }
 
-        .settings-lock-screen {
-            display: none;
-            flex-direction: column;
-            gap: 13px;
-            padding: 18px 14px 16px;
-            border-radius: 20px;
-            background:
-                radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.16), transparent 46%),
-                radial-gradient(circle at 12% 92%, rgba(168, 85, 247, 0.14), transparent 52%),
-                rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 30px rgba(0, 0, 0, 0.35);
-        }
-        body.light-theme .settings-lock-screen {
-            background:
-                radial-gradient(circle at 85% 12%, rgba(2, 132, 199, 0.12), transparent 48%),
-                rgba(255, 255, 255, 0.88);
-            border-color: rgba(15, 23, 42, 0.12);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
-        }
+        .settings-lock-screen { display: none; flex-direction: column; gap: 13px; padding: 18px 14px 16px; border-radius: 20px; background: radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.16), transparent 46%), radial-gradient(circle at 12% 92%, rgba(168, 85, 247, 0.14), transparent 52%), rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 30px rgba(0, 0, 0, 0.35); }
+        body.light-theme .settings-lock-screen { background: radial-gradient(circle at 85% 12%, rgba(2, 132, 199, 0.12), transparent 48%), rgba(255, 255, 255, 0.88); border-color: rgba(15, 23, 42, 0.12); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08); }
         .setting-drawer.locked .settings-lock-screen { display: flex; }
         .setting-drawer.locked .settings-unlocked-body,
         .setting-drawer.locked #lockNowBtn { display: none; }
 
         .vault-head { display: flex; align-items: center; gap: 11px; }
-        .lock-badge {
-            width: 46px;
-            height: 46px;
-            border-radius: 15px;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.38rem;
-            color: #7dd3fc;
-            background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.18));
-            border: 1px solid rgba(125, 211, 252, 0.36);
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
-        }
+        .lock-badge { width: 46px; height: 46px; border-radius: 15px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.38rem; color: #7dd3fc; background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.18)); border: 1px solid rgba(125, 211, 252, 0.36); box-shadow: 0 0 18px rgba(56, 189, 248, 0.2); }
         body.light-theme .lock-badge { color: #0284c7; }
         .lock-title { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; }
         .lock-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; }
 
-        .vault-field {
-            position: relative;
-            display: flex;
-            align-items: center;
-            border-radius: 14px;
-            border: 1px solid var(--glass-border);
-            background: rgba(0, 0, 0, 0.36);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
+        .vault-field { position: relative; display: flex; align-items: center; border-radius: 14px; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.36); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
         body.light-theme .vault-field { background: rgba(255, 255, 255, 0.96); }
-        .vault-field:focus-within {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-        }
-        .vault-field-icon {
-            padding-left: 12px;
-            color: var(--text-muted);
-            font-size: 1rem;
-            display: inline-flex;
-            pointer-events: none;
-        }
-        .vault-input {
-            flex: 1;
-            min-width: 0;
-            padding: 11px 8px 11px 9px;
-            border: none;
-            background: transparent;
-            color: var(--text-main);
-            font-size: 0.88rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            outline: none;
-            user-select: text;
-            -webkit-user-select: text;
-        }
+        .vault-field:focus-within { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+        .vault-field-icon { padding-left: 12px; color: var(--text-muted); font-size: 1rem; display: inline-flex; pointer-events: none; }
+        .vault-input { flex: 1; min-width: 0; padding: 11px 8px 11px 9px; border: none; background: transparent; color: var(--text-main); font-size: 0.88rem; font-weight: 600; letter-spacing: 0.14em; outline: none; user-select: text; -webkit-user-select: text; }
         .vault-input.is-plain { letter-spacing: 0.02em; }
-        .vault-eye-btn {
-            width: 38px;
-            height: 38px;
-            margin-right: 3px;
-            border: none;
-            border-radius: 10px;
-            background: transparent;
-            color: var(--text-muted);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.05rem;
-            cursor: pointer;
-        }
+        .vault-eye-btn { width: 38px; height: 38px; margin-right: 3px; border: none; border-radius: 10px; background: transparent; color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; cursor: pointer; }
         .vault-eye-btn:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.08); }
 
-        .vault-meter-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 0 2px;
-        }
+        .vault-meter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; }
         .vault-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-        .vault-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: rgba(148, 163, 184, 0.35);
-            transition: transform 0.16s ease, background 0.16s ease;
-        }
-        .vault-dot.filled {
-            background: #38bdf8;
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
-            transform: scale(1.12);
-        }
+        .vault-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(148, 163, 184, 0.35); transition: transform 0.16s ease, background 0.16s ease; }
+        .vault-dot.filled { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.75); transform: scale(1.12); }
         .vault-hint { font-size: 0.69rem; color: var(--text-muted); font-weight: 600; }
 
-        .lock-submit-btn {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 14px;
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            background: linear-gradient(135deg, #0284c7, #4f46e5);
-            color: #fff;
-            font-size: 0.84rem;
-            font-weight: 800;
-            letter-spacing: 0.01em;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
-            transition: transform 0.15s ease, filter 0.15s ease;
-        }
+        .lock-submit-btn { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(125, 211, 252, 0.35); background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; font-size: 0.84rem; font-weight: 800; letter-spacing: 0.01em; display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32); transition: transform 0.15s ease, filter 0.15s ease; }
         .lock-submit-btn:active { transform: scale(0.98); }
         .lock-error { font-size: 0.74rem; color: #fb7185; min-height: 18px; font-weight: 700; text-align: center; }
 
-        @keyframes vaultShake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-7px); }
-            40% { transform: translateX(7px); }
-            60% { transform: translateX(-5px); }
-            80% { transform: translateX(5px); }
-        }
+        @keyframes vaultShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
         .settings-lock-screen.shake { animation: vaultShake 0.34s ease; }
 
         .playlist { display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; padding-right: 2px; }
-        .song-item {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 8px 9px;
-            border-radius: 13px;
-            border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.04);
-            cursor: pointer;
-            text-align: left;
-            color: var(--text-main);
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, max-height 0.24s ease, margin 0.24s ease, padding 0.24s ease, border-color 0.2s ease, background 0.2s ease;
-            overflow: hidden;
-        }
+        .song-item { position: relative; display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 13px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); cursor: pointer; text-align: left; color: var(--text-main); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, max-height 0.24s ease, margin 0.24s ease, padding 0.24s ease, border-color 0.2s ease, background 0.2s ease; overflow: hidden; }
         body.light-theme .song-item { background: rgba(15, 23, 42, 0.03); }
         .song-item.active { border-color: #0284c7; background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.06)); }
-        .song-item.removing {
-            opacity: 0;
-            transform: translateX(28px) scale(0.96);
-            max-height: 0;
-            padding-top: 0;
-            padding-bottom: 0;
-            margin-top: -7px;
-            border-width: 0;
-            pointer-events: none;
-        }
+        .song-item.removing { opacity: 0; transform: translateX(28px) scale(0.96); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -7px; border-width: 0; pointer-events: none; }
         .song-item-index { width: 18px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-align: center; flex-shrink: 0; }
         .song-item.active .song-item-index { color: #0284c7; }
         .song-item img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
@@ -945,51 +530,12 @@
         .song-item-title { font-size: 0.81rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .song-item-artist { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .song-item-tag { font-size: 0.64rem; font-weight: 800; color: #0284c7; padding: 2px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); flex-shrink: 0; }
-        .song-del-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 10px;
-            border: 1px solid rgba(251, 113, 133, 0.22);
-            background: rgba(251, 113, 133, 0.08);
-            color: rgba(251, 113, 133, 0.88);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.96rem;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
-        }
-        body.light-theme .song-del-btn {
-            background: rgba(225, 29, 72, 0.07);
-            border-color: rgba(225, 29, 72, 0.22);
-            color: #e11d48;
-        }
-        .song-del-btn:hover {
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(225, 29, 72, 0.22));
-            border-color: rgba(251, 113, 133, 0.65);
-            color: #ffe4e6;
-            box-shadow: 0 0 12px rgba(244, 63, 94, 0.28);
-        }
-        body.light-theme .song-del-btn:hover {
-            background: linear-gradient(135deg, #f43f5e, #e11d48);
-            color: #ffffff;
-            border-color: #e11d48;
-        }
+        .song-del-btn { width: 30px; height: 30px; border-radius: 10px; border: 1px solid rgba(251, 113, 133, 0.22); background: rgba(251, 113, 133, 0.08); color: rgba(251, 113, 133, 0.88); display: inline-flex; align-items: center; justify-content: center; font-size: 0.96rem; cursor: pointer; flex-shrink: 0; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease; }
+        body.light-theme .song-del-btn { background: rgba(225, 29, 72, 0.07); border-color: rgba(225, 29, 72, 0.22); color: #e11d48; }
+        .song-del-btn:hover { background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(225, 29, 72, 0.22)); border-color: rgba(251, 113, 133, 0.65); color: #ffe4e6; box-shadow: 0 0 12px rgba(244, 63, 94, 0.28); }
+        body.light-theme .song-del-btn:hover { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #ffffff; border-color: #e11d48; }
         .song-del-btn:active { transform: scale(0.9); }
-        .playlist-empty {
-            padding: 18px 12px;
-            border-radius: 14px;
-            border: 1px dashed var(--glass-border);
-            background: rgba(255, 255, 255, 0.02);
-            text-align: center;
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
+        .playlist-empty { padding: 18px 12px; border-radius: 14px; border: 1px dashed var(--glass-border); background: rgba(255, 255, 255, 0.02); text-align: center; font-size: 0.76rem; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .playlist-empty i { font-size: 1.35rem; color: rgba(148, 163, 184, 0.75); }
     </style>
 </head>
@@ -1070,18 +616,10 @@
             </div>
 
             <div class="social-icons-row">
-                <a class="social-icon-link" href="https://facebook.com/ngson2178" target="_blank" rel="noopener" title="Facebook">
-                    <i class="ri-facebook-circle-fill"></i>
-                </a>
-                <a class="social-icon-link" href="https://zalo.me/0396173650" target="_blank" rel="noopener" title="Zalo">
-                    <i class="ri-chat-3-fill"></i>
-                </a>
-                <a class="social-icon-link" href="https://www.tiktok.com/@ngson666?_r=1&_t=ZS-9CK2MybqLCe" target="_blank" rel="noopener" title="TikTok">
-                    <i class="ri-tiktok-fill"></i>
-                </a>
-                <a class="social-icon-link" href="https://m.me/ngson2178" target="_blank" rel="noopener" title="Messenger">
-                    <i class="ri-messenger-fill"></i>
-                </a>
+                <a class="social-icon-link" href="https://facebook.com/ngson2178" target="_blank" rel="noopener" title="Facebook"><i class="ri-facebook-circle-fill"></i></a>
+                <a class="social-icon-link" href="https://zalo.me/0396173650" target="_blank" rel="noopener" title="Zalo"><i class="ri-chat-3-fill"></i></a>
+                <a class="social-icon-link" href="https://www.tiktok.com/@ngson666?_r=1&_t=ZS-9CK2MybqLCe" target="_blank" rel="noopener" title="TikTok"><i class="ri-tiktok-fill"></i></a>
+                <a class="social-icon-link" href="https://m.me/ngson2178" target="_blank" rel="noopener" title="Messenger"><i class="ri-messenger-fill"></i></a>
             </div>
 
             <div class="meta-row">
@@ -1134,8 +672,8 @@
 
         <div class="quick-audio-bar">
             <div class="quick-audio-wrap">
-                <i class="ri-youtube-fill quick-audio-icon" id="quickAudioIcon"></i>
-                <input class="quick-audio-input" id="quickAudioInput" type="url" placeholder="Dán link YouTube..." data-allow-copy="1">
+                <i class="ri-music-2-fill quick-audio-icon" id="quickAudioIcon"></i>
+                <input class="quick-audio-input" id="quickAudioInput" type="url" placeholder="Dán link .mp3 hoặc link YouTube mở ngoài..." data-allow-copy="1">
             </div>
             <button class="quick-audio-btn" id="quickAudioPlayBtn" type="button"><i class="ri-play-fill"></i> Phát</button>
         </div>
@@ -1171,12 +709,8 @@
                 <span class="drawer-subtitle">Setting cài đặt ảnh bìa,chế độ nền, hình nền,...</span>
             </div>
             <div class="drawer-actions">
-                <button class="drawer-close-btn" id="lockNowBtn" type="button" title="Khóa lại cài đặt">
-                    <i class="ri-lock-line"></i>
-                </button>
-                <button class="drawer-close-btn" id="closeSettingBtn" type="button" title="Đóng">
-                    <i class="ri-close-line"></i>
-                </button>
+                <button class="drawer-close-btn" id="lockNowBtn" type="button" title="Khóa lại cài đặt"><i class="ri-lock-line"></i></button>
+                <button class="drawer-close-btn" id="closeSettingBtn" type="button" title="Đóng"><i class="ri-close-line"></i></button>
             </div>
         </div>
 
@@ -1188,32 +722,20 @@
                     <p class="lock-desc">Xác thực quyền truy cập chủ sở hữu.</p>
                 </div>
             </div>
-
             <div class="vault-field">
                 <span class="vault-field-icon"><i class="ri-key-2-line"></i></span>
                 <input class="vault-input" id="unlockPassInput" type="password" autocomplete="current-password" placeholder="Passkey..." required>
-                <button class="vault-eye-btn" id="togglePassVisBtn" type="button" title="Hiện / Ẩn mật khẩu">
-                    <i class="ri-eye-line" id="passVisIcon"></i>
-                </button>
+                <button class="vault-eye-btn" id="togglePassVisBtn" type="button" title="Hiện / Ẩn mật khẩu"><i class="ri-eye-line" id="passVisIcon"></i></button>
             </div>
-
             <div class="vault-meter-row">
                 <div class="vault-dots" id="vaultDots" aria-hidden="true">
-                    <span class="vault-dot"></span>
-                    <span class="vault-dot"></span>
-                    <span class="vault-dot"></span>
-                    <span class="vault-dot"></span>
-                    <span class="vault-dot"></span>
-                    <span class="vault-dot"></span>
+                    <span class="vault-dot"></span><span class="vault-dot"></span><span class="vault-dot"></span>
+                    <span class="vault-dot"></span><span class="vault-dot"></span><span class="vault-dot"></span>
                 </div>
                 <span class="vault-hint" id="vaultLengthHint">0 chars</span>
             </div>
-
             <div class="lock-error" id="unlockError"></div>
-            <button class="lock-submit-btn" type="submit">
-                <i class="ri-lock-unlock-line"></i>
-                <span>Unlock Vault</span>
-            </button>
+            <button class="lock-submit-btn" type="submit"><i class="ri-lock-unlock-line"></i><span>Unlock Vault</span></button>
         </form>
 
         <div class="settings-unlocked-body">
@@ -1234,31 +756,12 @@
                 </div>
                 <input type="file" id="coverFileInput" accept="image/*" hidden>
                 <input class="cover-url-input" id="coverUrlInput" type="url" placeholder="Dán link ảnh bìa (URL)..." data-allow-copy="1">
-
-                <div class="cover-slider-item">
-                    <div class="cover-slider-head"><span>Vị trí ngang (X)</span><strong id="coverXVal">50%</strong></div>
-                    <input class="cover-range" id="coverXRange" type="range" min="0" max="100" value="50">
-                </div>
-                <div class="cover-slider-item">
-                    <div class="cover-slider-head"><span>Vị trí dọc (Y)</span><strong id="coverYVal">22%</strong></div>
-                    <input class="cover-range" id="coverYRange" type="range" min="0" max="100" value="22">
-                </div>
-                <div class="cover-slider-item">
-                    <div class="cover-slider-head"><span>Thu phóng</span><strong id="coverScaleVal">1.04x</strong></div>
-                    <input class="cover-range" id="coverScaleRange" type="range" min="100" max="180" value="104">
-                </div>
-                <div class="cover-slider-item">
-                    <div class="cover-slider-head"><span>Độ sáng</span><strong id="coverBrightVal">58%</strong></div>
-                    <input class="cover-range" id="coverBrightRange" type="range" min="25" max="135" value="58">
-                </div>
-                <div class="cover-slider-item">
-                    <div class="cover-slider-head"><span>Độ tương phản</span><strong id="coverContrastVal">122%</strong></div>
-                    <input class="cover-range" id="coverContrastRange" type="range" min="70" max="170" value="122">
-                </div>
-                <div class="cover-slider-item">
-                    <div class="cover-slider-head"><span>Trắng đen</span><strong id="coverGrayVal">100%</strong></div>
-                    <input class="cover-range" id="coverGrayRange" type="range" min="0" max="100" value="100">
-                </div>
+                <div class="cover-slider-item"><div class="cover-slider-head"><span>Vị trí ngang (X)</span><strong id="coverXVal">50%</strong></div><input class="cover-range" id="coverXRange" type="range" min="0" max="100" value="50"></div>
+                <div class="cover-slider-item"><div class="cover-slider-head"><span>Vị trí dọc (Y)</span><strong id="coverYVal">22%</strong></div><input class="cover-range" id="coverYRange" type="range" min="0" max="100" value="22"></div>
+                <div class="cover-slider-item"><div class="cover-slider-head"><span>Thu phóng</span><strong id="coverScaleVal">1.04x</strong></div><input class="cover-range" id="coverScaleRange" type="range" min="100" max="180" value="104"></div>
+                <div class="cover-slider-item"><div class="cover-slider-head"><span>Độ sáng</span><strong id="coverBrightVal">58%</strong></div><input class="cover-range" id="coverBrightRange" type="range" min="25" max="135" value="58"></div>
+                <div class="cover-slider-item"><div class="cover-slider-head"><span>Độ tương phản</span><strong id="coverContrastVal">122%</strong></div><input class="cover-range" id="coverContrastRange" type="range" min="70" max="170" value="122"></div>
+                <div class="cover-slider-item"><div class="cover-slider-head"><span>Trắng đen</span><strong id="coverGrayVal">100%</strong></div><input class="cover-range" id="coverGrayRange" type="range" min="0" max="100" value="100"></div>
             </div>
 
             <div class="sec-block">
@@ -1294,9 +797,7 @@
         </div>
     </aside>
 
-    <div class="yt-host-box" aria-hidden="true"><div id="ytPlayerHost"></div></div>
     <audio id="directAudio" preload="metadata" playsinline></audio>
-    <script src="https://www.youtube.com/iframe_api"></script>
 
     <script>
         (function () {
@@ -1322,35 +823,22 @@
             const toastEl = document.getElementById('toastMsg');
             const toastTextEl = document.getElementById('toastText');
             const toastActionBtn = document.getElementById('toastActionBtn');
-            let toastTimer = null;
-            let toastActionCb = null;
-
+            let toastTimer = null, toastActionCb = null;
             function showToast(msg, actionLabel, onAction) {
                 if (!toastEl || !toastTextEl) return;
                 toastTextEl.textContent = msg;
                 toastActionCb = typeof onAction === 'function' ? onAction : null;
                 if (toastActionBtn) {
-                    if (actionLabel && toastActionCb) {
-                        toastActionBtn.textContent = actionLabel;
-                        toastActionBtn.style.display = 'inline-flex';
-                    } else {
-                        toastActionBtn.style.display = 'none';
-                    }
+                    if (actionLabel && toastActionCb) { toastActionBtn.textContent = actionLabel; toastActionBtn.style.display = 'inline-flex'; }
+                    else toastActionBtn.style.display = 'none';
                 }
                 toastEl.classList.add('show');
                 clearTimeout(toastTimer);
-                toastTimer = setTimeout(function () {
-                    toastEl.classList.remove('show');
-                    toastActionCb = null;
-                }, actionLabel ? 4200 : 2000);
+                toastTimer = setTimeout(function () { toastEl.classList.remove('show'); toastActionCb = null; }, actionLabel ? 4200 : 2000);
             }
             if (toastActionBtn) {
                 toastActionBtn.addEventListener('click', function () {
-                    const cb = toastActionCb;
-                    toastActionCb = null;
-                    clearTimeout(toastTimer);
-                    toastEl.classList.remove('show');
-                    if (cb) cb();
+                    const cb = toastActionCb; toastActionCb = null; clearTimeout(toastTimer); toastEl.classList.remove('show'); if (cb) cb();
                 });
             }
 
@@ -1359,15 +847,11 @@
             document.addEventListener('copy', function (e) {
                 const target = e.target;
                 if (target && (target.dataset && target.dataset.allowCopy === '1' || target.tagName === 'INPUT')) return;
-                e.preventDefault();
-                showToast('Không thể sao chép nội dung');
+                e.preventDefault(); showToast('Không thể sao chép nội dung');
             }, { capture: true });
             document.addEventListener('keydown', function (e) {
-                const k = (e.key || '').toLowerCase();
-                const mod = e.ctrlKey || e.metaKey;
-                if (k === 'f12' || (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) || (mod && (k === 'u' || k === 's' || k === 'c' || k === 'a' || k === 'p'))) {
-                    e.preventDefault();
-                }
+                const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+                if (k === 'f12' || (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) || (mod && (k === 'u' || k === 's' || k === 'c' || k === 'a' || k === 'p'))) e.preventDefault();
             }, { capture: true });
 
             async function hashPass(pass) {
@@ -1377,125 +861,71 @@
                     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
                 }
                 let h = 2166136261;
-                for (let i = 0; i < text.length; i++) {
-                    h ^= text.charCodeAt(i);
-                    h = Math.imul(h, 16777619);
-                }
+                for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
                 return 'fnv1a_' + (h >>> 0).toString(16);
             }
-
             async function ensureDefaultPassHash() {
-                try {
-                    if (!localStorage.getItem(PASS_STORAGE_KEY)) {
-                        localStorage.setItem(PASS_STORAGE_KEY, await hashPass(DEFAULT_PASS));
-                    }
-                } catch (_) {}
+                try { if (!localStorage.getItem(PASS_STORAGE_KEY)) localStorage.setItem(PASS_STORAGE_KEY, await hashPass(DEFAULT_PASS)); } catch (_) {}
             }
 
             (function initBokehBackground() {
-                const canvas = document.getElementById("fxBokeh");
-                if (!canvas) return;
+                const canvas = document.getElementById("fxBokeh"); if (!canvas) return;
                 const ctx = canvas.getContext("2d", { alpha: true });
                 let w = 0, h = 0, dpr = 1, dust = [], orbs = [];
                 function makeOrb(soft) {
-                    return {
-                        x: Math.random() * w, y: Math.random() * h,
-                        r: soft ? (24 + Math.random() * 44) : (1.1 + Math.random() * 2.6),
-                        vx: (soft ? -0.35 : -0.1) + Math.random() * (soft ? 0.7 : 0.2),
-                        vy: soft ? (0.35 + Math.random() * 0.85) : (0.14 + Math.random() * 0.45),
-                        alpha: soft ? (0.06 + Math.random() * 0.14) : (0.28 + Math.random() * 0.55),
-                        phase: Math.random() * Math.PI * 2, speed: 0.006 + Math.random() * 0.014
-                    };
+                    return { x: Math.random() * w, y: Math.random() * h, r: soft ? (24 + Math.random() * 44) : (1.1 + Math.random() * 2.6), vx: (soft ? -0.35 : -0.1) + Math.random() * (soft ? 0.7 : 0.2), vy: soft ? (0.35 + Math.random() * 0.85) : (0.14 + Math.random() * 0.45), alpha: soft ? (0.06 + Math.random() * 0.14) : (0.28 + Math.random() * 0.55), phase: Math.random() * Math.PI * 2, speed: 0.006 + Math.random() * 0.014 };
                 }
                 function resize() {
-                    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-                    w = window.innerWidth; h = window.innerHeight;
-                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    dpr = Math.min(window.devicePixelRatio || 1, 1.5); w = window.innerWidth; h = window.innerHeight;
+                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                     dust = Array.from({ length: 44 }, function () { return makeOrb(false); });
                     orbs = Array.from({ length: 12 }, function () { return makeOrb(true); });
                 }
                 function draw(list, soft) {
                     for (let i = 0; i < list.length; i++) {
-                        const p = list[i];
-                        p.phase += p.speed; p.x += p.vx + Math.sin(p.phase) * (soft ? 0.35 : 0.06); p.y += p.vy;
+                        const p = list[i]; p.phase += p.speed; p.x += p.vx + Math.sin(p.phase) * (soft ? 0.35 : 0.06); p.y += p.vy;
                         if (p.y - p.r > h) { p.y = -p.r * 1.5; p.x = Math.random() * w; }
-                        if (p.x < -p.r * 2) p.x = w + p.r;
-                        if (p.x > w + p.r * 2) p.x = -p.r;
+                        if (p.x < -p.r * 2) p.x = w + p.r; if (p.x > w + p.r * 2) p.x = -p.r;
                         const a = p.alpha * (0.72 + 0.28 * Math.sin(p.phase));
-                        if (soft) {
-                            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-                            g.addColorStop(0, "rgba(255,255,255," + a + ")");
-                            g.addColorStop(0.4, "rgba(255,255,255," + (a * 0.42) + ")");
-                            g.addColorStop(1, "rgba(255,255,255,0)");
-                            ctx.fillStyle = g;
-                        } else { ctx.fillStyle = "rgba(255,255,255," + a + ")"; }
+                        if (soft) { const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, "rgba(255,255,255," + a + ")"); g.addColorStop(0.4, "rgba(255,255,255," + (a * 0.42) + ")"); g.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g; }
+                        else ctx.fillStyle = "rgba(255,255,255," + a + ")";
                         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
                     }
                 }
                 resize(); window.addEventListener("resize", resize, { passive: true });
                 let rafId = 0;
-                function loop() {
-                    if (!document.hidden && w > 0 && h > 0) { ctx.clearRect(0, 0, w, h); draw(dust, false); draw(orbs, true); }
-                    rafId = requestAnimationFrame(loop);
-                }
+                function loop() { if (!document.hidden && w > 0 && h > 0) { ctx.clearRect(0, 0, w, h); draw(dust, false); draw(orbs, true); } rafId = requestAnimationFrame(loop); }
                 document.addEventListener("visibilitychange", function () { if (!document.hidden && !rafId) loop(); });
                 loop();
             })();
 
             (function initRainEffect() {
-                const canvas = document.getElementById('rainFxCanvas');
-                if (!canvas) return;
+                const canvas = document.getElementById('rainFxCanvas'); if (!canvas) return;
                 const ctx = canvas.getContext('2d', { alpha: true });
-                let w = 0, h = 0, dpr = 1;
-                const drops = [], splashes = [], windX = -1.35;
-                function resize() {
-                    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-                    w = window.innerWidth; h = window.innerHeight;
-                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                }
-                function createDrop(randomY) {
-                    const depth = Math.random(), len = 10 + depth * 14;
-                    return { x: Math.random() * (w + 120) - 60, y: randomY ? Math.random() * h : -len - Math.random() * 120, len: len, speed: 8.5 + depth * 8.5, width: 0.65 + depth * 0.7, alpha: 0.14 + depth * 0.24, depth: depth };
-                }
-                function seed() {
-                    drops.length = 0;
-                    const count = Math.max(24, Math.min(44, Math.floor(w / 14)));
-                    for (let i = 0; i < count; i++) drops.push(createDrop(true));
-                }
-                function spawnSplash(x, y, depth) {
-                    if (splashes.length >= 14) splashes.shift();
-                    splashes.push({ x: x, y: y, r: 1.2, maxR: 6 + depth * 6, alpha: 0.28 + depth * 0.2 });
-                }
+                let w = 0, h = 0, dpr = 1; const drops = [], splashes = [], windX = -1.35;
+                function resize() { dpr = Math.min(window.devicePixelRatio || 1, 1.25); w = window.innerWidth; h = window.innerHeight; canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+                function createDrop(randomY) { const depth = Math.random(), len = 10 + depth * 14; return { x: Math.random() * (w + 120) - 60, y: randomY ? Math.random() * h : -len - Math.random() * 120, len: len, speed: 8.5 + depth * 8.5, width: 0.65 + depth * 0.7, alpha: 0.14 + depth * 0.24, depth: depth }; }
+                function seed() { drops.length = 0; const count = Math.max(24, Math.min(44, Math.floor(w / 14))); for (let i = 0; i < count; i++) drops.push(createDrop(true)); }
+                function spawnSplash(x, y, depth) { if (splashes.length >= 14) splashes.shift(); splashes.push({ x: x, y: y, r: 1.2, maxR: 6 + depth * 6, alpha: 0.28 + depth * 0.2 }); }
                 let lastTime = performance.now();
                 function tick(now) {
-                    const dt = Math.min(1.6, (now - lastTime) / 16.67);
-                    lastTime = now;
+                    const dt = Math.min(1.6, (now - lastTime) / 16.67); lastTime = now;
                     if (!document.hidden && w > 0 && h > 0) {
                         ctx.clearRect(0, 0, w, h);
                         const isLight = document.body.classList.contains('light-theme');
-                        const rgb = isLight ? '2,132,199' : '224,242,254';
-                        const splashRgb = isLight ? '56,189,248' : '244,114,182';
+                        const rgb = isLight ? '2,132,199' : '224,242,254', splashRgb = isLight ? '56,189,248' : '244,114,182';
                         ctx.lineCap = 'round';
                         for (let i = 0; i < drops.length; i++) {
-                            const d = drops[i];
-                            const nx = d.x + windX * (0.6 + d.depth * 0.6) * dt, ny = d.y + d.speed * dt;
-                            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(nx, ny);
-                            ctx.strokeStyle = 'rgba(' + rgb + ',' + d.alpha + ')'; ctx.lineWidth = d.width; ctx.stroke();
+                            const d = drops[i], nx = d.x + windX * (0.6 + d.depth * 0.6) * dt, ny = d.y + d.speed * dt;
+                            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(nx, ny); ctx.strokeStyle = 'rgba(' + rgb + ',' + d.alpha + ')'; ctx.lineWidth = d.width; ctx.stroke();
                             d.x = nx; d.y = ny;
-                            if (d.y >= h - 4) {
-                                if (d.depth > 0.65 && Math.random() < 0.25) spawnSplash(d.x, h - 2 - Math.random() * 4, d.depth);
-                                drops[i] = createDrop(false);
-                            }
+                            if (d.y >= h - 4) { if (d.depth > 0.65 && Math.random() < 0.25) spawnSplash(d.x, h - 2 - Math.random() * 4, d.depth); drops[i] = createDrop(false); }
                         }
                         ctx.lineWidth = 1;
                         for (let j = splashes.length - 1; j >= 0; j--) {
-                            const s = splashes[j];
-                            s.r += 0.55 * dt; s.alpha -= 0.035 * dt;
+                            const s = splashes[j]; s.r += 0.55 * dt; s.alpha -= 0.035 * dt;
                             if (s.alpha <= 0.02 || s.r >= s.maxR) { splashes.splice(j, 1); continue; }
-                            ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * 0.28, 0, 0, Math.PI * 2);
-                            ctx.strokeStyle = 'rgba(' + splashRgb + ',' + s.alpha + ')'; ctx.stroke();
+                            ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * 0.28, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(' + splashRgb + ',' + s.alpha + ')'; ctx.stroke();
                         }
                     }
                     requestAnimationFrame(tick);
@@ -1506,18 +936,13 @@
 
             let introWindFired = false;
             function playIntroTransitionWind(volumeScale) {
-                if (introWindFired) return;
-                introWindFired = true;
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
+                if (introWindFired) return; introWindFired = true;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
                 try {
                     const ctx = new AudioCtx(), duration = 1.45, bufferSize = Math.floor(ctx.sampleRate * duration);
                     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate), data = buffer.getChannelData(0);
                     let lastOut = 0;
-                    for (let i = 0; i < bufferSize; i++) {
-                        const white = Math.random() * 2 - 1;
-                        data[i] = (lastOut + 0.08 * white) / 1.08; lastOut = data[i]; data[i] *= 5.5;
-                    }
+                    for (let i = 0; i < bufferSize; i++) { const white = Math.random() * 2 - 1; data[i] = (lastOut + 0.08 * white) / 1.08; lastOut = data[i]; data[i] *= 5.5; }
                     const noise = ctx.createBufferSource(); noise.buffer = buffer;
                     const filter = ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.Q.value = 0.85;
                     const shaper = ctx.createWaveShaper(), curve = new Float32Array(256);
@@ -1529,12 +954,8 @@
                     noise.connect(filter); filter.connect(shaper); shaper.connect(gain); gain.connect(ctx.destination);
                     const run = function () {
                         const t = ctx.currentTime;
-                        filter.frequency.setValueAtTime(320, t);
-                        filter.frequency.exponentialRampToValueAtTime(1950, t + 0.55);
-                        filter.frequency.exponentialRampToValueAtTime(360, t + duration);
-                        gain.gain.setValueAtTime(0.0001, t);
-                        gain.gain.linearRampToValueAtTime(peak, t + 0.18);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+                        filter.frequency.setValueAtTime(320, t); filter.frequency.exponentialRampToValueAtTime(1950, t + 0.55); filter.frequency.exponentialRampToValueAtTime(360, t + duration);
+                        gain.gain.setValueAtTime(0.0001, t); gain.gain.linearRampToValueAtTime(peak, t + 0.18); gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
                         noise.start(t); noise.stop(t + duration);
                         setTimeout(function () { ctx.close().catch(function () {}); }, (duration + 0.2) * 1000);
                     };
@@ -1585,8 +1006,7 @@
             })();
 
             (function initLiveViewCounter() {
-                const viewEl = document.getElementById('viewCount');
-                if (!viewEl) return;
+                const viewEl = document.getElementById('viewCount'); if (!viewEl) return;
                 const hostKey = ((location.hostname || 'local') + (location.pathname || '/')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ngsonn-profile';
                 const namespace = 'nguyensson-profile', localKey = 'nns_view_count_' + hostKey, sessionKey = 'nns_view_counted_' + hostKey;
                 const baseFallback = Math.max(214, Number(viewEl.textContent) || 214);
@@ -1597,8 +1017,7 @@
                 function renderCount(val, forcePulse) {
                     const num = Number(val); if (!Number.isFinite(num) || num < 0) return;
                     const formatted = Math.floor(num).toLocaleString('vi-VN'), changed = formatted !== lastRenderedText;
-                    viewEl.textContent = formatted; lastRenderedText = formatted;
-                    if (changed || forcePulse) triggerJumpPulse();
+                    viewEl.textContent = formatted; lastRenderedText = formatted; if (changed || forcePulse) triggerJumpPulse();
                 }
                 function extractCount(data) {
                     if (!data || typeof data !== 'object') return null;
@@ -1623,13 +1042,11 @@
                         renderCount(localVal, false); return false;
                     } finally { if (timer) clearTimeout(timer); }
                 }
-                let countedThisSession = false;
-                try { countedThisSession = sessionStorage.getItem(sessionKey) === '1'; } catch (_) {}
+                let countedThisSession = false; try { countedThisSession = sessionStorage.getItem(sessionKey) === '1'; } catch (_) {}
                 renderCount(readLocalCount(), false);
                 async function pollCounter() {
                     if (document.hidden) return;
-                    const needUp = !countedThisSession;
-                    await fetchCounter(needUp);
+                    const needUp = !countedThisSession; await fetchCounter(needUp);
                     if (needUp) { countedThisSession = true; try { sessionStorage.setItem(sessionKey, '1'); } catch (_) {} }
                 }
                 pollCounter(); setInterval(pollCounter, 10000);
@@ -1646,8 +1063,7 @@
                     s.setAttribute('viewBox', '0 0 ' + (w + 2) + ' ' + (h + 2));
                     r.setAttribute('width', String(w)); r.setAttribute('height', String(h));
                     const perim = 2 * (w + h), dash = Math.min(dashMax, perim * 0.18);
-                    r.style.strokeDasharray = dash + ' ' + (perim - dash);
-                    r.style.setProperty(varName, '-' + perim + 'px');
+                    r.style.strokeDasharray = dash + ' ' + (perim - dash); r.style.setProperty(varName, '-' + perim + 'px');
                 }
                 function updateAll() { raf = 0; updateBox(wrapper, svg, rect, 220, '--perim'); updateBox(player, playerSvg, playerRect, 150, '--player-perim'); }
                 function schedule() { if (!raf) raf = requestAnimationFrame(updateAll); }
@@ -1682,8 +1098,7 @@
             function tickClock() {
                 const now = new Date();
                 const t = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
-                const metaClock = document.getElementById('metaClock');
-                if (metaClock) metaClock.textContent = t;
+                const metaClock = document.getElementById('metaClock'); if (metaClock) metaClock.textContent = t;
             }
             tickClock(); setInterval(tickClock, 1000);
 
@@ -1692,15 +1107,8 @@
             function typeStep() {
                 const el = document.getElementById('typedText'); if (!el) return;
                 const chars = Array.from(lines[lIdx]);
-                if (!isDel) {
-                    cIdx = Math.min(cIdx + 1, chars.length);
-                    el.innerHTML = '<span>' + chars.slice(0, cIdx).join('') + '</span><span class="typed-cursor">|</span>';
-                    if (cIdx === chars.length) { isDel = true; setTimeout(typeStep, 1750); return; }
-                } else {
-                    cIdx = Math.max(cIdx - 1, 0);
-                    el.innerHTML = '<span>' + chars.slice(0, cIdx).join('') + '</span><span class="typed-cursor">|</span>';
-                    if (cIdx === 0) { isDel = false; lIdx = (lIdx + 1) % lines.length; }
-                }
+                if (!isDel) { cIdx = Math.min(cIdx + 1, chars.length); el.innerHTML = '<span>' + chars.slice(0, cIdx).join('') + '</span><span class="typed-cursor">|</span>'; if (cIdx === chars.length) { isDel = true; setTimeout(typeStep, 1750); return; } }
+                else { cIdx = Math.max(cIdx - 1, 0); el.innerHTML = '<span>' + chars.slice(0, cIdx).join('') + '</span><span class="typed-cursor">|</span>'; if (cIdx === 0) { isDel = false; lIdx = (lIdx + 1) % lines.length; } }
                 setTimeout(typeStep, isDel ? 34 : 68);
             }
             typeStep();
@@ -1716,11 +1124,7 @@
                 function applyCover() {
                     const c = settings.cover || defaultCoverCfg;
                     if (img && c.src) img.src = c.src;
-                    if (banner) {
-                        banner.style.setProperty('--cover-x', c.x + '%'); banner.style.setProperty('--cover-y', c.y + '%');
-                        banner.style.setProperty('--cover-scale', String(c.scale)); banner.style.setProperty('--cover-bright', String(c.bright));
-                        banner.style.setProperty('--cover-contrast', String(c.contrast)); banner.style.setProperty('--cover-gray', String(c.gray));
-                    }
+                    if (banner) { banner.style.setProperty('--cover-x', c.x + '%'); banner.style.setProperty('--cover-y', c.y + '%'); banner.style.setProperty('--cover-scale', String(c.scale)); banner.style.setProperty('--cover-bright', String(c.bright)); banner.style.setProperty('--cover-contrast', String(c.contrast)); banner.style.setProperty('--cover-gray', String(c.gray)); }
                     if (urlInput && document.activeElement !== urlInput) urlInput.value = (c.src && !c.src.startsWith('data:')) ? c.src : '';
                     if (xRange) xRange.value = String(c.x); if (yRange) yRange.value = String(c.y); if (scaleRange) scaleRange.value = String(Math.round(c.scale * 100));
                     if (brightRange) brightRange.value = String(Math.round(c.bright * 100)); if (contrastRange) contrastRange.value = String(Math.round(c.contrast * 100)); if (grayRange) grayRange.value = String(Math.round(c.gray * 100));
@@ -1728,15 +1132,7 @@
                     if (brightVal) brightVal.textContent = Math.round(c.bright * 100) + '%'; if (contrastVal) contrastVal.textContent = Math.round(c.contrast * 100) + '%'; if (grayVal) grayVal.textContent = Math.round(c.gray * 100) + '%';
                 }
                 function updateField(key, val, persist) { settings.cover = Object.assign({}, defaultCoverCfg, settings.cover || {}); settings.cover[key] = val; applyCover(); if (persist) saveSettings(); }
-                if (uploadBtn && fileInput) {
-                    uploadBtn.addEventListener('click', function () { fileInput.click(); });
-                    fileInput.addEventListener('change', function () {
-                        const f = fileInput.files && fileInput.files[0]; if (!f) return;
-                        const reader = new FileReader();
-                        reader.onload = function () { if (typeof reader.result === 'string') { updateField('src', reader.result, true); showToast('Đã cập nhật ảnh bìa'); } };
-                        reader.readAsDataURL(f);
-                    });
-                }
+                if (uploadBtn && fileInput) { uploadBtn.addEventListener('click', function () { fileInput.click(); }); fileInput.addEventListener('change', function () { const f = fileInput.files && fileInput.files[0]; if (!f) return; const reader = new FileReader(); reader.onload = function () { if (typeof reader.result === 'string') { updateField('src', reader.result, true); showToast('Đã cập nhật ảnh bìa'); } }; reader.readAsDataURL(f); }); }
                 if (urlInput) urlInput.addEventListener('change', function () { const v = urlInput.value.trim(); if (!v) return; updateField('src', v, true); showToast('Đã đổi link ảnh bìa'); });
                 if (resetBtn) resetBtn.addEventListener('click', function () { settings.cover = Object.assign({}, defaultCoverCfg); applyCover(); saveSettings(); showToast('Đã đặt lại ảnh bìa mặc định'); });
                 if (xRange) xRange.addEventListener('input', function () { updateField('x', Number(xRange.value), true); });
@@ -1757,11 +1153,7 @@
             let isUnlocked = false, failedAttempts = 0, lockUntil = 0;
 
             function syncLockIcon() { if (lockIcon) lockIcon.className = isUnlocked ? 'ri-lock-unlock-line' : 'ri-lock-2-line'; }
-            function syncVaultMeter() {
-                const len = (unlockPassInput && unlockPassInput.value) ? unlockPassInput.value.length : 0;
-                vaultDots.forEach(function (dot, idx) { dot.classList.toggle('filled', idx < len); });
-                if (vaultLengthHint) vaultLengthHint.textContent = len + ' chars';
-            }
+            function syncVaultMeter() { const len = (unlockPassInput && unlockPassInput.value) ? unlockPassInput.value.length : 0; vaultDots.forEach(function (dot, idx) { dot.classList.toggle('filled', idx < len); }); if (vaultLengthHint) vaultLengthHint.textContent = len + ' chars'; }
             function triggerVaultShake() { if (!unlockForm) return; unlockForm.classList.remove('shake'); void unlockForm.offsetWidth; unlockForm.classList.add('shake'); }
             ensureDefaultPassHash();
 
@@ -1769,8 +1161,7 @@
                 togglePassVisBtn.addEventListener('click', function () {
                     const show = unlockPassInput.type === 'password';
                     unlockPassInput.type = show ? 'text' : 'password'; unlockPassInput.classList.toggle('is-plain', show);
-                    if (passVisIcon) passVisIcon.className = show ? 'ri-eye-off-line' : 'ri-eye-line';
-                    unlockPassInput.focus();
+                    if (passVisIcon) passVisIcon.className = show ? 'ri-eye-off-line' : 'ri-eye-line'; unlockPassInput.focus();
                 });
             }
             if (unlockPassInput) unlockPassInput.addEventListener('input', function () { if (unlockError.textContent) unlockError.textContent = ''; syncVaultMeter(); });
@@ -1783,36 +1174,24 @@
             lockNowBtn.addEventListener('click', function () {
                 isUnlocked = false; drawer.classList.add('locked'); syncLockIcon();
                 if (unlockPassInput) { unlockPassInput.value = ''; unlockPassInput.type = 'password'; unlockPassInput.classList.remove('is-plain'); }
-                if (passVisIcon) passVisIcon.className = 'ri-eye-line';
-                syncVaultMeter(); showToast('Đã khóa Cài Đặt');
+                if (passVisIcon) passVisIcon.className = 'ri-eye-line'; syncVaultMeter(); showToast('Đã khóa Cài Đặt');
             });
             unlockForm.addEventListener('submit', async function (e) {
-                e.preventDefault();
-                const now = Date.now();
+                e.preventDefault(); const now = Date.now();
                 if (now < lockUntil) { unlockError.textContent = 'Thử lại sau ' + Math.ceil((lockUntil - now) / 1000) + 's'; triggerVaultShake(); return; }
                 await ensureDefaultPassHash();
                 const storedHash = localStorage.getItem(PASS_STORAGE_KEY) || '', inputHash = await hashPass(unlockPassInput.value);
                 if (inputHash === storedHash) {
-                    isUnlocked = true; failedAttempts = 0; unlockError.textContent = ''; unlockPassInput.value = '';
-                    unlockPassInput.type = 'password'; unlockPassInput.classList.remove('is-plain');
-                    if (passVisIcon) passVisIcon.className = 'ri-eye-line';
-                    syncVaultMeter(); drawer.classList.remove('locked'); syncLockIcon(); showToast('Đã mở khóa Vault');
+                    isUnlocked = true; failedAttempts = 0; unlockError.textContent = ''; unlockPassInput.value = ''; unlockPassInput.type = 'password'; unlockPassInput.classList.remove('is-plain');
+                    if (passVisIcon) passVisIcon.className = 'ri-eye-line'; syncVaultMeter(); drawer.classList.remove('locked'); syncLockIcon(); showToast('Đã mở khóa Vault');
                 } else {
                     failedAttempts++; unlockPassInput.value = ''; syncVaultMeter(); triggerVaultShake();
                     if (failedAttempts >= 4) { lockUntil = Date.now() + 15000; failedAttempts = 0; unlockError.textContent = 'Sai quá nhiều lần, tạm khóa 15s'; }
                     else unlockError.textContent = 'Mật khẩu không đúng';
                 }
             });
-            savePassBtn.addEventListener('click', async function () {
-                if (!isUnlocked) return;
-                const val = (newPassInput.value || '').trim();
-                if (val.length < 4) { showToast('Mật khẩu tối thiểu 4 ký tự'); return; }
-                localStorage.setItem(PASS_STORAGE_KEY, await hashPass(val)); newPassInput.value = ''; showToast('Đã đổi mật khẩu');
-            });
-            resetPassBtn.addEventListener('click', async function () {
-                if (!isUnlocked) return;
-                localStorage.setItem(PASS_STORAGE_KEY, await hashPass(DEFAULT_PASS)); newPassInput.value = ''; showToast('Đã đặt lại mặc định');
-            });
+            savePassBtn.addEventListener('click', async function () { if (!isUnlocked) return; const val = (newPassInput.value || '').trim(); if (val.length < 4) { showToast('Mật khẩu tối thiểu 4 ký tự'); return; } localStorage.setItem(PASS_STORAGE_KEY, await hashPass(val)); newPassInput.value = ''; showToast('Đã đổi mật khẩu'); });
+            resetPassBtn.addEventListener('click', async function () { if (!isUnlocked) return; localStorage.setItem(PASS_STORAGE_KEY, await hashPass(DEFAULT_PASS)); newPassInput.value = ''; showToast('Đã đặt lại mặc định'); });
 
             const bgLayer = document.getElementById('bgLayer'), bgButtons = Array.from(document.querySelectorAll('.bg-choice'));
             const bgPresetsDark = {
@@ -1833,8 +1212,7 @@
             function applyTheme() {
                 const isLight = settings.theme === 'light';
                 document.body.classList.toggle('light-theme', isLight); lightBtn.classList.toggle('active', isLight); darkBtn.classList.toggle('active', !isLight);
-                const metaTheme = document.querySelector('meta[name="theme-color"]');
-                if (metaTheme) metaTheme.setAttribute('content', isLight ? '#eef2f7' : '#090a0f');
+                const metaTheme = document.querySelector('meta[name="theme-color"]'); if (metaTheme) metaTheme.setAttribute('content', isLight ? '#eef2f7' : '#090a0f');
                 applyBg();
             }
             darkBtn.addEventListener('click', function () { settings.theme = 'dark'; saveSettings(); applyTheme(); });
@@ -1854,16 +1232,9 @@
             banks.forEach(function (b) {
                 const params = new URLSearchParams({ accountName: b.owner, addInfo: b.content }).toString();
                 const qrUrl = 'https://img.vietqr.io/image/' + b.bankBin + '-' + b.stk + '-compact2.png?' + params;
-                const card = document.createElement('div');
-                card.className = 'bank-card';
-                card.innerHTML =
-                    '<div class="bank-top"><span class="bank-badge" style="background:' + b.badgeColor + '">' + b.badge + '</span><div class="bank-actions"><button class="pill-btn btn-qr" type="button">QR</button><button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button></div></div>' +
-                    '<div class="bank-body"><div class="bank-info"><div class="stk-line">STK: ' + b.stk + '</div><div class="bank-sub-line">Tên TK: <strong>' + b.owner + '</strong></div><div class="bank-sub-line">Nội dung: <strong>' + b.content + '</strong></div></div><div class="qr-box"><img src="' + qrUrl + '" alt="QR" referrerpolicy="no-referrer"></div></div>';
-                function openQr() {
-                    document.getElementById('qrModalTitle').textContent = b.badge; document.getElementById('qrModalImg').src = qrUrl;
-                    document.getElementById('qrModalStk').textContent = 'STK: ' + b.stk; document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + b.owner;
-                    qrModal.classList.add('open');
-                }
+                const card = document.createElement('div'); card.className = 'bank-card';
+                card.innerHTML = '<div class="bank-top"><span class="bank-badge" style="background:' + b.badgeColor + '">' + b.badge + '</span><div class="bank-actions"><button class="pill-btn btn-qr" type="button">QR</button><button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button></div></div><div class="bank-body"><div class="bank-info"><div class="stk-line">STK: ' + b.stk + '</div><div class="bank-sub-line">Tên TK: <strong>' + b.owner + '</strong></div><div class="bank-sub-line">Nội dung: <strong>' + b.content + '</strong></div></div><div class="qr-box"><img src="' + qrUrl + '" alt="QR" referrerpolicy="no-referrer"></div></div>';
+                function openQr() { document.getElementById('qrModalTitle').textContent = b.badge; document.getElementById('qrModalImg').src = qrUrl; document.getElementById('qrModalStk').textContent = 'STK: ' + b.stk; document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + b.owner; qrModal.classList.add('open'); }
                 card.querySelector('.btn-qr').addEventListener('click', openQr); card.querySelector('.qr-box').addEventListener('click', openQr);
                 card.querySelector('.btn-stk').addEventListener('click', function () { copyText(b.stk, 'STK'); });
                 bankListEl.appendChild(card);
@@ -1896,71 +1267,43 @@
             const trackVaultAddBtn = document.getElementById('trackVaultAddBtn');
 
             let tracks = DEFAULT_TRACKS.slice();
-            try {
-                const rawList = localStorage.getItem(PLAYLIST_KEY);
-                if (rawList !== null) {
-                    const savedList = JSON.parse(rawList);
-                    if (Array.isArray(savedList)) tracks = savedList;
-                }
-            } catch (_) {}
+            try { const rawList = localStorage.getItem(PLAYLIST_KEY); if (rawList !== null) { const savedList = JSON.parse(rawList); if (Array.isArray(savedList)) tracks = savedList.filter(function (t) { return t && t.type !== 'yt'; }); } } catch (_) {}
 
             let currentTrack = tracks.length ? Math.min(Math.max(Number(settings.trackIndex) || 0, 0), tracks.length - 1) : -1;
             let isSeeking = false, isPlaying = false, isMuted = false;
-            let vol = Math.min(Math.max(Number(settings.volume), 0), 1);
-            if (!Number.isFinite(vol)) vol = 1;
-            let ytPlayer = null, ytReady = false, pendingYt = null, ytTimer = null;
+            let vol = Math.min(Math.max(Number(settings.volume), 0), 1); if (!Number.isFinite(vol)) vol = 1;
             let lastDeleted = null;
 
             function saveTracks() { try { localStorage.setItem(PLAYLIST_KEY, JSON.stringify(tracks)); } catch (_) {} }
-
             function extractYouTubeId(raw) {
                 const s = String(raw || '').trim();
                 const m = s.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
                 if (m) return m[1];
                 return /^[a-zA-Z0-9_-]{11}$/.test(s) ? s : '';
             }
-
             function syncQuickIcon() {
                 if (!quickAudioIcon || !quickAudioInput) return;
-                const isMp3 = /\.mp3(\?|#|$)/i.test(quickAudioInput.value.trim());
-                quickAudioIcon.className = (isMp3 ? 'ri-music-2-fill' : 'ri-youtube-fill') + ' quick-audio-icon';
-                quickAudioIcon.style.color = isMp3 ? '#38bdf8' : '#fb7185';
+                const isYt = !!extractYouTubeId(quickAudioInput.value);
+                quickAudioIcon.className = (isYt ? 'ri-external-link-line' : 'ri-music-2-fill') + ' quick-audio-icon';
+                quickAudioIcon.style.color = isYt ? '#fb7185' : '#38bdf8';
             }
             if (quickAudioInput) quickAudioInput.addEventListener('input', syncQuickIcon);
 
             function syncVolumeUI() {
                 const pct = isMuted ? 0 : Math.round(vol * 100);
-                volumeSlider.value = String(pct);
-                volumeSlider.style.setProperty('--vol-pct', pct + '%');
+                volumeSlider.value = String(pct); volumeSlider.style.setProperty('--vol-pct', pct + '%');
                 if (isMuted || vol === 0) muteBtn.innerHTML = '<i class="ri-volume-mute-line"></i>';
                 else if (vol < 0.5) muteBtn.innerHTML = '<i class="ri-volume-down-line"></i>';
                 else muteBtn.innerHTML = '<i class="ri-volume-up-line"></i>';
-                audioEl.muted = isMuted;
-                audioEl.volume = isMuted ? 0 : vol;
-                if (ytPlayer && ytReady) {
-                    try {
-                        if (isMuted || vol === 0) ytPlayer.mute();
-                        else { ytPlayer.unMute(); ytPlayer.setVolume(Math.round(vol * 100)); }
-                    } catch (_) {}
-                }
+                audioEl.muted = isMuted; audioEl.volume = isMuted ? 0 : vol;
             }
-
-            function fmt(s) {
-                if (!Number.isFinite(s) || s < 0) return '0:00';
-                const sec = Math.floor(s);
-                return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
-            }
-
+            function fmt(s) { if (!Number.isFinite(s) || s < 0) return '0:00'; const sec = Math.floor(s); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
             function updateSeek(c, d) {
-                const dur = Number.isFinite(d) && d > 0 ? d : 0;
-                const cur = Math.min(Math.max(c || 0, 0), dur || 0);
-                seekSlider.max = dur > 0 ? String(dur) : '100';
-                seekSlider.value = String(cur);
+                const dur = Number.isFinite(d) && d > 0 ? d : 0; const cur = Math.min(Math.max(c || 0, 0), dur || 0);
+                seekSlider.max = dur > 0 ? String(dur) : '100'; seekSlider.value = String(cur);
                 seekSlider.style.setProperty('--seek-pct', (dur > 0 ? (cur / dur) * 100 : 0) + '%');
-                curEl.textContent = fmt(cur);
-                durEl.textContent = fmt(dur);
+                curEl.textContent = fmt(cur); durEl.textContent = fmt(dur);
             }
-
             function syncIcons() {
                 inlinePlayer.classList.toggle('playing', isPlaying);
                 playBtn.innerHTML = isPlaying ? '<i class="ri-pause-fill"></i>' : '<i class="ri-play-fill"></i>';
@@ -1968,389 +1311,129 @@
                 repeatBtn.innerHTML = settings.repeatOne ? '<i class="ri-repeat-one-line"></i>' : '<i class="ri-repeat-line"></i>';
                 syncVolumeUI();
             }
-
-            function stopYtTimer() {
-                if (ytTimer) { clearInterval(ytTimer); ytTimer = null; }
-            }
-            function startYtTimer() {
-                stopYtTimer();
-                ytTimer = setInterval(function () {
-                    if (isSeeking || !ytPlayer || !ytReady) return;
-                    try {
-                        const d = ytPlayer.getDuration() || 0;
-                        const c = ytPlayer.getCurrentTime() || 0;
-                        if (d > 0) updateSeek(c, d);
-                    } catch (_) {}
-                }, 1000);
-            }
-
-            function stopAll() {
-                stopYtTimer();
-                try { audioEl.pause(); } catch (_) {}
-                if (ytPlayer && ytReady) { try { ytPlayer.stopVideo(); } catch (_) {} }
-                isPlaying = false;
-            }
+            function stopAll() { try { audioEl.pause(); } catch (_) {} isPlaying = false; }
 
             function removeTrack(idx, itemEl) {
                 if (!isUnlocked || idx < 0 || idx >= tracks.length) return;
-                const removed = tracks[idx];
-                const wasCurrent = idx === currentTrack;
-                const wasPlaying = isPlaying;
-
+                const removed = tracks[idx], wasCurrent = idx === currentTrack, wasPlaying = isPlaying;
                 const commitDelete = function () {
                     lastDeleted = { track: removed, index: idx, wasPlaying: wasPlaying };
-                    tracks.splice(idx, 1);
-                    saveTracks();
-
-                    if (!tracks.length) {
-                        currentTrack = -1;
-                        settings.trackIndex = 0;
-                        saveSettings();
-                        stopAll();
-                        applyTrackHeader(null);
-                        updateSeek(0, 0);
-                        syncIcons();
-                        renderPlaylist();
-                    } else if (wasCurrent) {
-                        const nextIdx = Math.min(idx, tracks.length - 1);
-                        selectTrack(nextIdx, wasPlaying);
-                    } else {
-                        if (idx < currentTrack) {
-                            currentTrack -= 1;
-                            settings.trackIndex = currentTrack;
-                            saveSettings();
-                        }
-                        renderPlaylist();
-                    }
-
+                    tracks.splice(idx, 1); saveTracks();
+                    if (!tracks.length) { currentTrack = -1; settings.trackIndex = 0; saveSettings(); stopAll(); applyTrackHeader(null); updateSeek(0, 0); syncIcons(); renderPlaylist(); }
+                    else if (wasCurrent) selectTrack(Math.min(idx, tracks.length - 1), wasPlaying);
+                    else { if (idx < currentTrack) { currentTrack -= 1; settings.trackIndex = currentTrack; saveSettings(); } renderPlaylist(); }
                     showToast('Đã xóa "' + (removed.title || 'bài hát') + '"', 'Hoàn tác', undoDeleteTrack);
                 };
-
-                if (itemEl) {
-                    itemEl.classList.add('removing');
-                    setTimeout(commitDelete, 210);
-                } else {
-                    commitDelete();
-                }
+                if (itemEl) { itemEl.classList.add('removing'); setTimeout(commitDelete, 210); } else commitDelete();
             }
-
             function undoDeleteTrack() {
                 if (!lastDeleted) return;
-                const payload = lastDeleted;
-                lastDeleted = null;
+                const payload = lastDeleted; lastDeleted = null;
                 const insertIdx = Math.min(Math.max(payload.index, 0), tracks.length);
-                tracks.splice(insertIdx, 0, payload.track);
-                saveTracks();
-                currentTrack = insertIdx;
-                settings.trackIndex = currentTrack;
-                saveSettings();
-                applyTrackHeader(tracks[currentTrack]);
-                renderPlaylist();
+                tracks.splice(insertIdx, 0, payload.track); saveTracks();
+                currentTrack = insertIdx; settings.trackIndex = currentTrack; saveSettings();
+                applyTrackHeader(tracks[currentTrack]); renderPlaylist();
                 if (payload.wasPlaying) playTrack(tracks[currentTrack]);
                 showToast('Đã khôi phục "' + (payload.track.title || 'bài hát') + '"');
             }
-
             function renderPlaylist() {
                 playlistEl.innerHTML = '';
-                if (!tracks.length) {
-                    const empty = document.createElement('div');
-                    empty.className = 'playlist-empty';
-                    empty.innerHTML = '<i class="ri-music-2-line"></i><span>Danh sách trống — dán link .mp3 để thêm</span>';
-                    playlistEl.appendChild(empty);
-                    return;
-                }
+                if (!tracks.length) { const empty = document.createElement('div'); empty.className = 'playlist-empty'; empty.innerHTML = '<i class="ri-music-2-line"></i><span>Danh sách trống — dán link .mp3 để thêm</span>'; playlistEl.appendChild(empty); return; }
                 tracks.forEach(function (t, idx) {
-                    const row = document.createElement('div');
-                    const isActive = idx === currentTrack;
-                    row.className = 'song-item' + (isActive ? ' active' : '');
-                    row.setAttribute('role', 'button');
-                    row.setAttribute('tabindex', '0');
-                    row.innerHTML =
-                        '<span class="song-item-index">' + String(idx + 1).padStart(2, '0') + '</span>' +
-                        '<img src="' + (t.cover || fallbackCover) + '" alt="" referrerpolicy="no-referrer">' +
-                        '<div class="song-item-info"><div class="song-item-title">' + t.title + '</div><div class="song-item-artist">' + (t.author || 'GitHub MP3') + '</div></div>' +
-                        (isActive ? '<span class="song-item-tag">' + (isPlaying ? 'Đang phát' : 'Đã chọn') + '</span>' : '') +
-                        '<button class="song-del-btn" type="button" title="Xóa bài hát" aria-label="Xóa bài hát"><i class="ri-delete-bin-6-line"></i></button>';
-
+                    const row = document.createElement('div'); const isActive = idx === currentTrack;
+                    row.className = 'song-item' + (isActive ? ' active' : ''); row.setAttribute('role', 'button'); row.setAttribute('tabindex', '0');
+                    row.innerHTML = '<span class="song-item-index">' + String(idx + 1).padStart(2, '0') + '</span><img src="' + (t.cover || fallbackCover) + '" alt="" referrerpolicy="no-referrer"><div class="song-item-info"><div class="song-item-title">' + t.title + '</div><div class="song-item-artist">' + (t.author || 'GitHub MP3') + '</div></div>' + (isActive ? '<span class="song-item-tag">' + (isPlaying ? 'Đang phát' : 'Đã chọn') + '</span>' : '') + '<button class="song-del-btn" type="button" title="Xóa bài hát" aria-label="Xóa bài hát"><i class="ri-delete-bin-6-line"></i></button>';
                     row.addEventListener('click', function () { selectTrack(idx, true); });
-                    row.addEventListener('keydown', function (e) {
-                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTrack(idx, true); }
-                    });
+                    row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTrack(idx, true); } });
                     const delBtn = row.querySelector('.song-del-btn');
-                    if (delBtn) {
-                        delBtn.addEventListener('click', function (e) {
-                            e.stopPropagation();
-                            removeTrack(idx, row);
-                        });
-                    }
+                    if (delBtn) delBtn.addEventListener('click', function (e) { e.stopPropagation(); removeTrack(idx, row); });
                     playlistEl.appendChild(row);
                 });
             }
-
-            function applyTrackHeader(t) {
-                if (!t) { miniTitleEl.textContent = 'Chưa có bài nhạc'; miniCoverEl.src = fallbackCover; return; }
-                miniTitleEl.textContent = t.title || 'Bài hát';
-                miniCoverEl.src = t.cover || fallbackCover;
-            }
-
+            function applyTrackHeader(t) { if (!t) { miniTitleEl.textContent = 'Chưa có bài nhạc'; miniCoverEl.src = fallbackCover; return; } miniTitleEl.textContent = t.title || 'Bài hát'; miniCoverEl.src = t.cover || fallbackCover; }
             function playTrack(t) {
                 if (!t) return;
-                if (t.type === 'yt') {
-                    try { audioEl.pause(); } catch (_) {}
-                    syncVolumeUI();
-                    if (ytPlayer && ytReady) {
-                        try {
-                            ytPlayer.loadVideoById({ videoId: t.videoId, startSeconds: 0 });
-                        } catch (_) { showToast('YouTube không phát được ở khung này'); }
-                    } else {
-                        pendingYt = t.videoId;
-                        showToast('Đang tải YouTube Player...');
-                    }
-                    return;
-                }
-                stopYtTimer();
-                if (ytPlayer && ytReady) { try { ytPlayer.pauseVideo(); } catch (_) {} }
+                if (t.type === 'yt' && t.videoId) { window.open('https://www.youtube.com/watch?v=' + t.videoId, '_blank', 'noopener'); return; }
                 if (audioEl.src !== t.src) audioEl.src = t.src;
                 syncVolumeUI();
-                audioEl.play().then(function () {
-                    isPlaying = true; syncIcons(); renderPlaylist();
-                }).catch(function () {
-                    isPlaying = false; syncIcons(); renderPlaylist(); showToast('Không tải được file MP3');
-                });
+                audioEl.play().then(function () { isPlaying = true; syncIcons(); renderPlaylist(); }).catch(function () { isPlaying = false; syncIcons(); renderPlaylist(); showToast('Không tải được file MP3'); });
             }
-
             function selectTrack(idx, autoplay) {
                 if (!tracks.length) return;
-                currentTrack = (idx + tracks.length) % tracks.length;
-                settings.trackIndex = currentTrack; saveSettings();
-                const t = tracks[currentTrack];
-                applyTrackHeader(t);
-                updateSeek(0, 0);
-                if (autoplay) playTrack(t);
-                else { stopAll(); syncIcons(); }
+                currentTrack = (idx + tracks.length) % tracks.length; settings.trackIndex = currentTrack; saveSettings();
+                const t = tracks[currentTrack]; applyTrackHeader(t); updateSeek(0, 0);
+                if (autoplay) playTrack(t); else { stopAll(); syncIcons(); }
                 renderPlaylist();
             }
-
-            async function addQuickYouTubeOrMp3(raw) {
+            function addQuickMp3OrOpenYt(raw) {
                 const url = String(raw || '').trim();
                 const ytId = extractYouTubeId(url);
-                let item = null;
-                if (ytId) {
-                    item = { type: 'yt', videoId: ytId, title: 'YouTube · ' + ytId, author: 'YouTube', cover: 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg' };
-                    try {
-                        const res = await fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ytId) + '&format=json');
-                        if (res.ok) {
-                            const d = await res.json();
-                            if (d.title) item.title = d.title;
-                            if (d.thumbnail_url) item.cover = d.thumbnail_url;
-                        }
-                    } catch (_) {}
-                } else if (/^https?:\/\//i.test(url)) {
-                    const title = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'GitHub MP3';
-                    item = { type: 'audio', src: url, title: title, author: 'GitHub MP3', cover: fallbackCover };
-                } else {
-                    showToast('Dán link YouTube hợp lệ');
-                    return false;
-                }
-                tracks.unshift(item);
-                currentTrack = 0;
-                saveTracks();
-                selectTrack(0, true);
-                showToast(ytId ? 'Đã nạp link YouTube' : 'Đã nạp MP3');
-                return true;
+                if (ytId) { window.open('https://www.youtube.com/watch?v=' + ytId, '_blank', 'noopener'); showToast('Đã mở YouTube ra tab ngoài (không quảng cáo nhúng)'); return true; }
+                if (!/^https?:\/\//i.test(url)) { showToast('Dán link .mp3 hoặc link YouTube hợp lệ'); return false; }
+                const title = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'GitHub MP3';
+                tracks.unshift({ type: 'audio', src: url, title: title, author: 'GitHub MP3', cover: fallbackCover });
+                currentTrack = 0; saveTracks(); selectTrack(0, true); showToast('Đã nạp MP3'); return true;
             }
-
             function addVaultMp3(raw) {
                 const url = String(raw || '').trim();
                 if (!/^https?:\/\//i.test(url)) { showToast('Dán link .mp3 GitHub hợp lệ'); return false; }
                 const title = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'GitHub MP3';
                 tracks.push({ type: 'audio', src: url, title: title, author: 'GitHub MP3', cover: fallbackCover });
-                currentTrack = tracks.length - 1;
-                saveTracks();
-                selectTrack(currentTrack, true);
-                showToast('Đã thêm MP3 GitHub');
-                return true;
+                currentTrack = tracks.length - 1; saveTracks(); selectTrack(currentTrack, true); showToast('Đã thêm MP3 GitHub'); return true;
             }
 
-            if (quickAudioPlayBtn) {
-                quickAudioPlayBtn.addEventListener('click', async function () {
-                    if (await addQuickYouTubeOrMp3(quickAudioInput && quickAudioInput.value) && quickAudioInput) {
-                        quickAudioInput.value = ''; syncQuickIcon();
-                    }
-                });
-            }
-            if (quickAudioInput) {
-                quickAudioInput.addEventListener('keydown', async function (e) {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        if (await addQuickYouTubeOrMp3(quickAudioInput.value)) { quickAudioInput.value = ''; syncQuickIcon(); }
-                    }
-                });
-            }
-            if (trackVaultAddBtn) {
-                trackVaultAddBtn.addEventListener('click', function () {
-                    if (!isUnlocked) return;
-                    if (addVaultMp3(trackVaultInput && trackVaultInput.value) && trackVaultInput) trackVaultInput.value = '';
-                });
-            }
-            if (trackVaultInput) {
-                trackVaultInput.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        if (!isUnlocked) return;
-                        if (addVaultMp3(trackVaultInput.value)) trackVaultInput.value = '';
-                    }
-                });
-            }
+            if (quickAudioPlayBtn) quickAudioPlayBtn.addEventListener('click', function () { if (addQuickMp3OrOpenYt(quickAudioInput && quickAudioInput.value) && quickAudioInput) { quickAudioInput.value = ''; syncQuickIcon(); } });
+            if (quickAudioInput) quickAudioInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (addQuickMp3OrOpenYt(quickAudioInput.value)) { quickAudioInput.value = ''; syncQuickIcon(); } } });
+            if (trackVaultAddBtn) trackVaultAddBtn.addEventListener('click', function () { if (!isUnlocked) return; if (addVaultMp3(trackVaultInput && trackVaultInput.value) && trackVaultInput) trackVaultInput.value = ''; });
+            if (trackVaultInput) trackVaultInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (!isUnlocked) return; if (addVaultMp3(trackVaultInput.value)) trackVaultInput.value = ''; } });
 
-            playBtn.addEventListener('click', function () {
-                const t = tracks[currentTrack];
-                if (!t) return;
-                if (isPlaying) {
-                    stopYtTimer();
-                    try { audioEl.pause(); } catch (_) {}
-                    if (t.type === 'yt' && ytPlayer && ytReady) { try { ytPlayer.pauseVideo(); } catch (_) {} }
-                    isPlaying = false; syncIcons(); renderPlaylist();
-                } else { playTrack(t); }
-            });
+            playBtn.addEventListener('click', function () { const t = tracks[currentTrack]; if (!t) return; if (isPlaying) { stopAll(); syncIcons(); renderPlaylist(); } else playTrack(t); });
             prevBtn.addEventListener('click', function () { selectTrack(currentTrack - 1, true); });
             nextBtn.addEventListener('click', function () { selectTrack(currentTrack + 1, true); });
             repeatBtn.addEventListener('click', function () { settings.repeatOne = !settings.repeatOne; saveSettings(); syncIcons(); });
 
-            muteBtn.addEventListener('click', function (e) {
-                e.stopPropagation();
-                if (volumeCluster.classList.contains('collapsed')) volumeCluster.classList.remove('collapsed');
-                if (isMuted) { isMuted = false; if (vol === 0) { vol = 0.6; settings.volume = 0.6; saveSettings(); } }
-                else isMuted = true;
-                syncIcons();
-            });
+            muteBtn.addEventListener('click', function (e) { e.stopPropagation(); if (volumeCluster.classList.contains('collapsed')) volumeCluster.classList.remove('collapsed'); if (isMuted) { isMuted = false; if (vol === 0) { vol = 0.6; settings.volume = 0.6; saveSettings(); } } else isMuted = true; syncIcons(); });
             document.addEventListener('click', function (e) { if (!volumeCluster.contains(e.target)) volumeCluster.classList.add('collapsed'); });
-            volumeSlider.addEventListener('input', function () {
-                const v = Number(volumeSlider.value) / 100;
-                vol = v; isMuted = v === 0; settings.volume = v; saveSettings(); syncVolumeUI();
-            });
+            volumeSlider.addEventListener('input', function () { const v = Number(volumeSlider.value) / 100; vol = v; isMuted = v === 0; settings.volume = v; saveSettings(); syncVolumeUI(); });
 
             seekSlider.addEventListener('pointerdown', function () { isSeeking = true; });
-            seekSlider.addEventListener('input', function () {
-                const dur = Number(seekSlider.max) || 100;
-                curEl.textContent = fmt(Number(seekSlider.value));
-                seekSlider.style.setProperty('--seek-pct', (Number(seekSlider.value) / dur) * 100 + '%');
-            });
-            seekSlider.addEventListener('change', function () {
-                const target = Number(seekSlider.value), t = tracks[currentTrack];
-                if (t && t.type === 'yt' && ytPlayer && ytReady) { try { ytPlayer.seekTo(target, true); } catch (_) {} }
-                else if (audioEl.duration > 0) audioEl.currentTime = target;
-                isSeeking = false;
-            });
+            seekSlider.addEventListener('input', function () { const dur = Number(seekSlider.max) || 100; curEl.textContent = fmt(Number(seekSlider.value)); seekSlider.style.setProperty('--seek-pct', (Number(seekSlider.value) / dur) * 100 + '%'); });
+            seekSlider.addEventListener('change', function () { const target = Number(seekSlider.value); if (audioEl.duration > 0) audioEl.currentTime = target; isSeeking = false; });
 
             audioEl.addEventListener('timeupdate', function () { if (!isSeeking && audioEl.duration > 0) updateSeek(audioEl.currentTime, audioEl.duration); });
             audioEl.addEventListener('loadedmetadata', function () { if (audioEl.duration > 0) updateSeek(audioEl.currentTime, audioEl.duration); });
-            audioEl.addEventListener('ended', function () {
-                isPlaying = false;
-                if (settings.repeatOne) playTrack(tracks[currentTrack]);
-                else if (tracks.length > 1) selectTrack(currentTrack + 1, true);
-                else { syncIcons(); renderPlaylist(); }
-            });
+            audioEl.addEventListener('ended', function () { isPlaying = false; if (settings.repeatOne) playTrack(tracks[currentTrack]); else if (tracks.length > 1) selectTrack(currentTrack + 1, true); else { syncIcons(); renderPlaylist(); } });
             audioEl.addEventListener('error', function () { isPlaying = false; syncIcons(); renderPlaylist(); showToast('Không tải được file MP3'); });
 
-            window.onYouTubeIframeAPIReady = function () {
-                const vars = { autoplay: 0, controls: 0, playsinline: 1, enablejsapi: 1, rel: 0, modestbranding: 1 };
-                if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
-                ytPlayer = new YT.Player('ytPlayerHost', {
-                    height: '24', width: '24', playerVars: vars,
-                    events: {
-                        onReady: function () {
-                            ytReady = true; syncVolumeUI();
-                            if (pendingYt) {
-                                const id = pendingYt; pendingYt = null;
-                                ytPlayer.loadVideoById({ videoId: id, startSeconds: 0 });
-                            }
-                        },
-                        onStateChange: function (e) {
-                            const t = tracks[currentTrack];
-                            if (!t || t.type !== 'yt') return;
-                            if (e.data === YT.PlayerState.PLAYING) {
-                                isPlaying = true; syncIcons(); renderPlaylist(); startYtTimer();
-                            } else if (e.data === YT.PlayerState.PAUSED) {
-                                isPlaying = false; syncIcons(); renderPlaylist(); stopYtTimer();
-                            } else if (e.data === YT.PlayerState.ENDED) {
-                                stopYtTimer(); isPlaying = false;
-                                if (settings.repeatOne) playTrack(t);
-                                else selectTrack(currentTrack + 1, true);
-                            }
-                        },
-                        onError: function (e) { stopYtTimer(); isPlaying = false; syncIcons(); showToast('YouTube lỗi ' + e.data); }
-                    }
-                });
-            };
-
-            renderPlaylist();
-            applyTrackHeader(currentTrack >= 0 ? tracks[currentTrack] : null);
-            syncQuickIcon();
-            syncIcons();
+            renderPlaylist(); applyTrackHeader(currentTrack >= 0 ? tracks[currentTrack] : null); syncQuickIcon(); syncIcons();
 
             (function initVideoIntro() {
                 const overlay = document.getElementById('introOverlay'), canvas = document.getElementById('introCanvas');
                 let ended = false, windTriggeredAtSweep = false;
-                function finishIntro() {
-                    if (ended) return; ended = true;
-                    if (overlay) overlay.classList.add('done');
-                    document.body.classList.remove('intro-pre');
-                }
+                function finishIntro() { if (ended) return; ended = true; if (overlay) overlay.classList.add('done'); document.body.classList.remove('intro-pre'); }
                 if (!overlay || !canvas) { finishIntro(); return; }
                 const ctx = canvas.getContext('2d', { alpha: true });
                 const bokeh = document.createElement('canvas'); bokeh.width = bokeh.height = 32;
                 const bctx = bokeh.getContext('2d'), grad = bctx.createRadialGradient(16, 16, 0, 16, 16, 16);
                 grad.addColorStop(0, 'rgba(255,255,255,0.92)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
                 bctx.fillStyle = grad; bctx.fillRect(0, 0, 32, 32);
-                let w = 0, h = 0, flakes = [], streaks = [], rafId = 0;
-                const t0 = performance.now();
-                function resize() {
-                    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-                    w = window.innerWidth; h = window.innerHeight;
-                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                }
+                let w = 0, h = 0, flakes = [], streaks = [], rafId = 0; const t0 = performance.now();
+                function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.5); w = window.innerWidth; h = window.innerHeight; canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
                 function seed() {
-                    flakes = Array.from({ length: 68 }, function () {
-                        const isSnow = Math.random() < 0.38;
-                        return { x: Math.random() * w, y: Math.random() * h, r: isSnow ? (3.5 + Math.random() * 5) : (5 + Math.random() * 15), vy: 1.2 + Math.random() * 2.4, vx: -0.35 + Math.random() * 0.7, alpha: 0.3 + Math.random() * 0.65, isSnow: isSnow, angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.045 };
-                    });
-                    streaks = Array.from({ length: 44 }, function () {
-                        return { x: Math.random() * w, y: Math.random() * h, len: 80 + Math.random() * 230, thick: 1.4 + Math.random() * 4.2, speed: 20 + Math.random() * 32, tilt: (Math.random() - 0.5) * 0.14, alpha: 0.25 + Math.random() * 0.7 };
-                    });
+                    flakes = Array.from({ length: 68 }, function () { const isSnow = Math.random() < 0.38; return { x: Math.random() * w, y: Math.random() * h, r: isSnow ? (3.5 + Math.random() * 5) : (5 + Math.random() * 15), vy: 1.2 + Math.random() * 2.4, vx: -0.35 + Math.random() * 0.7, alpha: 0.3 + Math.random() * 0.65, isSnow: isSnow, angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.045 }; });
+                    streaks = Array.from({ length: 44 }, function () { return { x: Math.random() * w, y: Math.random() * h, len: 80 + Math.random() * 230, thick: 1.4 + Math.random() * 4.2, speed: 20 + Math.random() * 32, tilt: (Math.random() - 0.5) * 0.14, alpha: 0.25 + Math.random() * 0.7 }; });
                 }
-                function drawSnow(p, alpha) {
-                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-                    ctx.strokeStyle = 'rgba(255,255,255,' + alpha + ')'; ctx.lineWidth = Math.max(1, p.r * 0.22); ctx.lineCap = 'round';
-                    for (let i = 0; i < 3; i++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-p.r, 0); ctx.lineTo(p.r, 0); ctx.stroke(); }
-                    ctx.restore();
-                }
+                function drawSnow(p, alpha) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.strokeStyle = 'rgba(255,255,255,' + alpha + ')'; ctx.lineWidth = Math.max(1, p.r * 0.22); ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-p.r, 0); ctx.lineTo(p.r, 0); ctx.stroke(); } ctx.restore(); }
                 function loop(now) {
-                    if (ended) return;
-                    const t = (now - t0) / 1000;
+                    if (ended) return; const t = (now - t0) / 1000;
                     if (t >= 1.15 && !windTriggeredAtSweep) { windTriggeredAtSweep = true; playIntroTransitionWind(isMuted ? 0 : vol); document.body.classList.remove('intro-pre'); }
                     if (t >= 2.2) { finishIntro(); cancelAnimationFrame(rafId); return; }
                     if (!document.hidden) {
-                        ctx.clearRect(0, 0, w, h);
-                        const streakAmt = t < 0.5 ? 0 : Math.min(1, (t - 0.5) / 0.6);
+                        ctx.clearRect(0, 0, w, h); const streakAmt = t < 0.5 ? 0 : Math.min(1, (t - 0.5) / 0.6);
                         overlay.classList.toggle('flash', t >= 1.15 && t <= 1.65);
-                        if (streakAmt > 0.02) {
-                            for (let i = 0; i < streaks.length; i++) {
-                                const s = streaks[i]; s.x += s.speed;
-                                if (s.x - s.len > w) { s.x = -s.len - 90; s.y = Math.random() * h; }
-                                ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.tilt);
-                                const g = ctx.createLinearGradient(-s.len, 0, 0, 0);
-                                g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, 'rgba(255,255,255,' + (s.alpha * streakAmt) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
-                                ctx.fillStyle = g; ctx.fillRect(-s.len, -s.thick * 0.5, s.len, s.thick); ctx.restore();
-                            }
-                        }
+                        if (streakAmt > 0.02) { for (let i = 0; i < streaks.length; i++) { const s = streaks[i]; s.x += s.speed; if (s.x - s.len > w) { s.x = -s.len - 90; s.y = Math.random() * h; } ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.tilt); const g = ctx.createLinearGradient(-s.len, 0, 0, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, 'rgba(255,255,255,' + (s.alpha * streakAmt) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(-s.len, -s.thick * 0.5, s.len, s.thick); ctx.restore(); } }
                         const flakeFade = t > 1.3 ? Math.max(0, 1 - (t - 1.3) / 0.9) : 1;
-                        for (let j = 0; j < flakes.length; j++) {
-                            const p = flakes[j]; p.y += p.vy; p.x += p.vx; p.angle += p.spin;
-                            if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-                            const a = p.alpha * flakeFade; if (a <= 0.01) continue;
-                            if (p.isSnow) drawSnow(p, a); else { ctx.globalAlpha = a; ctx.drawImage(bokeh, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
-                        }
+                        for (let j = 0; j < flakes.length; j++) { const p = flakes[j]; p.y += p.vy; p.x += p.vx; p.angle += p.spin; if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; } const a = p.alpha * flakeFade; if (a <= 0.01) continue; if (p.isSnow) drawSnow(p, a); else { ctx.globalAlpha = a; ctx.drawImage(bokeh, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); } }
                         ctx.globalAlpha = 1;
                     }
                     rafId = requestAnimationFrame(loop);
@@ -2362,154 +1445,65 @@
             (async function () {
                 const b = document.querySelector('.settings-unlocked-body');
                 if (b && !document.getElementById('cfgExportRow')) {
-                    const r = document.createElement('div');
-                    r.id = 'cfgExportRow';
-                    r.className = 'cover-ctrl-row';
-                    r.innerHTML =
-                        '<button class="cover-action-btn" id="copyCfgBtn" type="button" data-allow-copy="1"><i class="ri-clipboard-line"></i> Copy config.json</button>' +
-                        '<button class="cover-action-btn" id="dlCfgBtn" type="button"><i class="ri-download-2-line"></i> Tải config.json</button>';
+                    const r = document.createElement('div'); r.id = 'cfgExportRow'; r.className = 'cover-ctrl-row';
+                    r.innerHTML = '<button class="cover-action-btn" id="copyCfgBtn" type="button" data-allow-copy="1"><i class="ri-clipboard-line"></i> Copy config.json</button><button class="cover-action-btn" id="dlCfgBtn" type="button"><i class="ri-download-2-line"></i> Tải config.json</button>';
                     b.prepend(r);
                 }
-
                 const syncCoverUi = () => {
-                    const c = settings.cover || defaultCoverCfg;
-                    const banner = document.getElementById('coverBanner');
-                    const img = document.getElementById('coverBannerImg');
-                    const u = document.getElementById('coverUrlInput');
+                    const c = settings.cover || defaultCoverCfg, banner = document.getElementById('coverBanner'), img = document.getElementById('coverBannerImg'), u = document.getElementById('coverUrlInput');
                     if (img && c.src) img.src = c.src;
-                    if (banner) {
-                        banner.style.setProperty('--cover-x', c.x + '%');
-                        banner.style.setProperty('--cover-y', c.y + '%');
-                        banner.style.setProperty('--cover-scale', String(c.scale));
-                        banner.style.setProperty('--cover-bright', String(c.bright));
-                        banner.style.setProperty('--cover-contrast', String(c.contrast));
-                        banner.style.setProperty('--cover-gray', String(c.gray));
-                    }
-                    if (u && document.activeElement !== u) {
-                        u.value = (c.src && !String(c.src).startsWith('data:')) ? c.src : '';
-                    }
-                    const map = [
-                        ['coverXRange', 'coverXVal', c.x + '%'],
-                        ['coverYRange', 'coverYVal', c.y + '%'],
-                        ['coverScaleRange', 'coverScaleVal', Number(c.scale).toFixed(2) + 'x'],
-                        ['coverBrightRange', 'coverBrightVal', Math.round(c.bright * 100) + '%'],
-                        ['coverContrastRange', 'coverContrastVal', Math.round(c.contrast * 100) + '%'],
-                        ['coverGrayRange', 'coverGrayVal', Math.round(c.gray * 100) + '%']
-                    ];
+                    if (banner) { banner.style.setProperty('--cover-x', c.x + '%'); banner.style.setProperty('--cover-y', c.y + '%'); banner.style.setProperty('--cover-scale', String(c.scale)); banner.style.setProperty('--cover-bright', String(c.bright)); banner.style.setProperty('--cover-contrast', String(c.contrast)); banner.style.setProperty('--cover-gray', String(c.gray)); }
+                    if (u && document.activeElement !== u) u.value = (c.src && !String(c.src).startsWith('data:')) ? c.src : '';
+                    const map = [['coverXRange', 'coverXVal', c.x + '%'], ['coverYRange', 'coverYVal', c.y + '%'], ['coverScaleRange', 'coverScaleVal', Number(c.scale).toFixed(2) + 'x'], ['coverBrightRange', 'coverBrightVal', Math.round(c.bright * 100) + '%'], ['coverContrastRange', 'coverContrastVal', Math.round(c.contrast * 100) + '%'], ['coverGrayRange', 'coverGrayVal', Math.round(c.gray * 100) + '%']];
                     const vals = [c.x, c.y, Math.round(c.scale * 100), Math.round(c.bright * 100), Math.round(c.contrast * 100), Math.round(c.gray * 100)];
-                    map.forEach(([id, vid, txt], i) => {
-                        const el = document.getElementById(id);
-                        const vl = document.getElementById(vid);
-                        if (el) el.value = String(vals[i]);
-                        if (vl) vl.textContent = txt;
-                    });
+                    map.forEach(([id, vid, txt], i) => { const el = document.getElementById(id), vl = document.getElementById(vid); if (el) el.value = String(vals[i]); if (vl) vl.textContent = txt; });
                 };
-
                 const renderBanks = () => {
-                    const list = document.getElementById('bankList');
-                    if (!list || !Array.isArray(banks)) return;
-                    list.innerHTML = '';
+                    const list = document.getElementById('bankList'); if (!list || !Array.isArray(banks)) return; list.innerHTML = '';
                     banks.forEach((bk) => {
                         const qr = 'https://img.vietqr.io/image/' + bk.bankBin + '-' + bk.stk + '-compact2.png?' + new URLSearchParams({ accountName: bk.owner, addInfo: bk.content }).toString();
-                        const card = document.createElement('div');
-                        card.className = 'bank-card';
-                        card.innerHTML =
-                            '<div class="bank-top"><span class="bank-badge" style="background:' + bk.badgeColor + '">' + bk.badge + '</span><div class="bank-actions"><button class="pill-btn btn-qr" type="button">QR</button><button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button></div></div>' +
-                            '<div class="bank-body"><div class="bank-info"><div class="stk-line">STK: ' + bk.stk + '</div><div class="bank-sub-line">Tên TK: <strong>' + bk.owner + '</strong></div><div class="bank-sub-line">Nội dung: <strong>' + bk.content + '</strong></div></div><div class="qr-box"><img src="' + qr + '" alt="QR" referrerpolicy="no-referrer"></div></div>';
-                        const openQr = () => {
-                            document.getElementById('qrModalTitle').textContent = bk.badge;
-                            document.getElementById('qrModalImg').src = qr;
-                            document.getElementById('qrModalStk').textContent = 'STK: ' + bk.stk;
-                            document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + bk.owner;
-                            document.getElementById('qrModal').classList.add('open');
-                        };
-                        card.querySelector('.btn-qr')?.addEventListener('click', openQr);
-                        card.querySelector('.qr-box')?.addEventListener('click', openQr);
-                        card.querySelector('.btn-stk')?.addEventListener('click', () => copyText(bk.stk, 'STK'));
+                        const card = document.createElement('div'); card.className = 'bank-card';
+                        card.innerHTML = '<div class="bank-top"><span class="bank-badge" style="background:' + bk.badgeColor + '">' + bk.badge + '</span><div class="bank-actions"><button class="pill-btn btn-qr" type="button">QR</button><button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button></div></div><div class="bank-body"><div class="bank-info"><div class="stk-line">STK: ' + bk.stk + '</div><div class="bank-sub-line">Tên TK: <strong>' + bk.owner + '</strong></div><div class="bank-sub-line">Nội dung: <strong>' + bk.content + '</strong></div></div><div class="qr-box"><img src="' + qr + '" alt="QR" referrerpolicy="no-referrer"></div></div>';
+                        const openQr = () => { document.getElementById('qrModalTitle').textContent = bk.badge; document.getElementById('qrModalImg').src = qr; document.getElementById('qrModalStk').textContent = 'STK: ' + bk.stk; document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + bk.owner; document.getElementById('qrModal').classList.add('open'); };
+                        card.querySelector('.btn-qr')?.addEventListener('click', openQr); card.querySelector('.qr-box')?.addEventListener('click', openQr); card.querySelector('.btn-stk')?.addEventListener('click', () => copyText(bk.stk, 'STK'));
                         list.appendChild(card);
                     });
                 };
-
                 const snap = () => {
-                    const nameEl = document.querySelector('.name-row span:first-child');
-                    const statusHandle = document.querySelector('.status-247-handle');
-                    const statusSub = document.querySelector('.status-247-sub');
-                    const statusLink = document.getElementById('status247Card');
+                    const nameEl = document.querySelector('.name-row span:first-child'), statusHandle = document.querySelector('.status-247-handle'), statusSub = document.querySelector('.status-247-sub'), statusLink = document.getElementById('status247Card');
                     return {
-                        meta: {
-                            theme: settings.theme,
-                            bg: settings.bg,
-                            volume: vol,
-                            trackIndex: currentTrack,
-                            repeatOne: !!settings.repeatOne,
-                            name: nameEl?.textContent?.trim() || '',
-                            statusHandle: statusHandle?.textContent?.trim() || '',
-                            statusSub: statusSub?.textContent?.trim() || '',
-                            statusHref: statusLink?.getAttribute('href') || ''
-                        },
+                        meta: { theme: settings.theme, bg: settings.bg, volume: vol, trackIndex: currentTrack, repeatOne: !!settings.repeatOne, name: nameEl?.textContent?.trim() || '', statusHandle: statusHandle?.textContent?.trim() || '', statusSub: statusSub?.textContent?.trim() || '', statusHref: statusLink?.getAttribute('href') || '' },
                         cover: Object.assign({}, defaultCoverCfg, settings.cover, (settings.cover?.src || '').startsWith('data:') ? { src: DEFAULT_COVER_URL } : {}),
                         banks: banks,
-                        tracks: tracks.filter((t) => !(t.type === 'audio' && String(t.src || '').startsWith('blob:')))
+                        tracks: tracks.filter((t) => t && t.type !== 'yt' && !(t.type === 'audio' && String(t.src || '').startsWith('blob:')))
                     };
                 };
-
                 try {
                     const res = await fetch('./config.json?t=' + Date.now(), { cache: 'no-store' });
                     if (res.ok) {
-                        const cfg = await res.json();
-                        const m = cfg?.meta || cfg;
+                        const cfg = await res.json(), m = cfg?.meta || cfg;
                         if (m && typeof m === 'object') {
-                            settings = Object.assign({}, settings, {
-                                theme: m.theme || settings.theme,
-                                bg: m.bg || settings.bg,
-                                repeatOne: !!m.repeatOne,
-                                trackIndex: Number(m.trackIndex) || 0,
-                                volume: typeof m.volume === 'number' ? m.volume : settings.volume,
-                                cover: Object.assign({}, defaultCoverCfg, cfg.cover)
-                            });
-                            if (typeof m.volume === 'number') {
-                                vol = Math.min(Math.max(m.volume, 0), 1);
-                                isMuted = vol === 0;
-                            }
-                            saveSettings();
-                            applyTheme();
-                            syncCoverUi();
-                            const nameEl = document.querySelector('.name-row span:first-child');
-                            const statusHandle = document.querySelector('.status-247-handle');
-                            const statusSub = document.querySelector('.status-247-sub');
-                            const statusLink = document.getElementById('status247Card');
-                            if (nameEl && m.name) nameEl.textContent = m.name;
-                            if (statusHandle && m.statusHandle) statusHandle.textContent = m.statusHandle;
-                            if (statusSub && m.statusSub) statusSub.textContent = m.statusSub;
-                            if (statusLink && m.statusHref) statusLink.setAttribute('href', m.statusHref);
+                            settings = Object.assign({}, settings, { theme: m.theme || settings.theme, bg: m.bg || settings.bg, repeatOne: !!m.repeatOne, trackIndex: Number(m.trackIndex) || 0, volume: typeof m.volume === 'number' ? m.volume : settings.volume, cover: Object.assign({}, defaultCoverCfg, cfg.cover) });
+                            if (typeof m.volume === 'number') { vol = Math.min(Math.max(m.volume, 0), 1); isMuted = vol === 0; }
+                            saveSettings(); applyTheme(); syncCoverUi();
+                            const nameEl = document.querySelector('.name-row span:first-child'), statusHandle = document.querySelector('.status-247-handle'), statusSub = document.querySelector('.status-247-sub'), statusLink = document.getElementById('status247Card');
+                            if (nameEl && m.name) nameEl.textContent = m.name; if (statusHandle && m.statusHandle) statusHandle.textContent = m.statusHandle; if (statusSub && m.statusSub) statusSub.textContent = m.statusSub; if (statusLink && m.statusHref) statusLink.setAttribute('href', m.statusHref);
                         }
-                        if (Array.isArray(cfg?.banks) && cfg.banks.length) {
-                            banks.splice(0, banks.length, ...cfg.banks);
-                            renderBanks();
-                        }
+                        if (Array.isArray(cfg?.banks) && cfg.banks.length) { banks.splice(0, banks.length, ...cfg.banks); renderBanks(); }
                         if (Array.isArray(cfg?.tracks)) {
-                            tracks = cfg.tracks.slice();
+                            const cleanTracks = cfg.tracks.filter(function (t) { return t && t.type !== 'yt'; });
+                            if (cleanTracks.length) tracks = cleanTracks.slice();
                             saveTracks();
                             currentTrack = tracks.length ? Math.min(Math.max(Number(m?.trackIndex) || 0, 0), tracks.length - 1) : -1;
-                            renderPlaylist();
-                            applyTrackHeader(currentTrack >= 0 ? tracks[currentTrack] : null);
-                            syncIcons();
+                            renderPlaylist(); applyTrackHeader(currentTrack >= 0 ? tracks[currentTrack] : null); syncIcons();
                         }
                     }
                 } catch (_) {}
-
                 document.getElementById('copyCfgBtn')?.addEventListener('click', () => isUnlocked && copyText(JSON.stringify(snap(), null, 2), 'config.json'));
                 document.getElementById('dlCfgBtn')?.addEventListener('click', () => {
                     if (!isUnlocked) return;
-                    const a = Object.assign(document.createElement('a'), {
-                        href: URL.createObjectURL(new Blob([JSON.stringify(snap(), null, 2)], { type: 'application/json' })),
-                        download: 'config.json'
-                    });
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-                    showToast('Đã tải config.json');
+                    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(snap(), null, 2)], { type: 'application/json' })), download: 'config.json' });
+                    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); showToast('Đã tải config.json');
                 });
             })();
         })();
