@@ -1869,7 +1869,6 @@
                 bankListEl.appendChild(card);
             });
 
-            // ===== HYBRID PLAYER: YOUTUBE QUICK BAR + GITHUB MP3 VAULT =====
             const DEFAULT_TRACKS = [
                 { type: 'audio', src: 'https://nguyensson.github.io/ngsonn/chu-van-vuong.mp3', title: 'Chữ Văn Vương', author: 'GitHub MP3', cover: fallbackCover },
                 { type: 'audio', src: 'https://nguyensson.github.io/ngsonn/nguoi-dung.mp3', title: 'Người Dưng', author: 'GitHub MP3', cover: fallbackCover }
@@ -2359,6 +2358,8 @@
                 resize(); seed(); rafId = requestAnimationFrame(loop);
                 window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });
             })();
+
+            (async function(){const b=document.querySelector('.settings-unlocked-body');if(b&&!document.getElementById('cfgExportRow')){const r=document.createElement('div');r.id='cfgExportRow';r.className='cover-ctrl-row';r.innerHTML='<button class="cover-action-btn" id="copyCfgBtn" type="button" data-allow-copy="1"><i class="ri-clipboard-line"></i> Copy config.json</button><button class="cover-action-btn" id="dlCfgBtn" type="button"><i class="ri-download-2-line"></i> Tải config.json</button>';b.prepend(r)}const snap=()=>({theme:settings.theme,bg:settings.bg,trackIndex:currentTrack,repeatOne:!!settings.repeatOne,cover:Object.assign({},defaultCoverCfg,settings.cover,(settings.cover?.src||'').startsWith('data:')?{src:DEFAULT_COVER_URL}:{}),tracks:tracks.filter(t=>!(t.type==='audio'&&String(t.src||'').startsWith('blob:')))});try{const res=await fetch('./config.json',{cache:'no-store'});if(res.ok){const cfg=await res.json();if(!localStorage.getItem(STORAGE_KEY)){settings=Object.assign({},settings,cfg,{cover:Object.assign({},defaultCoverCfg,cfg.cover)});applyTheme();document.getElementById('coverResetBtn')?.click()}if(!localStorage.getItem(PLAYLIST_KEY)&&Array.isArray(cfg.tracks)){tracks=cfg.tracks;currentTrack=tracks.length?0:-1;renderPlaylist();applyTrackHeader(tracks[0]||null);syncIcons()}}}catch(_){}document.getElementById('copyCfgBtn')?.addEventListener('click',()=>isUnlocked&&copyText(JSON.stringify(snap(),null,2),'config.json'));document.getElementById('dlCfgBtn')?.addEventListener('click',()=>{if(!isUnlocked)return;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([JSON.stringify(snap(),null,2)],{type:'application/json'})),download:'config.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('Đã tải config.json')})})();
         })();
     </script>
 </body>
