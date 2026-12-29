@@ -1,0 +1,31 @@
+{
+  "theme": "dark",
+  "bg": "video-pink-dark",
+  "trackIndex": 0,
+  "repeatOne": false,
+  "cover": {
+    "src": "https://nguyensson.github.io/ngsonn/anhbia.jpg",
+    "x": 50,
+    "y": 22,
+    "scale": 1.04,
+    "bright": 0.58,
+    "contrast": 1.22,
+    "gray": 1
+  },
+  "tracks": [
+    {
+      "type": "audio",
+      "src": "https://nguyensson.github.io/ngsonn/chu-van-vuong.mp3",
+      "title": "Chữ Văn Vương",
+      "author": "GitHub MP3",
+      "cover": "https://i.imgur.com/YRViTbO.jpeg"
+    },
+    {
+      "type": "audio",
+      "src": "https://nguyensson.github.io/ngsonn/nguoi-dung.mp3",
+      "title": "Người Dưng",
+      "author": "GitHub MP3",
+      "cover": "https://i.imgur.com/YRViTbO.jpeg"
+    }
+  ]
+}
