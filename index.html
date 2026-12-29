@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#090a0f">
-    <meta name="referrer" content="no-referrer">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>WEBSITE TRANG CÁ NHÂN | PROFILE</title>
     <link rel="shortcut icon" href="https://i.imgur.com/YRViTbO.jpeg" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -263,15 +263,23 @@
             overflow: hidden;
             pointer-events: none;
             z-index: 1;
+            --cover-x: 50%;
+            --cover-y: 22%;
+            --cover-scale: 1.04;
+            --cover-gray: 1;
+            --cover-contrast: 1.22;
+            --cover-bright: 0.58;
         }
         .cover-banner img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 22%;
-            filter: grayscale(1) contrast(1.22) brightness(0.58);
-            transform: scale(1.04);
+            object-position: var(--cover-x) var(--cover-y);
+            filter: grayscale(var(--cover-gray)) contrast(var(--cover-contrast)) brightness(var(--cover-bright));
+            transform: scale(var(--cover-scale));
+            transform-origin: var(--cover-x) var(--cover-y);
             display: block;
+            transition: object-position 0.08s linear, transform 0.08s linear, filter 0.12s ease;
         }
         .cover-banner::after {
             content: '';
@@ -283,9 +291,6 @@
                 rgba(9, 10, 16, 0.58) 58%,
                 rgba(9, 10, 16, 0.96) 100%
             );
-        }
-        body.light-theme .cover-banner img {
-            filter: grayscale(0.85) contrast(1.18) brightness(0.52);
         }
         body.light-theme .cover-banner::after {
             background: linear-gradient(
@@ -433,26 +438,9 @@
             background: rgba(255, 255, 255, 0.92);
             border-color: rgba(15, 23, 42, 0.12);
         }
-        .status-247-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-        .status-247-avatar-wrap {
-            position: relative;
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-        }
-        .status-247-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid rgba(192, 132, 252, 0.75);
-            display: block;
-        }
+        .status-247-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .status-247-avatar-wrap { position: relative; width: 40px; height: 40px; flex-shrink: 0; }
+        .status-247-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(192, 132, 252, 0.75); display: block; }
         .status-247-online-dot {
             position: absolute;
             right: -1px;
@@ -481,25 +469,9 @@
             100% { transform: scale(3.3); opacity: 0; }
         }
         body.light-theme .status-247-online-dot { border-color: #ffffff; }
-        .status-247-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-            min-width: 0;
-        }
-        .status-247-handle {
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .status-247-sub {
-            font-size: 0.7rem;
-            color: rgba(233, 213, 255, 0.72);
-            font-weight: 500;
-        }
+        .status-247-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .status-247-handle { font-size: 0.96rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .status-247-sub { font-size: 0.7rem; color: rgba(233, 213, 255, 0.72); font-weight: 500; }
         body.light-theme .status-247-sub { color: rgba(15, 23, 42, 0.65); }
         .status-247-badge-right {
             display: inline-flex;
@@ -514,19 +486,13 @@
             border: 1px solid rgba(192, 132, 252, 0.38);
             flex-shrink: 0;
         }
-        body.light-theme .status-247-badge-right {
-            color: #6d28d9;
-            background: rgba(139, 92, 246, 0.14);
-            border-color: rgba(109, 40, 217, 0.25);
-        }
+        body.light-theme .status-247-badge-right { color: #6d28d9; background: rgba(139, 92, 246, 0.14); border-color: rgba(109, 40, 217, 0.25); }
 
         .inline-player {
             position: relative;
             display: grid;
             grid-template-columns: 46px minmax(0, 1fr);
-            grid-template-areas:
-                "disc info"
-                "controls controls";
+            grid-template-areas: "disc info" "controls controls";
             align-items: center;
             gap: 9px 11px;
             padding: 11px 12px;
@@ -577,30 +543,89 @@
             outline: none;
             cursor: pointer;
         }
-        body.light-theme .seek-slider {
-            background: linear-gradient(90deg, var(--text-main) var(--seek-pct), rgba(15, 23, 42, 0.18) var(--seek-pct));
-        }
-        .seek-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--text-main);
-            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.28);
-            cursor: pointer;
-        }
-        .ip-controls {
-            grid-area: controls;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 6px;
-            border-top: 1px solid var(--glass-border);
-            flex-shrink: 0;
-        }
+        body.light-theme .seek-slider { background: linear-gradient(90deg, var(--text-main) var(--seek-pct), rgba(15, 23, 42, 0.18) var(--seek-pct)); }
+        .seek-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--text-main); box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.28); cursor: pointer; }
+        .ip-controls { grid-area: controls; display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--glass-border); flex-shrink: 0; }
         .ip-btn { width: 38px; height: 32px; border: none; background: transparent; color: var(--text-main); font-size: 1.18rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 10px; }
         .ip-btn.active { color: #0284c7; }
         .ip-btn.play { width: 48px; height: 34px; font-size: 1.38rem; background: rgba(2, 132, 199, 0.16); }
+
+        .quick-audio-bar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(14, 15, 22, 0.82));
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        body.light-theme .quick-audio-bar {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.9));
+        }
+        .quick-audio-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+        }
+        .quick-audio-icon {
+            position: absolute;
+            left: 10px;
+            color: #fb7185;
+            font-size: 1rem;
+            pointer-events: none;
+            transition: color 0.18s ease;
+        }
+        .quick-audio-input {
+            width: 100%;
+            padding: 8px 10px 8px 31px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(8, 9, 14, 0.58);
+            color: var(--text-main);
+            font-size: 0.77rem;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        body.light-theme .quick-audio-input {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(15, 23, 42, 0.14);
+        }
+        .quick-audio-input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+        }
+        .quick-audio-btn {
+            padding: 8px 13px;
+            border-radius: 11px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            color: #fff;
+            font-size: 0.77rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+        }
+        .quick-audio-btn:active { transform: scale(0.97); }
+        .yt-host-box {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 120px;
+            height: 68px;
+            opacity: 0.02;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
 
         .bank-section { margin-top: 0; }
         .bank-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding: 0 2px; }
@@ -620,8 +645,42 @@
         .qr-box { width: 56px; text-align: center; cursor: pointer; flex-shrink: 0; }
         .qr-box img { width: 54px; height: 54px; border-radius: 9px; background: #fff; padding: 2px; display: block; margin: 0 auto; }
 
-        .toast-msg { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: rgba(15, 23, 42, 0.94); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; opacity: 0; pointer-events: none; z-index: 40; transition: 0.22s; }
-        .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: rgba(15, 23, 42, 0.96);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 40;
+            transition: 0.22s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+            max-width: calc(100vw - 28px);
+        }
+        .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+        .toast-action-btn {
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.28));
+            color: #bae6fd;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.14s ease, background 0.16s ease;
+        }
+        .toast-action-btn:active { transform: scale(0.95); }
 
         .qr-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 35; display: none; align-items: center; justify-content: center; padding: 20px; }
         .qr-modal.open { display: flex; }
@@ -639,6 +698,7 @@
         .drawer-title-group { display: flex; flex-direction: column; gap: 2px; }
         .drawer-title-group h3 { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
         .drawer-subtitle { font-size: 0.72rem; color: var(--text-muted); }
+        .drawer-actions { display: flex; align-items: center; gap: 6px; }
         .drawer-close-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; font-size: 1.08rem; cursor: pointer; }
         body.light-theme .drawer-close-btn { background: rgba(15, 23, 42, 0.06); }
         .sec-block { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; padding: 12px; margin-bottom: 14px; }
@@ -655,10 +715,229 @@
         .bg-choice::after { content: '✓'; position: absolute; top: 9px; right: 9px; width: 18px; height: 18px; border-radius: 50%; background: #38bdf8; color: #071324; font-size: 0.68rem; font-weight: 800; display: none; align-items: center; justify-content: center; }
         .bg-choice.active::after { display: inline-flex; }
         .bg-choice .bg-swatch { width: 100%; height: 54px; border-radius: 9px; display: block; margin-bottom: 5px; }
+
+        .cover-ctrl-row { display: flex; gap: 7px; margin-bottom: 8px; }
+        .cover-action-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 7px 9px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-main);
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        body.light-theme .cover-action-btn { background: rgba(15, 23, 42, 0.06); }
+        .cover-url-input {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.28);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            outline: none;
+            margin-bottom: 9px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        body.light-theme .cover-url-input { background: rgba(255, 255, 255, 0.92); }
+        .cover-slider-item { margin-bottom: 8px; }
+        .cover-slider-item:last-child { margin-bottom: 0; }
+        .cover-slider-head { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--text-muted); margin-bottom: 3px; }
+        .cover-slider-head strong { color: var(--text-main); font-variant-numeric: tabular-nums; }
+        .cover-range {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.35);
+            outline: none;
+            cursor: pointer;
+        }
+        .cover-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #38bdf8; cursor: pointer; }
+
+        .settings-lock-screen {
+            display: none;
+            flex-direction: column;
+            gap: 13px;
+            padding: 18px 14px 16px;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.16), transparent 46%),
+                radial-gradient(circle at 12% 92%, rgba(168, 85, 247, 0.14), transparent 52%),
+                rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 30px rgba(0, 0, 0, 0.35);
+        }
+        body.light-theme .settings-lock-screen {
+            background:
+                radial-gradient(circle at 85% 12%, rgba(2, 132, 199, 0.12), transparent 48%),
+                rgba(255, 255, 255, 0.88);
+            border-color: rgba(15, 23, 42, 0.12);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+        }
+        .setting-drawer.locked .settings-lock-screen { display: flex; }
+        .setting-drawer.locked .settings-unlocked-body,
+        .setting-drawer.locked #lockNowBtn { display: none; }
+
+        .vault-head { display: flex; align-items: center; gap: 11px; }
+        .lock-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.38rem;
+            color: #7dd3fc;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.18));
+            border: 1px solid rgba(125, 211, 252, 0.36);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+        }
+        body.light-theme .lock-badge { color: #0284c7; }
+        .lock-title { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; }
+        .lock-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; }
+
+        .vault-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.36);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        body.light-theme .vault-field { background: rgba(255, 255, 255, 0.96); }
+        .vault-field:focus-within {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+        .vault-field-icon {
+            padding-left: 12px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            display: inline-flex;
+            pointer-events: none;
+        }
+        .vault-input {
+            flex: 1;
+            min-width: 0;
+            padding: 11px 8px 11px 9px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .vault-input.is-plain { letter-spacing: 0.02em; }
+        .vault-eye-btn {
+            width: 38px;
+            height: 38px;
+            margin-right: 3px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+        .vault-eye-btn:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.08); }
+
+        .vault-meter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0 2px;
+        }
+        .vault-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .vault-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.35);
+            transition: transform 0.16s ease, background 0.16s ease;
+        }
+        .vault-dot.filled {
+            background: #38bdf8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+            transform: scale(1.12);
+        }
+        .vault-hint { font-size: 0.69rem; color: var(--text-muted); font-weight: 600; }
+
+        .lock-submit-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #fff;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .lock-submit-btn:active { transform: scale(0.98); }
+        .lock-error { font-size: 0.74rem; color: #fb7185; min-height: 18px; font-weight: 700; text-align: center; }
+
+        @keyframes vaultShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .settings-lock-screen.shake { animation: vaultShake 0.34s ease; }
+
         .playlist { display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; padding-right: 2px; }
-        .song-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 13px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); cursor: pointer; text-align: left; color: var(--text-main); }
+        .song-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 9px;
+            border-radius: 13px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-main);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, max-height 0.24s ease, margin 0.24s ease, padding 0.24s ease, border-color 0.2s ease, background 0.2s ease;
+            overflow: hidden;
+        }
         body.light-theme .song-item { background: rgba(15, 23, 42, 0.03); }
         .song-item.active { border-color: #0284c7; background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.06)); }
+        .song-item.removing {
+            opacity: 0;
+            transform: translateX(28px) scale(0.96);
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-top: -7px;
+            border-width: 0;
+            pointer-events: none;
+        }
         .song-item-index { width: 18px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-align: center; flex-shrink: 0; }
         .song-item.active .song-item-index { color: #0284c7; }
         .song-item img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
@@ -666,6 +945,52 @@
         .song-item-title { font-size: 0.81rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .song-item-artist { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .song-item-tag { font-size: 0.64rem; font-weight: 800; color: #0284c7; padding: 2px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); flex-shrink: 0; }
+        .song-del-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(251, 113, 133, 0.22);
+            background: rgba(251, 113, 133, 0.08);
+            color: rgba(251, 113, 133, 0.88);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.96rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+        }
+        body.light-theme .song-del-btn {
+            background: rgba(225, 29, 72, 0.07);
+            border-color: rgba(225, 29, 72, 0.22);
+            color: #e11d48;
+        }
+        .song-del-btn:hover {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(225, 29, 72, 0.22));
+            border-color: rgba(251, 113, 133, 0.65);
+            color: #ffe4e6;
+            box-shadow: 0 0 12px rgba(244, 63, 94, 0.28);
+        }
+        body.light-theme .song-del-btn:hover {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #ffffff;
+            border-color: #e11d48;
+        }
+        .song-del-btn:active { transform: scale(0.9); }
+        .playlist-empty {
+            padding: 18px 12px;
+            border-radius: 14px;
+            border: 1px dashed var(--glass-border);
+            background: rgba(255, 255, 255, 0.02);
+            text-align: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .playlist-empty i { font-size: 1.35rem; color: rgba(148, 163, 184, 0.75); }
     </style>
 </head>
 <body class="intro-pre">
@@ -687,13 +1012,13 @@
             </button>
             <input class="volume-slider" id="volumeSlider" type="range" min="0" max="100" step="1" value="100" aria-label="Âm lượng">
         </div>
-        <button class="float-btn" id="openSettingBtn" type="button" title="Cài đặt">
-            <i class="ri-settings-3-line"></i>
+        <button class="float-btn" id="openSettingBtn" type="button" title="Cài đặt (Có mật khẩu)">
+            <i class="ri-lock-2-line" id="settingLockIcon"></i>
         </button>
     </div>
 
     <div class="wrapper" id="profileWrapper">
-        <div class="cover-banner" aria-hidden="true">
+        <div class="cover-banner" id="coverBanner" aria-hidden="true">
             <img id="coverBannerImg" src="https://nguyensson.github.io/ngsonn/anhbia.jpg" alt="" referrerpolicy="no-referrer">
         </div>
 
@@ -786,11 +1111,11 @@
                 <rect class="player-chase-rect" id="playerChaseRect" x="1" y="1" rx="15" ry="15" />
             </svg>
             <div class="ip-disc" aria-hidden="true">
-                <img class="ip-cover" id="miniCover" src="https://i.imgur.com/e28b0dD.png" alt="Cover" referrerpolicy="no-referrer">
+                <img class="ip-cover" id="miniCover" src="https://i.imgur.com/YRViTbO.jpeg" alt="Cover" referrerpolicy="no-referrer">
             </div>
             <div class="ip-center">
                 <div class="ip-head">
-                    <span class="ip-title" id="miniTitle">Người Dưng</span>
+                    <span class="ip-title" id="miniTitle">Chưa có bài nhạc</span>
                     <span class="ip-eq" aria-hidden="true"><i></i><i></i><i></i></span>
                 </div>
                 <div class="ip-bar-row">
@@ -805,6 +1130,14 @@
                 <button class="ip-btn" id="nextTrackBtn" type="button" title="Bài tiếp"><i class="ri-skip-forward-fill"></i></button>
                 <button class="ip-btn" id="repeatToggleBtn" type="button" title="Lặp lại"><i class="ri-repeat-line"></i></button>
             </div>
+        </div>
+
+        <div class="quick-audio-bar">
+            <div class="quick-audio-wrap">
+                <i class="ri-youtube-fill quick-audio-icon" id="quickAudioIcon"></i>
+                <input class="quick-audio-input" id="quickAudioInput" type="url" placeholder="Dán link YouTube..." data-allow-copy="1">
+            </div>
+            <button class="quick-audio-btn" id="quickAudioPlayBtn" type="button"><i class="ri-play-fill"></i> Phát</button>
         </div>
 
         <section class="bank-section" id="bankSection">
@@ -825,77 +1158,207 @@
         </div>
     </div>
 
-    <div class="toast-msg" id="toastMsg">Đã sao chép!</div>
+    <div class="toast-msg" id="toastMsg">
+        <span id="toastText">Đã sao chép!</span>
+        <button class="toast-action-btn" id="toastActionBtn" type="button" style="display:none">Hoàn tác</button>
+    </div>
 
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
-    <aside class="setting-drawer" id="settingDrawer">
+    <aside class="setting-drawer locked" id="settingDrawer">
         <div class="drawer-head">
             <div class="drawer-title-group">
                 <h3>Cài Đặt</h3>
-                <span class="drawer-subtitle">Giao diện, hình nền &amp; playlist</span>
+                <span class="drawer-subtitle">Setting cài đặt ảnh bìa,chế độ nền, hình nền,...</span>
             </div>
-            <button class="drawer-close-btn" id="closeSettingBtn" type="button" title="Đóng">
-                <i class="ri-close-line"></i>
+            <div class="drawer-actions">
+                <button class="drawer-close-btn" id="lockNowBtn" type="button" title="Khóa lại cài đặt">
+                    <i class="ri-lock-line"></i>
+                </button>
+                <button class="drawer-close-btn" id="closeSettingBtn" type="button" title="Đóng">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+        </div>
+
+        <form class="settings-lock-screen" id="settingsUnlockForm">
+            <div class="vault-head">
+                <span class="lock-badge"><i class="ri-shield-keyhole-line"></i></span>
+                <div>
+                    <div class="lock-title">Xác Minh Chủ Sở Hữu Website</div>
+                    <p class="lock-desc">Xác thực quyền truy cập chủ sở hữu.</p>
+                </div>
+            </div>
+
+            <div class="vault-field">
+                <span class="vault-field-icon"><i class="ri-key-2-line"></i></span>
+                <input class="vault-input" id="unlockPassInput" type="password" autocomplete="current-password" placeholder="Passkey..." required>
+                <button class="vault-eye-btn" id="togglePassVisBtn" type="button" title="Hiện / Ẩn mật khẩu">
+                    <i class="ri-eye-line" id="passVisIcon"></i>
+                </button>
+            </div>
+
+            <div class="vault-meter-row">
+                <div class="vault-dots" id="vaultDots" aria-hidden="true">
+                    <span class="vault-dot"></span>
+                    <span class="vault-dot"></span>
+                    <span class="vault-dot"></span>
+                    <span class="vault-dot"></span>
+                    <span class="vault-dot"></span>
+                    <span class="vault-dot"></span>
+                </div>
+                <span class="vault-hint" id="vaultLengthHint">0 chars</span>
+            </div>
+
+            <div class="lock-error" id="unlockError"></div>
+            <button class="lock-submit-btn" type="submit">
+                <i class="ri-lock-unlock-line"></i>
+                <span>Unlock Vault</span>
             </button>
-        </div>
+        </form>
 
-        <div class="sec-block">
-            <div class="sec-label"><i class="ri-contrast-2-line"></i> Chế độ nền</div>
-            <div class="theme-row">
-                <button class="theme-choice active" id="darkModeBtn" type="button">🌙 Tối</button>
-                <button class="theme-choice" id="lightModeBtn" type="button">☀️ Sáng</button>
+        <div class="settings-unlocked-body">
+            <div class="sec-block">
+                <div class="sec-label"><i class="ri-shield-check-line"></i> Bảo mật Cài Đặt</div>
+                <input class="cover-url-input" id="newPassInput" type="password" autocomplete="new-password" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)...">
+                <div class="cover-ctrl-row">
+                    <button class="cover-action-btn" id="savePassBtn" type="button"><i class="ri-save-line"></i> Đổi mật khẩu</button>
+                    <button class="cover-action-btn" id="resetPassBtn" type="button"><i class="ri-restart-line"></i> Mặc định</button>
+                </div>
             </div>
-        </div>
 
-        <div class="sec-block">
-            <div class="sec-label"><i class="ri-image-2-line"></i> Hình nền</div>
-            <div class="bg-grid">
-                <button class="bg-choice active" data-bg="video-pink-dark" type="button">
-                    <span class="bg-swatch" style="background:linear-gradient(180deg, rgba(10,10,15,0.25), rgba(12,10,18,0.88)), radial-gradient(circle at 80% 18%, rgba(255,255,255,0.18), transparent 50%), #09080d"></span>
-                    <span>Nền Video</span>
-                </button>
-                <button class="bg-choice" data-bg="nocturne-rose" type="button">
-                    <span class="bg-swatch" style="background:radial-gradient(circle at 65% 24%, rgba(251,113,133,0.25), transparent 46%), linear-gradient(155deg, #24131d 0%, #110d14 55%, #08070b 100%)"></span>
-                    <span>Tối Thánh Giá</span>
-                </button>
+            <div class="sec-block">
+                <div class="sec-label"><i class="ri-gallery-upload-line"></i> Tùy chỉnh ảnh bìa</div>
+                <div class="cover-ctrl-row">
+                    <button class="cover-action-btn" id="coverUploadBtn" type="button"><i class="ri-upload-2-line"></i> Tải ảnh</button>
+                    <button class="cover-action-btn" id="coverResetBtn" type="button"><i class="ri-refresh-line"></i> Mặc định</button>
+                </div>
+                <input type="file" id="coverFileInput" accept="image/*" hidden>
+                <input class="cover-url-input" id="coverUrlInput" type="url" placeholder="Dán link ảnh bìa (URL)..." data-allow-copy="1">
+
+                <div class="cover-slider-item">
+                    <div class="cover-slider-head"><span>Vị trí ngang (X)</span><strong id="coverXVal">50%</strong></div>
+                    <input class="cover-range" id="coverXRange" type="range" min="0" max="100" value="50">
+                </div>
+                <div class="cover-slider-item">
+                    <div class="cover-slider-head"><span>Vị trí dọc (Y)</span><strong id="coverYVal">22%</strong></div>
+                    <input class="cover-range" id="coverYRange" type="range" min="0" max="100" value="22">
+                </div>
+                <div class="cover-slider-item">
+                    <div class="cover-slider-head"><span>Thu phóng</span><strong id="coverScaleVal">1.04x</strong></div>
+                    <input class="cover-range" id="coverScaleRange" type="range" min="100" max="180" value="104">
+                </div>
+                <div class="cover-slider-item">
+                    <div class="cover-slider-head"><span>Độ sáng</span><strong id="coverBrightVal">58%</strong></div>
+                    <input class="cover-range" id="coverBrightRange" type="range" min="25" max="135" value="58">
+                </div>
+                <div class="cover-slider-item">
+                    <div class="cover-slider-head"><span>Độ tương phản</span><strong id="coverContrastVal">122%</strong></div>
+                    <input class="cover-range" id="coverContrastRange" type="range" min="70" max="170" value="122">
+                </div>
+                <div class="cover-slider-item">
+                    <div class="cover-slider-head"><span>Trắng đen</span><strong id="coverGrayVal">100%</strong></div>
+                    <input class="cover-range" id="coverGrayRange" type="range" min="0" max="100" value="100">
+                </div>
             </div>
-        </div>
 
-        <div class="sec-block">
-            <div class="sec-label"><i class="ri-disc-line"></i> Danh sách nhạc</div>
-            <div class="playlist" id="playlist"></div>
+            <div class="sec-block">
+                <div class="sec-label"><i class="ri-contrast-2-line"></i> Chế độ nền</div>
+                <div class="theme-row">
+                    <button class="theme-choice active" id="darkModeBtn" type="button">🌙 Tối</button>
+                    <button class="theme-choice" id="lightModeBtn" type="button">☀️ Sáng</button>
+                </div>
+            </div>
+
+            <div class="sec-block">
+                <div class="sec-label"><i class="ri-image-2-line"></i> Hình nền</div>
+                <div class="bg-grid">
+                    <button class="bg-choice active" data-bg="video-pink-dark" type="button">
+                        <span class="bg-swatch" style="background:linear-gradient(180deg, rgba(10,10,15,0.25), rgba(12,10,18,0.88)), radial-gradient(circle at 80% 18%, rgba(255,255,255,0.18), transparent 50%), #09080d"></span>
+                        <span>Nền Video</span>
+                    </button>
+                    <button class="bg-choice" data-bg="nocturne-rose" type="button">
+                        <span class="bg-swatch" style="background:radial-gradient(circle at 65% 24%, rgba(251,113,133,0.25), transparent 46%), linear-gradient(155deg, #24131d 0%, #110d14 55%, #08070b 100%)"></span>
+                        <span>Tối Thánh Giá</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sec-block">
+                <div class="sec-label"><i class="ri-disc-line"></i> Danh sách MP3 GitHub</div>
+                <div class="cover-ctrl-row">
+                    <input class="cover-url-input" id="trackVaultInput" type="url" placeholder="Dán link .mp3 GitHub..." style="margin-bottom:0" data-allow-copy="1">
+                    <button class="cover-action-btn" id="trackVaultAddBtn" type="button" style="flex:0 0 auto;padding:0 12px"><i class="ri-add-line"></i></button>
+                </div>
+                <div class="playlist" id="playlist" style="margin-top:8px"></div>
+            </div>
         </div>
     </aside>
 
-    <audio id="audioPlayer" preload="auto" playsinline autoplay></audio>
+    <div class="yt-host-box" aria-hidden="true"><div id="ytPlayerHost"></div></div>
+    <audio id="directAudio" preload="metadata" playsinline></audio>
+    <script src="https://www.youtube.com/iframe_api"></script>
 
     <script>
         (function () {
             const fallbackCover = 'https://i.imgur.com/YRViTbO.jpeg';
-            const STORAGE_KEY = "nns_cuprofile_settings_v46";
-            const defaultSettings = { theme: "dark", bg: "video-pink-dark", trackIndex: 0, repeatOne: false, volume: 1 };
+            const DEFAULT_COVER_URL = 'https://nguyensson.github.io/ngsonn/anhbia.jpg';
+            const DEFAULT_PASS = '2178';
+            const PASS_STORAGE_KEY = 'nns_settings_pass_hash_v1';
+            const STORAGE_KEY = "nns_cuprofile_settings_v51";
+            const PLAYLIST_KEY = "nns_mp3_playlist_v1";
+            const defaultCoverCfg = { src: DEFAULT_COVER_URL, x: 50, y: 22, scale: 1.04, bright: 0.58, contrast: 1.22, gray: 1 };
+            const defaultSettings = { theme: "dark", bg: "video-pink-dark", trackIndex: 0, repeatOne: false, volume: 1, cover: Object.assign({}, defaultCoverCfg) };
             let settings = Object.assign({}, defaultSettings);
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) settings = Object.assign({}, defaultSettings, JSON.parse(raw));
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    settings = Object.assign({}, defaultSettings, parsed);
+                    settings.cover = Object.assign({}, defaultCoverCfg, parsed && parsed.cover ? parsed.cover : {});
+                }
             } catch (_) {}
             function saveSettings() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch (_) {} }
 
             const toastEl = document.getElementById('toastMsg');
+            const toastTextEl = document.getElementById('toastText');
+            const toastActionBtn = document.getElementById('toastActionBtn');
             let toastTimer = null;
-            function showToast(msg) {
-                if (!toastEl) return;
-                toastEl.textContent = msg;
+            let toastActionCb = null;
+
+            function showToast(msg, actionLabel, onAction) {
+                if (!toastEl || !toastTextEl) return;
+                toastTextEl.textContent = msg;
+                toastActionCb = typeof onAction === 'function' ? onAction : null;
+                if (toastActionBtn) {
+                    if (actionLabel && toastActionCb) {
+                        toastActionBtn.textContent = actionLabel;
+                        toastActionBtn.style.display = 'inline-flex';
+                    } else {
+                        toastActionBtn.style.display = 'none';
+                    }
+                }
                 toastEl.classList.add('show');
                 clearTimeout(toastTimer);
-                toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+                toastTimer = setTimeout(function () {
+                    toastEl.classList.remove('show');
+                    toastActionCb = null;
+                }, actionLabel ? 4200 : 2000);
+            }
+            if (toastActionBtn) {
+                toastActionBtn.addEventListener('click', function () {
+                    const cb = toastActionCb;
+                    toastActionCb = null;
+                    clearTimeout(toastTimer);
+                    toastEl.classList.remove('show');
+                    if (cb) cb();
+                });
             }
 
             document.addEventListener('contextmenu', function (e) { e.preventDefault(); showToast('Đã bật chống sao chép'); }, { capture: true });
             document.addEventListener('dragstart', function (e) { e.preventDefault(); }, { capture: true });
             document.addEventListener('copy', function (e) {
                 const target = e.target;
-                if (target && target.dataset && target.dataset.allowCopy === '1') return;
+                if (target && (target.dataset && target.dataset.allowCopy === '1' || target.tagName === 'INPUT')) return;
                 e.preventDefault();
                 showToast('Không thể sao chép nội dung');
             }, { capture: true });
@@ -907,47 +1370,58 @@
                 }
             }, { capture: true });
 
+            async function hashPass(pass) {
+                const text = String(pass);
+                if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+                    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('nns:' + text));
+                    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+                }
+                let h = 2166136261;
+                for (let i = 0; i < text.length; i++) {
+                    h ^= text.charCodeAt(i);
+                    h = Math.imul(h, 16777619);
+                }
+                return 'fnv1a_' + (h >>> 0).toString(16);
+            }
+
+            async function ensureDefaultPassHash() {
+                try {
+                    if (!localStorage.getItem(PASS_STORAGE_KEY)) {
+                        localStorage.setItem(PASS_STORAGE_KEY, await hashPass(DEFAULT_PASS));
+                    }
+                } catch (_) {}
+            }
+
             (function initBokehBackground() {
                 const canvas = document.getElementById("fxBokeh");
                 if (!canvas) return;
                 const ctx = canvas.getContext("2d", { alpha: true });
-
                 let w = 0, h = 0, dpr = 1, dust = [], orbs = [];
-
                 function makeOrb(soft) {
                     return {
-                        x: Math.random() * w,
-                        y: Math.random() * h,
+                        x: Math.random() * w, y: Math.random() * h,
                         r: soft ? (24 + Math.random() * 44) : (1.1 + Math.random() * 2.6),
                         vx: (soft ? -0.35 : -0.1) + Math.random() * (soft ? 0.7 : 0.2),
                         vy: soft ? (0.35 + Math.random() * 0.85) : (0.14 + Math.random() * 0.45),
                         alpha: soft ? (0.06 + Math.random() * 0.14) : (0.28 + Math.random() * 0.55),
-                        phase: Math.random() * Math.PI * 2,
-                        speed: 0.006 + Math.random() * 0.014
+                        phase: Math.random() * Math.PI * 2, speed: 0.006 + Math.random() * 0.014
                     };
                 }
-
                 function resize() {
                     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-                    w = window.innerWidth;
-                    h = window.innerHeight;
-                    canvas.width = Math.floor(w * dpr);
-                    canvas.height = Math.floor(h * dpr);
+                    w = window.innerWidth; h = window.innerHeight;
+                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                     dust = Array.from({ length: 44 }, function () { return makeOrb(false); });
                     orbs = Array.from({ length: 12 }, function () { return makeOrb(true); });
                 }
-
                 function draw(list, soft) {
                     for (let i = 0; i < list.length; i++) {
                         const p = list[i];
-                        p.phase += p.speed;
-                        p.x += p.vx + Math.sin(p.phase) * (soft ? 0.35 : 0.06);
-                        p.y += p.vy;
+                        p.phase += p.speed; p.x += p.vx + Math.sin(p.phase) * (soft ? 0.35 : 0.06); p.y += p.vy;
                         if (p.y - p.r > h) { p.y = -p.r * 1.5; p.x = Math.random() * w; }
                         if (p.x < -p.r * 2) p.x = w + p.r;
                         if (p.x > w + p.r * 2) p.x = -p.r;
-
                         const a = p.alpha * (0.72 + 0.28 * Math.sin(p.phase));
                         if (soft) {
                             const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
@@ -955,32 +1429,17 @@
                             g.addColorStop(0.4, "rgba(255,255,255," + (a * 0.42) + ")");
                             g.addColorStop(1, "rgba(255,255,255,0)");
                             ctx.fillStyle = g;
-                        } else {
-                            ctx.fillStyle = "rgba(255,255,255," + a + ")";
-                        }
-
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fill();
+                        } else { ctx.fillStyle = "rgba(255,255,255," + a + ")"; }
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
                     }
                 }
-
-                resize();
-                window.addEventListener("resize", resize, { passive: true });
-
+                resize(); window.addEventListener("resize", resize, { passive: true });
                 let rafId = 0;
                 function loop() {
-                    if (!document.hidden && w > 0 && h > 0) {
-                        ctx.clearRect(0, 0, w, h);
-                        draw(dust, false);
-                        draw(orbs, true);
-                    }
+                    if (!document.hidden && w > 0 && h > 0) { ctx.clearRect(0, 0, w, h); draw(dust, false); draw(orbs, true); }
                     rafId = requestAnimationFrame(loop);
                 }
-
-                document.addEventListener("visibilitychange", function () {
-                    if (!document.hidden && !rafId) loop();
-                });
+                document.addEventListener("visibilitychange", function () { if (!document.hidden && !rafId) loop(); });
                 loop();
             })();
 
@@ -989,100 +1448,59 @@
                 if (!canvas) return;
                 const ctx = canvas.getContext('2d', { alpha: true });
                 let w = 0, h = 0, dpr = 1;
-                const drops = [];
-                const splashes = [];
-                const windX = -1.35;
-
+                const drops = [], splashes = [], windX = -1.35;
                 function resize() {
                     dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-                    w = window.innerWidth;
-                    h = window.innerHeight;
-                    canvas.width = Math.floor(w * dpr);
-                    canvas.height = Math.floor(h * dpr);
+                    w = window.innerWidth; h = window.innerHeight;
+                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 }
-
                 function createDrop(randomY) {
-                    const depth = Math.random();
-                    const len = 10 + depth * 14;
-                    return {
-                        x: Math.random() * (w + 120) - 60,
-                        y: randomY ? Math.random() * h : -len - Math.random() * 120,
-                        len: len,
-                        speed: 8.5 + depth * 8.5,
-                        width: 0.65 + depth * 0.7,
-                        alpha: 0.14 + depth * 0.24,
-                        depth: depth
-                    };
+                    const depth = Math.random(), len = 10 + depth * 14;
+                    return { x: Math.random() * (w + 120) - 60, y: randomY ? Math.random() * h : -len - Math.random() * 120, len: len, speed: 8.5 + depth * 8.5, width: 0.65 + depth * 0.7, alpha: 0.14 + depth * 0.24, depth: depth };
                 }
-
                 function seed() {
                     drops.length = 0;
                     const count = Math.max(24, Math.min(44, Math.floor(w / 14)));
                     for (let i = 0; i < count; i++) drops.push(createDrop(true));
                 }
-
                 function spawnSplash(x, y, depth) {
                     if (splashes.length >= 14) splashes.shift();
                     splashes.push({ x: x, y: y, r: 1.2, maxR: 6 + depth * 6, alpha: 0.28 + depth * 0.2 });
                 }
-
                 let lastTime = performance.now();
                 function tick(now) {
                     const dt = Math.min(1.6, (now - lastTime) / 16.67);
                     lastTime = now;
-
                     if (!document.hidden && w > 0 && h > 0) {
                         ctx.clearRect(0, 0, w, h);
                         const isLight = document.body.classList.contains('light-theme');
                         const rgb = isLight ? '2,132,199' : '224,242,254';
                         const splashRgb = isLight ? '56,189,248' : '244,114,182';
-
                         ctx.lineCap = 'round';
                         for (let i = 0; i < drops.length; i++) {
                             const d = drops[i];
-                            const nx = d.x + windX * (0.6 + d.depth * 0.6) * dt;
-                            const ny = d.y + d.speed * dt;
-
-                            ctx.beginPath();
-                            ctx.moveTo(d.x, d.y);
-                            ctx.lineTo(nx, ny);
-                            ctx.strokeStyle = 'rgba(' + rgb + ',' + d.alpha + ')';
-                            ctx.lineWidth = d.width;
-                            ctx.stroke();
-
-                            d.x = nx;
-                            d.y = ny;
-
+                            const nx = d.x + windX * (0.6 + d.depth * 0.6) * dt, ny = d.y + d.speed * dt;
+                            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(nx, ny);
+                            ctx.strokeStyle = 'rgba(' + rgb + ',' + d.alpha + ')'; ctx.lineWidth = d.width; ctx.stroke();
+                            d.x = nx; d.y = ny;
                             if (d.y >= h - 4) {
-                                if (d.depth > 0.65 && Math.random() < 0.25) {
-                                    spawnSplash(d.x, h - 2 - Math.random() * 4, d.depth);
-                                }
+                                if (d.depth > 0.65 && Math.random() < 0.25) spawnSplash(d.x, h - 2 - Math.random() * 4, d.depth);
                                 drops[i] = createDrop(false);
                             }
                         }
-
                         ctx.lineWidth = 1;
                         for (let j = splashes.length - 1; j >= 0; j--) {
                             const s = splashes[j];
-                            s.r += 0.55 * dt;
-                            s.alpha -= 0.035 * dt;
-                            if (s.alpha <= 0.02 || s.r >= s.maxR) {
-                                splashes.splice(j, 1);
-                                continue;
-                            }
-                            ctx.beginPath();
-                            ctx.ellipse(s.x, s.y, s.r, s.r * 0.28, 0, 0, Math.PI * 2);
-                            ctx.strokeStyle = 'rgba(' + splashRgb + ',' + s.alpha + ')';
-                            ctx.stroke();
+                            s.r += 0.55 * dt; s.alpha -= 0.035 * dt;
+                            if (s.alpha <= 0.02 || s.r >= s.maxR) { splashes.splice(j, 1); continue; }
+                            ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * 0.28, 0, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(' + splashRgb + ',' + s.alpha + ')'; ctx.stroke();
                         }
                     }
                     requestAnimationFrame(tick);
                 }
-
-                resize();
-                seed();
-                requestAnimationFrame(tick);
+                resize(); seed(); requestAnimationFrame(tick);
                 window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });
             })();
 
@@ -1093,69 +1511,40 @@
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return;
                 try {
-                    const ctx = new AudioCtx();
-                    const duration = 1.45;
-                    const bufferSize = Math.floor(ctx.sampleRate * duration);
-                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                    const data = buffer.getChannelData(0);
+                    const ctx = new AudioCtx(), duration = 1.45, bufferSize = Math.floor(ctx.sampleRate * duration);
+                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate), data = buffer.getChannelData(0);
                     let lastOut = 0;
                     for (let i = 0; i < bufferSize; i++) {
                         const white = Math.random() * 2 - 1;
-                        data[i] = (lastOut + 0.08 * white) / 1.08;
-                        lastOut = data[i];
-                        data[i] *= 5.5;
+                        data[i] = (lastOut + 0.08 * white) / 1.08; lastOut = data[i]; data[i] *= 5.5;
                     }
-                    const noise = ctx.createBufferSource();
-                    noise.buffer = buffer;
-
-                    const filter = ctx.createBiquadFilter();
-                    filter.type = 'bandpass';
-                    filter.Q.value = 0.85;
-
-                    const shaper = ctx.createWaveShaper();
-                    const curve = new Float32Array(256);
-                    for (let i = 0; i < 256; i++) {
-                        const x = (i * 2) / 256 - 1;
-                        curve[i] = Math.tanh(x * 1.8);
-                    }
+                    const noise = ctx.createBufferSource(); noise.buffer = buffer;
+                    const filter = ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.Q.value = 0.85;
+                    const shaper = ctx.createWaveShaper(), curve = new Float32Array(256);
+                    for (let i = 0; i < 256; i++) curve[i] = Math.tanh(((i * 2) / 256 - 1) * 1.8);
                     shaper.curve = curve;
-
                     const gain = ctx.createGain();
                     const vol = typeof volumeScale === 'number' && Number.isFinite(volumeScale) ? volumeScale : 1;
                     const peak = Math.max(0.001, Math.min(0.98, vol * 0.95));
-
-                    noise.connect(filter);
-                    filter.connect(shaper);
-                    shaper.connect(gain);
-                    gain.connect(ctx.destination);
-
+                    noise.connect(filter); filter.connect(shaper); shaper.connect(gain); gain.connect(ctx.destination);
                     const run = function () {
                         const t = ctx.currentTime;
                         filter.frequency.setValueAtTime(320, t);
                         filter.frequency.exponentialRampToValueAtTime(1950, t + 0.55);
                         filter.frequency.exponentialRampToValueAtTime(360, t + duration);
-
                         gain.gain.setValueAtTime(0.0001, t);
                         gain.gain.linearRampToValueAtTime(peak, t + 0.18);
                         gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-
-                        noise.start(t);
-                        noise.stop(t + duration);
+                        noise.start(t); noise.stop(t + duration);
                         setTimeout(function () { ctx.close().catch(function () {}); }, (duration + 0.2) * 1000);
                     };
-
-                    if (ctx.state === 'suspended') {
-                        ctx.resume().then(run).catch(function () { ctx.close().catch(function () {}); });
-                    } else {
-                        run();
-                    }
+                    if (ctx.state === 'suspended') ctx.resume().then(run).catch(function () { ctx.close().catch(function () {}); });
+                    else run();
                 } catch (_) {}
             }
 
             (function initHcmWeather() {
-                const textEl = document.getElementById('weatherText');
-                const iconEl = document.getElementById('weatherIcon');
-                const badgeEl = document.getElementById('weatherBadge');
+                const textEl = document.getElementById('weatherText'), iconEl = document.getElementById('weatherIcon'), badgeEl = document.getElementById('weatherBadge');
                 if (!textEl || !iconEl) return;
                 const cacheKey = 'nns_hcm_weather_v1';
                 const endpoint = 'https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297&current=temperature_2m,weather_code&timezone=Asia%2FHo_Chi_Minh';
@@ -1173,16 +1562,11 @@
                 }
                 function renderWeather(temp, code) {
                     if (!Number.isFinite(Number(temp))) return;
-                    const rounded = Math.round(Number(temp));
-                    const info = mapWeather(code);
-                    textEl.textContent = rounded + '°C';
-                    iconEl.className = info.icon;
+                    const rounded = Math.round(Number(temp)), info = mapWeather(code);
+                    textEl.textContent = rounded + '°C'; iconEl.className = info.icon;
                     if (badgeEl) badgeEl.title = 'TP. Hồ Chí Minh: ' + rounded + '°C · ' + info.label;
                 }
-                try {
-                    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-                    if (cached && Number.isFinite(Number(cached.temp))) renderWeather(cached.temp, cached.code);
-                } catch (_) {}
+                try { const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null'); if (cached && Number.isFinite(Number(cached.temp))) renderWeather(cached.temp, cached.code); } catch (_) {}
                 async function fetchWeather() {
                     if (document.hidden) return;
                     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -1190,15 +1574,13 @@
                     try {
                         const res = await fetch(endpoint, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
                         if (!res.ok) throw new Error('HTTP ' + res.status);
-                        const data = await res.json();
-                        const cur = data && data.current;
+                        const data = await res.json(), cur = data && data.current;
                         if (!cur || !Number.isFinite(Number(cur.temperature_2m))) return;
                         renderWeather(cur.temperature_2m, cur.weather_code);
                         try { localStorage.setItem(cacheKey, JSON.stringify({ temp: cur.temperature_2m, code: cur.weather_code, updatedAt: Date.now() })); } catch (_) {}
                     } catch (_) {} finally { if (timer) clearTimeout(timer); }
                 }
-                fetchWeather();
-                setInterval(fetchWeather, 600000);
+                fetchWeather(); setInterval(fetchWeather, 600000);
                 document.addEventListener('visibilitychange', function () { if (!document.hidden) fetchWeather(); });
             })();
 
@@ -1206,28 +1588,16 @@
                 const viewEl = document.getElementById('viewCount');
                 if (!viewEl) return;
                 const hostKey = ((location.hostname || 'local') + (location.pathname || '/')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ngsonn-profile';
-                const namespace = 'nguyensson-profile';
-                const localKey = 'nns_view_count_' + hostKey;
-                const sessionKey = 'nns_view_counted_' + hostKey;
+                const namespace = 'nguyensson-profile', localKey = 'nns_view_count_' + hostKey, sessionKey = 'nns_view_counted_' + hostKey;
                 const baseFallback = Math.max(214, Number(viewEl.textContent) || 214);
                 let lastRenderedText = '';
-                function triggerJumpPulse() {
-                    viewEl.classList.remove('view-pulse');
-                    void viewEl.offsetWidth;
-                    viewEl.classList.add('view-pulse');
-                    setTimeout(function () { viewEl.classList.remove('view-pulse'); }, 600);
-                }
-                function readLocalCount() {
-                    try { const v = Number(localStorage.getItem(localKey)); return Number.isFinite(v) && v >= baseFallback ? v : baseFallback; } catch (_) { return baseFallback; }
-                }
+                function triggerJumpPulse() { viewEl.classList.remove('view-pulse'); void viewEl.offsetWidth; viewEl.classList.add('view-pulse'); setTimeout(function () { viewEl.classList.remove('view-pulse'); }, 600); }
+                function readLocalCount() { try { const v = Number(localStorage.getItem(localKey)); return Number.isFinite(v) && v >= baseFallback ? v : baseFallback; } catch (_) { return baseFallback; } }
                 function writeLocalCount(val) { try { localStorage.setItem(localKey, String(val)); } catch (_) {} }
                 function renderCount(val, forcePulse) {
-                    const num = Number(val);
-                    if (!Number.isFinite(num) || num < 0) return;
-                    const formatted = Math.floor(num).toLocaleString('vi-VN');
-                    const changed = formatted !== lastRenderedText;
-                    viewEl.textContent = formatted;
-                    lastRenderedText = formatted;
+                    const num = Number(val); if (!Number.isFinite(num) || num < 0) return;
+                    const formatted = Math.floor(num).toLocaleString('vi-VN'), changed = formatted !== lastRenderedText;
+                    viewEl.textContent = formatted; lastRenderedText = formatted;
                     if (changed || forcePulse) triggerJumpPulse();
                 }
                 function extractCount(data) {
@@ -1244,15 +1614,13 @@
                     try {
                         const res = await fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
                         if (!res.ok) throw new Error('HTTP ' + res.status);
-                        const json = await res.json();
-                        const count = extractCount(json);
+                        const json = await res.json(), count = extractCount(json);
                         if (count !== null) { writeLocalCount(count); renderCount(count, false); return true; }
                         throw new Error('Invalid');
                     } catch (_) {
                         let localVal = readLocalCount();
                         if (shouldIncrement) { localVal += 1; writeLocalCount(localVal); }
-                        renderCount(localVal, false);
-                        return false;
+                        renderCount(localVal, false); return false;
                     } finally { if (timer) clearTimeout(timer); }
                 }
                 let countedThisSession = false;
@@ -1264,66 +1632,41 @@
                     await fetchCounter(needUp);
                     if (needUp) { countedThisSession = true; try { sessionStorage.setItem(sessionKey, '1'); } catch (_) {} }
                 }
-                pollCounter();
-                setInterval(pollCounter, 10000);
+                pollCounter(); setInterval(pollCounter, 10000);
                 document.addEventListener('visibilitychange', function () { if (!document.hidden) fetchCounter(false); });
             })();
 
             (function syncBorderChase() {
-                const wrapper = document.getElementById('profileWrapper');
-                const svg = document.getElementById('borderChaseSvg');
-                const rect = document.getElementById('borderChaseRect');
-                const player = document.getElementById('inlinePlayer');
-                const playerSvg = document.getElementById('playerChaseSvg');
-                const playerRect = document.getElementById('playerChaseRect');
+                const wrapper = document.getElementById('profileWrapper'), svg = document.getElementById('borderChaseSvg'), rect = document.getElementById('borderChaseRect');
+                const player = document.getElementById('inlinePlayer'), playerSvg = document.getElementById('playerChaseSvg'), playerRect = document.getElementById('playerChaseRect');
                 let raf = 0;
                 function updateBox(box, s, r, dashMax, varName) {
                     if (!box || !s || !r) return;
-                    const w = Math.max(2, box.clientWidth - 2);
-                    const h = Math.max(2, box.clientHeight - 2);
+                    const w = Math.max(2, box.clientWidth - 2), h = Math.max(2, box.clientHeight - 2);
                     s.setAttribute('viewBox', '0 0 ' + (w + 2) + ' ' + (h + 2));
-                    r.setAttribute('width', String(w));
-                    r.setAttribute('height', String(h));
-                    const perim = 2 * (w + h);
-                    const dash = Math.min(dashMax, perim * 0.18);
+                    r.setAttribute('width', String(w)); r.setAttribute('height', String(h));
+                    const perim = 2 * (w + h), dash = Math.min(dashMax, perim * 0.18);
                     r.style.strokeDasharray = dash + ' ' + (perim - dash);
                     r.style.setProperty(varName, '-' + perim + 'px');
                 }
-                function updateAll() {
-                    raf = 0;
-                    updateBox(wrapper, svg, rect, 220, '--perim');
-                    updateBox(player, playerSvg, playerRect, 150, '--player-perim');
-                }
+                function updateAll() { raf = 0; updateBox(wrapper, svg, rect, 220, '--perim'); updateBox(player, playerSvg, playerRect, 150, '--player-perim'); }
                 function schedule() { if (!raf) raf = requestAnimationFrame(updateAll); }
                 updateAll();
-                if (typeof ResizeObserver !== 'undefined') {
-                    const ro = new ResizeObserver(schedule);
-                    if (wrapper) ro.observe(wrapper);
-                    if (player) ro.observe(player);
-                } else { window.addEventListener('resize', schedule); }
+                if (typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(schedule); if (wrapper) ro.observe(wrapper); if (player) ro.observe(player); }
+                else window.addEventListener('resize', schedule);
             })();
 
             const dragonFrame = document.getElementById('dragonClawFrame');
             if (dragonFrame) dragonFrame.addEventListener('error', function () { dragonFrame.style.display = 'none'; });
 
             (function initVerifiedSpriteTicks() {
-                const slot = document.getElementById('verifiedSlot');
-                const verifiedTicks = document.querySelectorAll('.verified-tick-img');
+                const slot = document.getElementById('verifiedSlot'), verifiedTicks = document.querySelectorAll('.verified-tick-img');
                 if (!verifiedTicks.length) return;
-                const totalFrames = 20, frameSpeed = 50, basePath = 'https://nguyensson.github.io/ngsonn/';
-                const probe = new Image();
-                let available = false, loadedCount = 0;
-                const images = [];
+                const totalFrames = 20, frameSpeed = 50, basePath = 'https://nguyensson.github.io/ngsonn/', probe = new Image();
+                let available = false, loadedCount = 0; const images = [];
                 probe.onload = function () {
-                    available = true;
-                    if (slot) slot.classList.remove('use-fallback');
-                    for (let i = 0; i < totalFrames; i++) {
-                        const img = new Image();
-                        img.decoding = 'async';
-                        img.onload = function () { loadedCount++; };
-                        img.src = basePath + 'tick_' + i + '.png';
-                        images.push(img);
-                    }
+                    available = true; if (slot) slot.classList.remove('use-fallback');
+                    for (let i = 0; i < totalFrames; i++) { const img = new Image(); img.decoding = 'async'; img.onload = function () { loadedCount++; }; img.src = basePath + 'tick_' + i + '.png'; images.push(img); }
                 };
                 probe.onerror = function () { if (slot) slot.classList.add('use-fallback'); };
                 probe.src = basePath + 'tick_0.png';
@@ -1331,9 +1674,7 @@
                 setInterval(function () {
                     if (!available || document.hidden || loadedCount < totalFrames) return;
                     const currentImg = images[frame];
-                    if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) {
-                        verifiedTicks.forEach(function (tick) { tick.src = currentImg.src; });
-                    }
+                    if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) verifiedTicks.forEach(function (tick) { tick.src = currentImg.src; });
                     frame = (frame + 1) % totalFrames;
                 }, frameSpeed);
             })();
@@ -1344,14 +1685,12 @@
                 const metaClock = document.getElementById('metaClock');
                 if (metaClock) metaClock.textContent = t;
             }
-            tickClock();
-            setInterval(tickClock, 1000);
+            tickClock(); setInterval(tickClock, 1000);
 
             const lines = ["I really like website design 🎨", "Hello Everybody 👋🏻", "My name is ngson."];
             let lIdx = 0, cIdx = 0, isDel = false;
             function typeStep() {
-                const el = document.getElementById('typedText');
-                if (!el) return;
+                const el = document.getElementById('typedText'); if (!el) return;
                 const chars = Array.from(lines[lIdx]);
                 if (!isDel) {
                     cIdx = Math.min(cIdx + 1, chars.length);
@@ -1366,15 +1705,116 @@
             }
             typeStep();
 
-            const drawer = document.getElementById('settingDrawer');
-            const backdrop = document.getElementById('drawerBackdrop');
-            document.getElementById('openSettingBtn').addEventListener('click', function () { drawer.classList.add('open'); backdrop.classList.add('open'); });
-            function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
-            document.getElementById('closeSettingBtn').addEventListener('click', closeDrawer);
-            backdrop.addEventListener('click', closeDrawer);
+            (function initCoverCustomizer() {
+                const banner = document.getElementById('coverBanner'), img = document.getElementById('coverBannerImg');
+                const urlInput = document.getElementById('coverUrlInput'), fileInput = document.getElementById('coverFileInput');
+                const uploadBtn = document.getElementById('coverUploadBtn'), resetBtn = document.getElementById('coverResetBtn');
+                const xRange = document.getElementById('coverXRange'), yRange = document.getElementById('coverYRange'), scaleRange = document.getElementById('coverScaleRange');
+                const brightRange = document.getElementById('coverBrightRange'), contrastRange = document.getElementById('coverContrastRange'), grayRange = document.getElementById('coverGrayRange');
+                const xVal = document.getElementById('coverXVal'), yVal = document.getElementById('coverYVal'), scaleVal = document.getElementById('coverScaleVal');
+                const brightVal = document.getElementById('coverBrightVal'), contrastVal = document.getElementById('coverContrastVal'), grayVal = document.getElementById('coverGrayVal');
+                function applyCover() {
+                    const c = settings.cover || defaultCoverCfg;
+                    if (img && c.src) img.src = c.src;
+                    if (banner) {
+                        banner.style.setProperty('--cover-x', c.x + '%'); banner.style.setProperty('--cover-y', c.y + '%');
+                        banner.style.setProperty('--cover-scale', String(c.scale)); banner.style.setProperty('--cover-bright', String(c.bright));
+                        banner.style.setProperty('--cover-contrast', String(c.contrast)); banner.style.setProperty('--cover-gray', String(c.gray));
+                    }
+                    if (urlInput && document.activeElement !== urlInput) urlInput.value = (c.src && !c.src.startsWith('data:')) ? c.src : '';
+                    if (xRange) xRange.value = String(c.x); if (yRange) yRange.value = String(c.y); if (scaleRange) scaleRange.value = String(Math.round(c.scale * 100));
+                    if (brightRange) brightRange.value = String(Math.round(c.bright * 100)); if (contrastRange) contrastRange.value = String(Math.round(c.contrast * 100)); if (grayRange) grayRange.value = String(Math.round(c.gray * 100));
+                    if (xVal) xVal.textContent = c.x + '%'; if (yVal) yVal.textContent = c.y + '%'; if (scaleVal) scaleVal.textContent = Number(c.scale).toFixed(2) + 'x';
+                    if (brightVal) brightVal.textContent = Math.round(c.bright * 100) + '%'; if (contrastVal) contrastVal.textContent = Math.round(c.contrast * 100) + '%'; if (grayVal) grayVal.textContent = Math.round(c.gray * 100) + '%';
+                }
+                function updateField(key, val, persist) { settings.cover = Object.assign({}, defaultCoverCfg, settings.cover || {}); settings.cover[key] = val; applyCover(); if (persist) saveSettings(); }
+                if (uploadBtn && fileInput) {
+                    uploadBtn.addEventListener('click', function () { fileInput.click(); });
+                    fileInput.addEventListener('change', function () {
+                        const f = fileInput.files && fileInput.files[0]; if (!f) return;
+                        const reader = new FileReader();
+                        reader.onload = function () { if (typeof reader.result === 'string') { updateField('src', reader.result, true); showToast('Đã cập nhật ảnh bìa'); } };
+                        reader.readAsDataURL(f);
+                    });
+                }
+                if (urlInput) urlInput.addEventListener('change', function () { const v = urlInput.value.trim(); if (!v) return; updateField('src', v, true); showToast('Đã đổi link ảnh bìa'); });
+                if (resetBtn) resetBtn.addEventListener('click', function () { settings.cover = Object.assign({}, defaultCoverCfg); applyCover(); saveSettings(); showToast('Đã đặt lại ảnh bìa mặc định'); });
+                if (xRange) xRange.addEventListener('input', function () { updateField('x', Number(xRange.value), true); });
+                if (yRange) yRange.addEventListener('input', function () { updateField('y', Number(yRange.value), true); });
+                if (scaleRange) scaleRange.addEventListener('input', function () { updateField('scale', Number(scaleRange.value) / 100, true); });
+                if (brightRange) brightRange.addEventListener('input', function () { updateField('bright', Number(brightRange.value) / 100, true); });
+                if (contrastRange) contrastRange.addEventListener('input', function () { updateField('contrast', Number(contrastRange.value) / 100, true); });
+                if (grayRange) grayRange.addEventListener('input', function () { updateField('gray', Number(grayRange.value) / 100, true); });
+                applyCover();
+            })();
 
-            const bgLayer = document.getElementById('bgLayer');
-            const bgButtons = Array.from(document.querySelectorAll('.bg-choice'));
+            const drawer = document.getElementById('settingDrawer'), backdrop = document.getElementById('drawerBackdrop'), lockIcon = document.getElementById('settingLockIcon');
+            const unlockForm = document.getElementById('settingsUnlockForm'), unlockPassInput = document.getElementById('unlockPassInput');
+            const togglePassVisBtn = document.getElementById('togglePassVisBtn'), passVisIcon = document.getElementById('passVisIcon');
+            const vaultDots = Array.from(document.querySelectorAll('#vaultDots .vault-dot')), vaultLengthHint = document.getElementById('vaultLengthHint');
+            const unlockError = document.getElementById('unlockError'), lockNowBtn = document.getElementById('lockNowBtn');
+            const newPassInput = document.getElementById('newPassInput'), savePassBtn = document.getElementById('savePassBtn'), resetPassBtn = document.getElementById('resetPassBtn');
+            let isUnlocked = false, failedAttempts = 0, lockUntil = 0;
+
+            function syncLockIcon() { if (lockIcon) lockIcon.className = isUnlocked ? 'ri-lock-unlock-line' : 'ri-lock-2-line'; }
+            function syncVaultMeter() {
+                const len = (unlockPassInput && unlockPassInput.value) ? unlockPassInput.value.length : 0;
+                vaultDots.forEach(function (dot, idx) { dot.classList.toggle('filled', idx < len); });
+                if (vaultLengthHint) vaultLengthHint.textContent = len + ' chars';
+            }
+            function triggerVaultShake() { if (!unlockForm) return; unlockForm.classList.remove('shake'); void unlockForm.offsetWidth; unlockForm.classList.add('shake'); }
+            ensureDefaultPassHash();
+
+            if (togglePassVisBtn && unlockPassInput) {
+                togglePassVisBtn.addEventListener('click', function () {
+                    const show = unlockPassInput.type === 'password';
+                    unlockPassInput.type = show ? 'text' : 'password'; unlockPassInput.classList.toggle('is-plain', show);
+                    if (passVisIcon) passVisIcon.className = show ? 'ri-eye-off-line' : 'ri-eye-line';
+                    unlockPassInput.focus();
+                });
+            }
+            if (unlockPassInput) unlockPassInput.addEventListener('input', function () { if (unlockError.textContent) unlockError.textContent = ''; syncVaultMeter(); });
+            document.getElementById('openSettingBtn').addEventListener('click', function () {
+                drawer.classList.toggle('locked', !isUnlocked); drawer.classList.add('open'); backdrop.classList.add('open');
+                if (!isUnlocked && unlockPassInput) { unlockError.textContent = ''; syncVaultMeter(); setTimeout(function () { unlockPassInput.focus(); }, 140); }
+            });
+            function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+            document.getElementById('closeSettingBtn').addEventListener('click', closeDrawer); backdrop.addEventListener('click', closeDrawer);
+            lockNowBtn.addEventListener('click', function () {
+                isUnlocked = false; drawer.classList.add('locked'); syncLockIcon();
+                if (unlockPassInput) { unlockPassInput.value = ''; unlockPassInput.type = 'password'; unlockPassInput.classList.remove('is-plain'); }
+                if (passVisIcon) passVisIcon.className = 'ri-eye-line';
+                syncVaultMeter(); showToast('Đã khóa Cài Đặt');
+            });
+            unlockForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const now = Date.now();
+                if (now < lockUntil) { unlockError.textContent = 'Thử lại sau ' + Math.ceil((lockUntil - now) / 1000) + 's'; triggerVaultShake(); return; }
+                await ensureDefaultPassHash();
+                const storedHash = localStorage.getItem(PASS_STORAGE_KEY) || '', inputHash = await hashPass(unlockPassInput.value);
+                if (inputHash === storedHash) {
+                    isUnlocked = true; failedAttempts = 0; unlockError.textContent = ''; unlockPassInput.value = '';
+                    unlockPassInput.type = 'password'; unlockPassInput.classList.remove('is-plain');
+                    if (passVisIcon) passVisIcon.className = 'ri-eye-line';
+                    syncVaultMeter(); drawer.classList.remove('locked'); syncLockIcon(); showToast('Đã mở khóa Vault');
+                } else {
+                    failedAttempts++; unlockPassInput.value = ''; syncVaultMeter(); triggerVaultShake();
+                    if (failedAttempts >= 4) { lockUntil = Date.now() + 15000; failedAttempts = 0; unlockError.textContent = 'Sai quá nhiều lần, tạm khóa 15s'; }
+                    else unlockError.textContent = 'Mật khẩu không đúng';
+                }
+            });
+            savePassBtn.addEventListener('click', async function () {
+                if (!isUnlocked) return;
+                const val = (newPassInput.value || '').trim();
+                if (val.length < 4) { showToast('Mật khẩu tối thiểu 4 ký tự'); return; }
+                localStorage.setItem(PASS_STORAGE_KEY, await hashPass(val)); newPassInput.value = ''; showToast('Đã đổi mật khẩu');
+            });
+            resetPassBtn.addEventListener('click', async function () {
+                if (!isUnlocked) return;
+                localStorage.setItem(PASS_STORAGE_KEY, await hashPass(DEFAULT_PASS)); newPassInput.value = ''; showToast('Đã đặt lại mặc định');
+            });
+
+            const bgLayer = document.getElementById('bgLayer'), bgButtons = Array.from(document.querySelectorAll('.bg-choice'));
             const bgPresetsDark = {
                 'video-pink-dark': "linear-gradient(180deg, rgba(10, 10, 15, 0.25) 0%, rgba(12, 10, 18, 0.88) 65%, rgba(8, 7, 12, 0.98) 100%), radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 48%), radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.16) 0%, transparent 55%)",
                 'nocturne-rose': "radial-gradient(circle at 65% 24%, rgba(251, 113, 133, 0.22) 0%, transparent 46%), linear-gradient(155deg, #24131d 0%, #110d14 55%, #08070b 100%)"
@@ -1387,19 +1827,12 @@
                 const isLight = settings.theme === 'light';
                 const m = bgButtons.find(function (b) { return b.dataset.bg === settings.bg; }) || bgButtons[0];
                 bgButtons.forEach(function (b) { b.classList.toggle('active', b === m); });
-                if (bgLayer && m) {
-                    const presets = isLight ? bgPresetsLight : bgPresetsDark;
-                    bgLayer.style.backgroundImage = presets[m.dataset.bg] || presets['video-pink-dark'];
-                }
+                if (bgLayer && m) { const presets = isLight ? bgPresetsLight : bgPresetsDark; bgLayer.style.backgroundImage = presets[m.dataset.bg] || presets['video-pink-dark']; }
             }
-
-            const darkBtn = document.getElementById('darkModeBtn');
-            const lightBtn = document.getElementById('lightModeBtn');
+            const darkBtn = document.getElementById('darkModeBtn'), lightBtn = document.getElementById('lightModeBtn');
             function applyTheme() {
                 const isLight = settings.theme === 'light';
-                document.body.classList.toggle('light-theme', isLight);
-                lightBtn.classList.toggle('active', isLight);
-                darkBtn.classList.toggle('active', !isLight);
+                document.body.classList.toggle('light-theme', isLight); lightBtn.classList.toggle('active', isLight); darkBtn.classList.toggle('active', !isLight);
                 const metaTheme = document.querySelector('meta[name="theme-color"]');
                 if (metaTheme) metaTheme.setAttribute('content', isLight ? '#eef2f7' : '#090a0f');
                 applyBg();
@@ -1413,10 +1846,7 @@
                 { badge: "Techcombank", badgeColor: "#e11d48", bankBin: "970407", stk: "3699999950", owner: "NGUYEN NGOC SON", content: "KAYS VN DONATE" },
                 { badge: "BIDV", badgeColor: "#be123c", bankBin: "970418", stk: "8940148270", owner: "NGUYEN NGOC SON", content: "KAYS VN" }
             ];
-            function copyText(text, label) {
-                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
-                showToast('Đã sao chép ' + label);
-            }
+            function copyText(text, label) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {}); showToast('Đã sao chép ' + label); }
             const qrModal = document.getElementById('qrModal');
             document.getElementById('closeQrModalBtn').addEventListener('click', function () { qrModal.classList.remove('open'); });
             qrModal.addEventListener('click', function (e) { if (e.target === qrModal) qrModal.classList.remove('open'); });
@@ -1430,32 +1860,22 @@
                     '<div class="bank-top"><span class="bank-badge" style="background:' + b.badgeColor + '">' + b.badge + '</span><div class="bank-actions"><button class="pill-btn btn-qr" type="button">QR</button><button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button></div></div>' +
                     '<div class="bank-body"><div class="bank-info"><div class="stk-line">STK: ' + b.stk + '</div><div class="bank-sub-line">Tên TK: <strong>' + b.owner + '</strong></div><div class="bank-sub-line">Nội dung: <strong>' + b.content + '</strong></div></div><div class="qr-box"><img src="' + qrUrl + '" alt="QR" referrerpolicy="no-referrer"></div></div>';
                 function openQr() {
-                    document.getElementById('qrModalTitle').textContent = b.badge;
-                    document.getElementById('qrModalImg').src = qrUrl;
-                    document.getElementById('qrModalStk').textContent = 'STK: ' + b.stk;
-                    document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + b.owner;
+                    document.getElementById('qrModalTitle').textContent = b.badge; document.getElementById('qrModalImg').src = qrUrl;
+                    document.getElementById('qrModalStk').textContent = 'STK: ' + b.stk; document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + b.owner;
                     qrModal.classList.add('open');
                 }
-                card.querySelector('.btn-qr').addEventListener('click', openQr);
-                card.querySelector('.qr-box').addEventListener('click', openQr);
+                card.querySelector('.btn-qr').addEventListener('click', openQr); card.querySelector('.qr-box').addEventListener('click', openQr);
                 card.querySelector('.btn-stk').addEventListener('click', function () { copyText(b.stk, 'STK'); });
                 bankListEl.appendChild(card);
             });
 
-            const tracks = [
-                { title: "Người Dưng", author: "Olly Murs", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/Nguoidungg.mp3", cover: "https://i.imgur.com/e28b0dD.png" },
-                { title: "Em thu cô ta", author: "Bản Chuẩn tiktok", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/emthuacota.mp3", cover: "https://i.imgur.com/e28b0dD.png" },
-                { title: "Hoa Phận Ái Lưu", author: "Bản tiktok", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/hoaphanailuu.mp3", cover: "https://i.imgur.com/DAaTklq.png" },
-                { title: "Tìm em", author: "Bảo Anh", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/timem.mp3", cover: "https://i.imgur.com/GEOKT8b.png" },
-                { title: "Thủy Chung Drill", author: "Kiyoshi Phan", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thuychung.mp3", cover: "https://i.imgur.com/dxVZLOG.png" },
-                { title: "Thương nhau đến thế drill", author: "Gia Huy", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/thuongnhaudenthe.mp3", cover: "https://i.imgur.com/dxVZLOG.png" },
-                { title: "Yêu thương chẳng là mãi mãi Drill", author: "DC Tâm", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/yeuthuongchanglamaimai.mp3", cover: "https://i.imgur.com/e28b0dD.png" },
-                { title: "Như một người dưng drill", author: "Nguyễn Thạc Bảo Ngọc", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/nhumotnguoidung.mp3", cover: "https://i.imgur.com/DAaTklq.png" },
-                { title: "Vết Thương Drill", author: "Hoàng Khang ft VUX Remix", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/vetthuong.mp3", cover: "https://i.imgur.com/GEOKT8b.png" },
-                { title: "Tránh Duyên Drill", author: "Đình Dũng · Hxngly", url: "https://raw.githubusercontent.com/nguyensson/Nguoidung/main/tranhduyen.mp3", cover: "https://i.imgur.com/dxVZLOG.png" }
+            // ===== HYBRID PLAYER: YOUTUBE QUICK BAR + GITHUB MP3 VAULT =====
+            const DEFAULT_TRACKS = [
+                { type: 'audio', src: 'https://nguyensson.github.io/ngsonn/chu-van-vuong.mp3', title: 'Chữ Văn Vương', author: 'GitHub MP3', cover: fallbackCover },
+                { type: 'audio', src: 'https://nguyensson.github.io/ngsonn/nguoi-dung.mp3', title: 'Người Dưng', author: 'GitHub MP3', cover: fallbackCover }
             ];
 
-            const audio = document.getElementById('audioPlayer');
+            const audioEl = document.getElementById('directAudio');
             const inlinePlayer = document.getElementById('inlinePlayer');
             const playBtn = document.getElementById('playToggleBtn');
             const prevBtn = document.getElementById('prevTrackBtn');
@@ -1467,28 +1887,71 @@
             const seekSlider = document.getElementById('seekSlider');
             const curEl = document.getElementById('currentTimeText');
             const durEl = document.getElementById('durationTimeText');
+            const miniTitleEl = document.getElementById('miniTitle');
+            const miniCoverEl = document.getElementById('miniCover');
             const playlistEl = document.getElementById('playlist');
-            let currentTrack = Math.min(Math.max(Number(settings.trackIndex) || 0, 0), tracks.length - 1);
-            let isSeeking = false;
-            let userPaused = false;
-            let isUnlocking = false;
+            const quickAudioInput = document.getElementById('quickAudioInput');
+            const quickAudioPlayBtn = document.getElementById('quickAudioPlayBtn');
+            const quickAudioIcon = document.getElementById('quickAudioIcon');
+            const trackVaultInput = document.getElementById('trackVaultInput');
+            const trackVaultAddBtn = document.getElementById('trackVaultAddBtn');
 
-            const initVol = Math.min(Math.max(Number(settings.volume), 0), 1);
-            audio.volume = Number.isFinite(initVol) ? initVol : 1;
+            let tracks = DEFAULT_TRACKS.slice();
+            try {
+                const rawList = localStorage.getItem(PLAYLIST_KEY);
+                if (rawList !== null) {
+                    const savedList = JSON.parse(rawList);
+                    if (Array.isArray(savedList)) tracks = savedList;
+                }
+            } catch (_) {}
+
+            let currentTrack = tracks.length ? Math.min(Math.max(Number(settings.trackIndex) || 0, 0), tracks.length - 1) : -1;
+            let isSeeking = false, isPlaying = false, isMuted = false;
+            let vol = Math.min(Math.max(Number(settings.volume), 0), 1);
+            if (!Number.isFinite(vol)) vol = 1;
+            let ytPlayer = null, ytReady = false, pendingYt = null, ytTimer = null;
+            let lastDeleted = null;
+
+            function saveTracks() { try { localStorage.setItem(PLAYLIST_KEY, JSON.stringify(tracks)); } catch (_) {} }
+
+            function extractYouTubeId(raw) {
+                const s = String(raw || '').trim();
+                const m = s.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+                if (m) return m[1];
+                return /^[a-zA-Z0-9_-]{11}$/.test(s) ? s : '';
+            }
+
+            function syncQuickIcon() {
+                if (!quickAudioIcon || !quickAudioInput) return;
+                const isMp3 = /\.mp3(\?|#|$)/i.test(quickAudioInput.value.trim());
+                quickAudioIcon.className = (isMp3 ? 'ri-music-2-fill' : 'ri-youtube-fill') + ' quick-audio-icon';
+                quickAudioIcon.style.color = isMp3 ? '#38bdf8' : '#fb7185';
+            }
+            if (quickAudioInput) quickAudioInput.addEventListener('input', syncQuickIcon);
 
             function syncVolumeUI() {
-                const pct = audio.muted ? 0 : Math.round(audio.volume * 100);
+                const pct = isMuted ? 0 : Math.round(vol * 100);
                 volumeSlider.value = String(pct);
                 volumeSlider.style.setProperty('--vol-pct', pct + '%');
-                if (audio.muted || audio.volume === 0) muteBtn.innerHTML = '<i class="ri-volume-mute-line"></i>';
-                else if (audio.volume < 0.5) muteBtn.innerHTML = '<i class="ri-volume-down-line"></i>';
+                if (isMuted || vol === 0) muteBtn.innerHTML = '<i class="ri-volume-mute-line"></i>';
+                else if (vol < 0.5) muteBtn.innerHTML = '<i class="ri-volume-down-line"></i>';
                 else muteBtn.innerHTML = '<i class="ri-volume-up-line"></i>';
+                audioEl.muted = isMuted;
+                audioEl.volume = isMuted ? 0 : vol;
+                if (ytPlayer && ytReady) {
+                    try {
+                        if (isMuted || vol === 0) ytPlayer.mute();
+                        else { ytPlayer.unMute(); ytPlayer.setVolume(Math.round(vol * 100)); }
+                    } catch (_) {}
+                }
             }
+
             function fmt(s) {
                 if (!Number.isFinite(s) || s < 0) return '0:00';
                 const sec = Math.floor(s);
                 return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
             }
+
             function updateSeek(c, d) {
                 const dur = Number.isFinite(d) && d > 0 ? d : 0;
                 const cur = Math.min(Math.max(c || 0, 0), dur || 0);
@@ -1498,105 +1961,273 @@
                 curEl.textContent = fmt(cur);
                 durEl.textContent = fmt(dur);
             }
+
             function syncIcons() {
-                const isPlaying = !audio.paused;
                 inlinePlayer.classList.toggle('playing', isPlaying);
                 playBtn.innerHTML = isPlaying ? '<i class="ri-pause-fill"></i>' : '<i class="ri-play-fill"></i>';
                 repeatBtn.classList.toggle('active', !!settings.repeatOne);
                 repeatBtn.innerHTML = settings.repeatOne ? '<i class="ri-repeat-one-line"></i>' : '<i class="ri-repeat-line"></i>';
                 syncVolumeUI();
             }
-            function playMusicOnly(fromUser) {
-                if (userPaused && !fromUser) return Promise.resolve(false);
-                if (isUnlocking) return Promise.resolve(false);
-                isUnlocking = true;
-                if (fromUser) userPaused = false;
-                audio.muted = false;
-                if (!audio.src && tracks[currentTrack]) audio.src = tracks[currentTrack].url;
-                const p = audio.play();
-                if (!p || !p.then) {
-                    isUnlocking = false;
-                    syncIcons();
-                    return Promise.resolve(!audio.paused);
+
+            function stopYtTimer() { if (ytTimer) { clearInterval(ytTimer); ytTimer = null; } }
+            function startYtTimer() {
+                stopYtTimer();
+                ytTimer = setInterval(function () {
+                    if (isSeeking || !ytPlayer || !ytReady) return;
+                    try {
+                        const d = ytPlayer.getDuration() || 0;
+                        const c = ytPlayer.getCurrentTime() || 0;
+                        if (d > 0) updateSeek(c, d);
+                    } catch (_) {}
+                }, 500);
+            }
+
+            function stopAll() {
+                stopYtTimer();
+                try { audioEl.pause(); } catch (_) {}
+                if (ytPlayer && ytReady) { try { ytPlayer.stopVideo(); } catch (_) {} }
+                isPlaying = false;
+            }
+
+            function removeTrack(idx, itemEl) {
+                if (!isUnlocked || idx < 0 || idx >= tracks.length) return;
+                const removed = tracks[idx];
+                const wasCurrent = idx === currentTrack;
+                const wasPlaying = isPlaying;
+
+                const commitDelete = function () {
+                    lastDeleted = { track: removed, index: idx, wasPlaying: wasPlaying };
+                    tracks.splice(idx, 1);
+                    saveTracks();
+
+                    if (!tracks.length) {
+                        currentTrack = -1;
+                        settings.trackIndex = 0;
+                        saveSettings();
+                        stopAll();
+                        applyTrackHeader(null);
+                        updateSeek(0, 0);
+                        syncIcons();
+                        renderPlaylist();
+                    } else if (wasCurrent) {
+                        const nextIdx = Math.min(idx, tracks.length - 1);
+                        selectTrack(nextIdx, wasPlaying);
+                    } else {
+                        if (idx < currentTrack) {
+                            currentTrack -= 1;
+                            settings.trackIndex = currentTrack;
+                            saveSettings();
+                        }
+                        renderPlaylist();
+                    }
+
+                    showToast('Đã xóa "' + (removed.title || 'bài hát') + '"', 'Hoàn tác', undoDeleteTrack);
+                };
+
+                if (itemEl) {
+                    itemEl.classList.add('removing');
+                    setTimeout(commitDelete, 210);
+                } else {
+                    commitDelete();
                 }
-                return p.then(function () {
-                    isUnlocking = false;
-                    syncIcons();
-                    return true;
-                }).catch(function () {
-                    isUnlocking = false;
-                    syncIcons();
-                    return false;
-                });
             }
-            function renderPlaylist() {
-                playlistEl.innerHTML = '';
-                tracks.forEach(function (t, idx) {
-                    const b = document.createElement('button');
-                    const isActive = idx === currentTrack;
-                    b.type = 'button';
-                    b.className = 'song-item' + (isActive ? ' active' : '');
-                    b.innerHTML =
-                        '<span class="song-item-index">' + String(idx + 1).padStart(2, '0') + '</span>' +
-                        '<img src="' + (t.cover || fallbackCover) + '" alt="" referrerpolicy="no-referrer">' +
-                        '<div class="song-item-info"><div class="song-item-title">' + t.title + '</div><div class="song-item-artist">' + t.author + '</div></div>' +
-                        (isActive ? '<span class="song-item-tag">Đang phát</span>' : '');
-                    b.addEventListener('click', function () { selectTrack(idx, true); });
-                    playlistEl.appendChild(b);
-                });
-            }
-            function updateMediaSession() {
-                if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
-                const t = tracks[currentTrack];
-                try {
-                    navigator.mediaSession.metadata = new MediaMetadata({
-                        title: t.title, artist: t.author, album: 'Profile Playlist',
-                        artwork: [{ src: t.cover || fallbackCover, sizes: '512x512', type: 'image/jpeg' }]
-                    });
-                } catch (_) {}
-            }
-            function selectTrack(idx, autoplay) {
-                currentTrack = (idx + tracks.length) % tracks.length;
+
+            function undoDeleteTrack() {
+                if (!lastDeleted) return;
+                const payload = lastDeleted;
+                lastDeleted = null;
+                const insertIdx = Math.min(Math.max(payload.index, 0), tracks.length);
+                tracks.splice(insertIdx, 0, payload.track);
+                saveTracks();
+                currentTrack = insertIdx;
                 settings.trackIndex = currentTrack;
                 saveSettings();
-                const t = tracks[currentTrack];
-                document.getElementById('miniTitle').textContent = t.title;
-                document.getElementById('miniCover').src = t.cover || fallbackCover;
-                updateSeek(0, 0);
+                applyTrackHeader(tracks[currentTrack]);
                 renderPlaylist();
-                audio.src = t.url;
-                audio.load();
-                if (autoplay) { userPaused = false; playMusicOnly(true); }
-                else { syncIcons(); }
-                updateMediaSession();
+                if (payload.wasPlaying) playTrack(tracks[currentTrack]);
+                showToast('Đã khôi phục "' + (payload.track.title || 'bài hát') + '"');
+            }
+
+            function renderPlaylist() {
+                playlistEl.innerHTML = '';
+                if (!tracks.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'playlist-empty';
+                    empty.innerHTML = '<i class="ri-music-2-line"></i><span>Danh sách trống — dán link .mp3 để thêm</span>';
+                    playlistEl.appendChild(empty);
+                    return;
+                }
+                tracks.forEach(function (t, idx) {
+                    const row = document.createElement('div');
+                    const isActive = idx === currentTrack;
+                    row.className = 'song-item' + (isActive ? ' active' : '');
+                    row.setAttribute('role', 'button');
+                    row.setAttribute('tabindex', '0');
+                    row.innerHTML =
+                        '<span class="song-item-index">' + String(idx + 1).padStart(2, '0') + '</span>' +
+                        '<img src="' + (t.cover || fallbackCover) + '" alt="" referrerpolicy="no-referrer">' +
+                        '<div class="song-item-info"><div class="song-item-title">' + t.title + '</div><div class="song-item-artist">' + (t.author || 'GitHub MP3') + '</div></div>' +
+                        (isActive ? '<span class="song-item-tag">' + (isPlaying ? 'Đang phát' : 'Đã chọn') + '</span>' : '') +
+                        '<button class="song-del-btn" type="button" title="Xóa bài hát" aria-label="Xóa bài hát"><i class="ri-delete-bin-6-line"></i></button>';
+
+                    row.addEventListener('click', function () { selectTrack(idx, true); });
+                    row.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTrack(idx, true); }
+                    });
+                    const delBtn = row.querySelector('.song-del-btn');
+                    if (delBtn) {
+                        delBtn.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            removeTrack(idx, row);
+                        });
+                    }
+                    playlistEl.appendChild(row);
+                });
+            }
+
+            function applyTrackHeader(t) {
+                if (!t) { miniTitleEl.textContent = 'Chưa có bài nhạc'; miniCoverEl.src = fallbackCover; return; }
+                miniTitleEl.textContent = t.title || 'Bài hát';
+                miniCoverEl.src = t.cover || fallbackCover;
+            }
+
+            function playTrack(t) {
+                if (!t) return;
+                if (t.type === 'yt') {
+                    try { audioEl.pause(); } catch (_) {}
+                    syncVolumeUI();
+                    if (ytPlayer && ytReady) {
+                        try {
+                            ytPlayer.loadVideoById({ videoId: t.videoId, startSeconds: 0 });
+                            setTimeout(function () { try { ytPlayer.playVideo(); } catch (_) {} }, 300);
+                        } catch (_) { showToast('YouTube không phát được ở khung này'); }
+                    } else {
+                        pendingYt = t.videoId;
+                        showToast('Đang tải YouTube Player...');
+                    }
+                    return;
+                }
+                stopYtTimer();
+                if (ytPlayer && ytReady) { try { ytPlayer.pauseVideo(); } catch (_) {} }
+                if (audioEl.src !== t.src) audioEl.src = t.src;
+                syncVolumeUI();
+                audioEl.play().then(function () {
+                    isPlaying = true; syncIcons(); renderPlaylist();
+                }).catch(function () {
+                    isPlaying = false; syncIcons(); renderPlaylist(); showToast('Không tải được file MP3');
+                });
+            }
+
+            function selectTrack(idx, autoplay) {
+                if (!tracks.length) return;
+                currentTrack = (idx + tracks.length) % tracks.length;
+                settings.trackIndex = currentTrack; saveSettings();
+                const t = tracks[currentTrack];
+                applyTrackHeader(t);
+                updateSeek(0, 0);
+                if (autoplay) playTrack(t);
+                else { stopAll(); syncIcons(); }
+                renderPlaylist();
+            }
+
+            async function addQuickYouTubeOrMp3(raw) {
+                const url = String(raw || '').trim();
+                const ytId = extractYouTubeId(url);
+                let item = null;
+                if (ytId) {
+                    item = { type: 'yt', videoId: ytId, title: 'YouTube · ' + ytId, author: 'YouTube', cover: 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg' };
+                    try {
+                        const res = await fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ytId) + '&format=json');
+                        if (res.ok) {
+                            const d = await res.json();
+                            if (d.title) item.title = d.title;
+                            if (d.thumbnail_url) item.cover = d.thumbnail_url;
+                        }
+                    } catch (_) {}
+                } else if (/^https?:\/\//i.test(url)) {
+                    const title = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'GitHub MP3';
+                    item = { type: 'audio', src: url, title: title, author: 'GitHub MP3', cover: fallbackCover };
+                } else {
+                    showToast('Dán link YouTube hợp lệ');
+                    return false;
+                }
+                tracks.unshift(item);
+                currentTrack = 0;
+                saveTracks();
+                selectTrack(0, true);
+                showToast(ytId ? 'Đã nạp link YouTube' : 'Đã nạp MP3');
+                return true;
+            }
+
+            function addVaultMp3(raw) {
+                const url = String(raw || '').trim();
+                if (!/^https?:\/\//i.test(url)) { showToast('Dán link .mp3 GitHub hợp lệ'); return false; }
+                const title = decodeURIComponent(url.split('/').pop().split('?')[0].replace(/\.[^/.]+$/, '')) || 'GitHub MP3';
+                tracks.push({ type: 'audio', src: url, title: title, author: 'GitHub MP3', cover: fallbackCover });
+                currentTrack = tracks.length - 1;
+                saveTracks();
+                selectTrack(currentTrack, true);
+                showToast('Đã thêm MP3 GitHub');
+                return true;
+            }
+
+            if (quickAudioPlayBtn) {
+                quickAudioPlayBtn.addEventListener('click', async function () {
+                    if (await addQuickYouTubeOrMp3(quickAudioInput && quickAudioInput.value) && quickAudioInput) {
+                        quickAudioInput.value = ''; syncQuickIcon();
+                    }
+                });
+            }
+            if (quickAudioInput) {
+                quickAudioInput.addEventListener('keydown', async function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (await addQuickYouTubeOrMp3(quickAudioInput.value)) { quickAudioInput.value = ''; syncQuickIcon(); }
+                    }
+                });
+            }
+            if (trackVaultAddBtn) {
+                trackVaultAddBtn.addEventListener('click', function () {
+                    if (!isUnlocked) return;
+                    if (addVaultMp3(trackVaultInput && trackVaultInput.value) && trackVaultInput) trackVaultInput.value = '';
+                });
+            }
+            if (trackVaultInput) {
+                trackVaultInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (!isUnlocked) return;
+                        if (addVaultMp3(trackVaultInput.value)) trackVaultInput.value = '';
+                    }
+                });
             }
 
             playBtn.addEventListener('click', function () {
-                if (audio.paused) {
-                    playMusicOnly(true).then(function (ok) {
-                        if (!ok && audio.paused) showToast('Không phát được link MP3');
-                    });
-                } else { userPaused = true; audio.pause(); syncIcons(); }
+                const t = tracks[currentTrack];
+                if (!t) return;
+                if (isPlaying) {
+                    stopYtTimer();
+                    try { audioEl.pause(); } catch (_) {}
+                    if (t.type === 'yt' && ytPlayer && ytReady) { try { ytPlayer.pauseVideo(); } catch (_) {} }
+                    isPlaying = false; syncIcons(); renderPlaylist();
+                } else { playTrack(t); }
             });
-            prevBtn.addEventListener('click', function () { selectTrack(currentTrack - 1, !audio.paused); });
-            nextBtn.addEventListener('click', function () { selectTrack(currentTrack + 1, !audio.paused); });
+            prevBtn.addEventListener('click', function () { selectTrack(currentTrack - 1, true); });
+            nextBtn.addEventListener('click', function () { selectTrack(currentTrack + 1, true); });
             repeatBtn.addEventListener('click', function () { settings.repeatOne = !settings.repeatOne; saveSettings(); syncIcons(); });
 
             muteBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
                 if (volumeCluster.classList.contains('collapsed')) volumeCluster.classList.remove('collapsed');
-                if (audio.muted || audio.paused) {
-                    if (audio.volume === 0) { audio.volume = 0.6; settings.volume = 0.6; saveSettings(); }
-                    playMusicOnly(true);
-                } else {
-                    audio.muted = true;
-                    syncIcons();
-                }
+                if (isMuted) { isMuted = false; if (vol === 0) { vol = 0.6; settings.volume = 0.6; saveSettings(); } }
+                else isMuted = true;
+                syncIcons();
             });
             document.addEventListener('click', function (e) { if (!volumeCluster.contains(e.target)) volumeCluster.classList.add('collapsed'); });
             volumeSlider.addEventListener('input', function () {
                 const v = Number(volumeSlider.value) / 100;
-                audio.volume = v; audio.muted = v === 0; settings.volume = v; saveSettings(); syncVolumeUI();
+                vol = v; isMuted = v === 0; settings.volume = v; saveSettings(); syncVolumeUI();
             });
 
             seekSlider.addEventListener('pointerdown', function () { isSeeking = true; });
@@ -1605,155 +2236,131 @@
                 curEl.textContent = fmt(Number(seekSlider.value));
                 seekSlider.style.setProperty('--seek-pct', (Number(seekSlider.value) / dur) * 100 + '%');
             });
-            seekSlider.addEventListener('change', function () { if (audio.duration > 0) audio.currentTime = Number(seekSlider.value); isSeeking = false; });
-
-            audio.addEventListener('loadedmetadata', function () { updateSeek(audio.currentTime, audio.duration); });
-            audio.addEventListener('timeupdate', function () { if (!isSeeking) updateSeek(audio.currentTime, audio.duration); });
-            audio.addEventListener('play', syncIcons);
-            audio.addEventListener('pause', syncIcons);
-            audio.addEventListener('error', function () { showToast('Link nhạc chưa tải được'); syncIcons(); });
-            audio.addEventListener('ended', function () {
-                if (settings.repeatOne) { audio.currentTime = 0; const p = audio.play(); if (p && p.catch) p.catch(function () {}); }
-                else { selectTrack(currentTrack + 1, true); }
+            seekSlider.addEventListener('change', function () {
+                const target = Number(seekSlider.value), t = tracks[currentTrack];
+                if (t && t.type === 'yt' && ytPlayer && ytReady) { try { ytPlayer.seekTo(target, true); } catch (_) {} }
+                else if (audioEl.duration > 0) audioEl.currentTime = target;
+                isSeeking = false;
             });
 
+            audioEl.addEventListener('timeupdate', function () { if (!isSeeking && audioEl.duration > 0) updateSeek(audioEl.currentTime, audioEl.duration); });
+            audioEl.addEventListener('loadedmetadata', function () { if (audioEl.duration > 0) updateSeek(audioEl.currentTime, audioEl.duration); });
+            audioEl.addEventListener('ended', function () {
+                isPlaying = false;
+                if (settings.repeatOne) playTrack(tracks[currentTrack]);
+                else if (tracks.length > 1) selectTrack(currentTrack + 1, true);
+                else { syncIcons(); renderPlaylist(); }
+            });
+            audioEl.addEventListener('error', function () { isPlaying = false; syncIcons(); renderPlaylist(); showToast('Không tải được file MP3'); });
+
+            window.onYouTubeIframeAPIReady = function () {
+                const vars = { autoplay: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1 };
+                if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+                ytPlayer = new YT.Player('ytPlayerHost', {
+                    height: '120', width: '120', playerVars: vars,
+                    events: {
+                        onReady: function () {
+                            ytReady = true; syncVolumeUI();
+                            if (pendingYt) {
+                                const id = pendingYt; pendingYt = null;
+                                ytPlayer.loadVideoById({ videoId: id, startSeconds: 0 });
+                                setTimeout(function () { try { ytPlayer.playVideo(); } catch (_) {} }, 300);
+                            }
+                        },
+                        onStateChange: function (e) {
+                            const t = tracks[currentTrack];
+                            if (!t || t.type !== 'yt') return;
+                            if (e.data === YT.PlayerState.PLAYING) {
+                                isPlaying = true; syncIcons(); renderPlaylist(); startYtTimer();
+                            } else if (e.data === YT.PlayerState.PAUSED) {
+                                isPlaying = false; syncIcons(); renderPlaylist(); stopYtTimer();
+                            } else if (e.data === YT.PlayerState.ENDED) {
+                                stopYtTimer(); isPlaying = false;
+                                if (settings.repeatOne) playTrack(t);
+                                else selectTrack(currentTrack + 1, true);
+                            }
+                        },
+                        onError: function (e) { stopYtTimer(); isPlaying = false; syncIcons(); showToast('YouTube lỗi ' + e.data); }
+                    }
+                });
+            };
+
             renderPlaylist();
-            selectTrack(currentTrack, false);
+            applyTrackHeader(currentTrack >= 0 ? tracks[currentTrack] : null);
+            syncQuickIcon();
             syncIcons();
 
-            function unlockMusicOnce() {
-                if (audio.paused && !userPaused) playMusicOnly(false);
-            }
-            document.addEventListener('pointerdown', unlockMusicOnce, { once: true, passive: true });
-            document.addEventListener('keydown', unlockMusicOnce, { once: true, passive: true });
-
             (function initVideoIntro() {
-                const overlay = document.getElementById('introOverlay');
-                const canvas = document.getElementById('introCanvas');
-                let ended = false;
-                let windTriggeredAtSweep = false;
-
+                const overlay = document.getElementById('introOverlay'), canvas = document.getElementById('introCanvas');
+                let ended = false, windTriggeredAtSweep = false;
                 function finishIntro() {
-                    if (ended) return;
-                    ended = true;
+                    if (ended) return; ended = true;
                     if (overlay) overlay.classList.add('done');
                     document.body.classList.remove('intro-pre');
-                    playMusicOnly(false);
                 }
-
-                if (!overlay || !canvas) {
-                    finishIntro();
-                    return;
-                }
+                if (!overlay || !canvas) { finishIntro(); return; }
                 const ctx = canvas.getContext('2d', { alpha: true });
-
-                const bokeh = document.createElement('canvas');
-                bokeh.width = bokeh.height = 32;
-                const bctx = bokeh.getContext('2d');
-                const grad = bctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-                grad.addColorStop(0, 'rgba(255,255,255,0.92)');
-                grad.addColorStop(1, 'rgba(255,255,255,0)');
-                bctx.fillStyle = grad;
-                bctx.fillRect(0, 0, 32, 32);
-
+                const bokeh = document.createElement('canvas'); bokeh.width = bokeh.height = 32;
+                const bctx = bokeh.getContext('2d'), grad = bctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+                grad.addColorStop(0, 'rgba(255,255,255,0.92)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+                bctx.fillStyle = grad; bctx.fillRect(0, 0, 32, 32);
                 let w = 0, h = 0, flakes = [], streaks = [], rafId = 0;
                 const t0 = performance.now();
-
                 function resize() {
                     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
                     w = window.innerWidth; h = window.innerHeight;
-                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 }
                 function seed() {
                     flakes = Array.from({ length: 68 }, function () {
                         const isSnow = Math.random() < 0.38;
-                        return {
-                            x: Math.random() * w, y: Math.random() * h,
-                            r: isSnow ? (3.5 + Math.random() * 5) : (5 + Math.random() * 15),
-                            vy: 1.2 + Math.random() * 2.4, vx: -0.35 + Math.random() * 0.7,
-                            alpha: 0.3 + Math.random() * 0.65, isSnow: isSnow,
-                            angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.045
-                        };
+                        return { x: Math.random() * w, y: Math.random() * h, r: isSnow ? (3.5 + Math.random() * 5) : (5 + Math.random() * 15), vy: 1.2 + Math.random() * 2.4, vx: -0.35 + Math.random() * 0.7, alpha: 0.3 + Math.random() * 0.65, isSnow: isSnow, angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.045 };
                     });
                     streaks = Array.from({ length: 44 }, function () {
-                        return {
-                            x: Math.random() * w, y: Math.random() * h,
-                            len: 80 + Math.random() * 230, thick: 1.4 + Math.random() * 4.2,
-                            speed: 20 + Math.random() * 32, tilt: (Math.random() - 0.5) * 0.14,
-                            alpha: 0.25 + Math.random() * 0.7
-                        };
+                        return { x: Math.random() * w, y: Math.random() * h, len: 80 + Math.random() * 230, thick: 1.4 + Math.random() * 4.2, speed: 20 + Math.random() * 32, tilt: (Math.random() - 0.5) * 0.14, alpha: 0.25 + Math.random() * 0.7 };
                     });
                 }
                 function drawSnow(p, alpha) {
-                    ctx.save();
-                    ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-                    ctx.strokeStyle = 'rgba(255,255,255,' + alpha + ')';
-                    ctx.lineWidth = Math.max(1, p.r * 0.22); ctx.lineCap = 'round';
-                    for (let i = 0; i < 3; i++) {
-                        ctx.rotate(Math.PI / 3);
-                        ctx.beginPath(); ctx.moveTo(-p.r, 0); ctx.lineTo(p.r, 0); ctx.stroke();
-                    }
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+                    ctx.strokeStyle = 'rgba(255,255,255,' + alpha + ')'; ctx.lineWidth = Math.max(1, p.r * 0.22); ctx.lineCap = 'round';
+                    for (let i = 0; i < 3; i++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-p.r, 0); ctx.lineTo(p.r, 0); ctx.stroke(); }
                     ctx.restore();
                 }
                 function loop(now) {
                     if (ended) return;
                     const t = (now - t0) / 1000;
-
-                    if (t >= 1.15 && !windTriggeredAtSweep) {
-                        windTriggeredAtSweep = true;
-                        playIntroTransitionWind(audio.muted ? 0 : audio.volume);
-                        document.body.classList.remove('intro-pre');
-                        playMusicOnly(false);
-                    }
-
-                    if (t >= 2.2) {
-                        finishIntro();
-                        cancelAnimationFrame(rafId);
-                        return;
-                    }
+                    if (t >= 1.15 && !windTriggeredAtSweep) { windTriggeredAtSweep = true; playIntroTransitionWind(isMuted ? 0 : vol); document.body.classList.remove('intro-pre'); }
+                    if (t >= 2.2) { finishIntro(); cancelAnimationFrame(rafId); return; }
                     if (!document.hidden) {
                         ctx.clearRect(0, 0, w, h);
                         const streakAmt = t < 0.5 ? 0 : Math.min(1, (t - 0.5) / 0.6);
                         overlay.classList.toggle('flash', t >= 1.15 && t <= 1.65);
-
                         if (streakAmt > 0.02) {
                             for (let i = 0; i < streaks.length; i++) {
-                                const s = streaks[i];
-                                s.x += s.speed;
+                                const s = streaks[i]; s.x += s.speed;
                                 if (s.x - s.len > w) { s.x = -s.len - 90; s.y = Math.random() * h; }
-                                ctx.save();
-                                ctx.translate(s.x, s.y); ctx.rotate(s.tilt);
+                                ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.tilt);
                                 const g = ctx.createLinearGradient(-s.len, 0, 0, 0);
-                                g.addColorStop(0, 'rgba(255,255,255,0)');
-                                g.addColorStop(0.55, 'rgba(255,255,255,' + (s.alpha * streakAmt) + ')');
-                                g.addColorStop(1, 'rgba(255,255,255,0)');
-                                ctx.fillStyle = g;
-                                ctx.fillRect(-s.len, -s.thick * 0.5, s.len, s.thick);
-                                ctx.restore();
+                                g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, 'rgba(255,255,255,' + (s.alpha * streakAmt) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+                                ctx.fillStyle = g; ctx.fillRect(-s.len, -s.thick * 0.5, s.len, s.thick); ctx.restore();
                             }
                         }
-
                         const flakeFade = t > 1.3 ? Math.max(0, 1 - (t - 1.3) / 0.9) : 1;
                         for (let j = 0; j < flakes.length; j++) {
-                            const p = flakes[j];
-                            p.y += p.vy; p.x += p.vx; p.angle += p.spin;
+                            const p = flakes[j]; p.y += p.vy; p.x += p.vx; p.angle += p.spin;
                             if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-                            const a = p.alpha * flakeFade;
-                            if (a <= 0.01) continue;
-                            if (p.isSnow) drawSnow(p, a);
-                            else { ctx.globalAlpha = a; ctx.drawImage(bokeh, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
+                            const a = p.alpha * flakeFade; if (a <= 0.01) continue;
+                            if (p.isSnow) drawSnow(p, a); else { ctx.globalAlpha = a; ctx.drawImage(bokeh, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
                         }
                         ctx.globalAlpha = 1;
                     }
                     rafId = requestAnimationFrame(loop);
                 }
-
-                resize(); seed();
-                rafId = requestAnimationFrame(loop);
+                resize(); seed(); rafId = requestAnimationFrame(loop);
                 window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });
             })();
         })();
     </script>
 </body>
 </html>
+
