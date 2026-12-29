@@ -619,12 +619,12 @@
             position: fixed;
             left: 0;
             bottom: 0;
-            width: 120px;
-            height: 68px;
-            opacity: 0.02;
+            width: 1px;
+            height: 1px;
+            opacity: 0.001;
             pointer-events: none;
             overflow: hidden;
-            z-index: -1;
+            z-index: 0;
         }
 
         .bank-section { margin-top: 0; }
@@ -1908,7 +1908,7 @@
             let isSeeking = false, isPlaying = false, isMuted = false;
             let vol = Math.min(Math.max(Number(settings.volume), 0), 1);
             if (!Number.isFinite(vol)) vol = 1;
-            let ytPlayer = null, ytReady = false, pendingYt = null, ytTimer = null;
+            let ytPlayer = null, ytReady = false, pendingYt = null, ytTimer = null, ytBufferRetry = null;
             let lastDeleted = null;
 
             function saveTracks() { try { localStorage.setItem(PLAYLIST_KEY, JSON.stringify(tracks)); } catch (_) {} }
@@ -1969,7 +1969,13 @@
                 syncVolumeUI();
             }
 
-            function stopYtTimer() { if (ytTimer) { clearInterval(ytTimer); ytTimer = null; } }
+            function clearYtBufferRetry() {
+                if (ytBufferRetry) { clearTimeout(ytBufferRetry); ytBufferRetry = null; }
+            }
+            function stopYtTimer() {
+                if (ytTimer) { clearInterval(ytTimer); ytTimer = null; }
+                clearYtBufferRetry();
+            }
             function startYtTimer() {
                 stopYtTimer();
                 ytTimer = setInterval(function () {
@@ -1979,7 +1985,7 @@
                         const c = ytPlayer.getCurrentTime() || 0;
                         if (d > 0) updateSeek(c, d);
                     } catch (_) {}
-                }, 500);
+                }, 1000);
             }
 
             function stopAll() {
@@ -2098,8 +2104,8 @@
                     syncVolumeUI();
                     if (ytPlayer && ytReady) {
                         try {
+                            clearYtBufferRetry();
                             ytPlayer.loadVideoById({ videoId: t.videoId, startSeconds: 0 });
-                            setTimeout(function () { try { ytPlayer.playVideo(); } catch (_) {} }, 300);
                         } catch (_) { showToast('YouTube không phát được ở khung này'); }
                     } else {
                         pendingYt = t.videoId;
@@ -2263,15 +2269,23 @@
                             if (pendingYt) {
                                 const id = pendingYt; pendingYt = null;
                                 ytPlayer.loadVideoById({ videoId: id, startSeconds: 0 });
-                                setTimeout(function () { try { ytPlayer.playVideo(); } catch (_) {} }, 300);
                             }
                         },
                         onStateChange: function (e) {
                             const t = tracks[currentTrack];
                             if (!t || t.type !== 'yt') return;
                             if (e.data === YT.PlayerState.PLAYING) {
+                                clearYtBufferRetry();
                                 isPlaying = true; syncIcons(); renderPlaylist(); startYtTimer();
+                            } else if (e.data === YT.PlayerState.BUFFERING) {
+                                clearYtBufferRetry();
+                                ytBufferRetry = setTimeout(function () {
+                                    if (tracks[currentTrack] && tracks[currentTrack].type === 'yt' && ytPlayer && ytReady) {
+                                        try { ytPlayer.playVideo(); } catch (_) {}
+                                    }
+                                }, 4500);
                             } else if (e.data === YT.PlayerState.PAUSED) {
+                                clearYtBufferRetry();
                                 isPlaying = false; syncIcons(); renderPlaylist(); stopYtTimer();
                             } else if (e.data === YT.PlayerState.ENDED) {
                                 stopYtTimer(); isPlaying = false;
@@ -2516,4 +2530,3 @@
     </script>
 </body>
 </html>
-
