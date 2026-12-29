@@ -2359,7 +2359,159 @@
                 window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });
             })();
 
-            (async function(){const b=document.querySelector('.settings-unlocked-body');if(b&&!document.getElementById('cfgExportRow')){const r=document.createElement('div');r.id='cfgExportRow';r.className='cover-ctrl-row';r.innerHTML='<button class="cover-action-btn" id="copyCfgBtn" type="button" data-allow-copy="1"><i class="ri-clipboard-line"></i> Copy config.json</button><button class="cover-action-btn" id="dlCfgBtn" type="button"><i class="ri-download-2-line"></i> Tải config.json</button>';b.prepend(r)}const snap=()=>({theme:settings.theme,bg:settings.bg,trackIndex:currentTrack,repeatOne:!!settings.repeatOne,cover:Object.assign({},defaultCoverCfg,settings.cover,(settings.cover?.src||'').startsWith('data:')?{src:DEFAULT_COVER_URL}:{}),tracks:tracks.filter(t=>!(t.type==='audio'&&String(t.src||'').startsWith('blob:')))});try{const res=await fetch('./config.json',{cache:'no-store'});if(res.ok){const cfg=await res.json();if(!localStorage.getItem(STORAGE_KEY)){settings=Object.assign({},settings,cfg,{cover:Object.assign({},defaultCoverCfg,cfg.cover)});applyTheme();document.getElementById('coverResetBtn')?.click()}if(!localStorage.getItem(PLAYLIST_KEY)&&Array.isArray(cfg.tracks)){tracks=cfg.tracks;currentTrack=tracks.length?0:-1;renderPlaylist();applyTrackHeader(tracks[0]||null);syncIcons()}}}catch(_){}document.getElementById('copyCfgBtn')?.addEventListener('click',()=>isUnlocked&&copyText(JSON.stringify(snap(),null,2),'config.json'));document.getElementById('dlCfgBtn')?.addEventListener('click',()=>{if(!isUnlocked)return;const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([JSON.stringify(snap(),null,2)],{type:'application/json'})),download:'config.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('Đã tải config.json')})})();
+            (async function () {
+                const b = document.querySelector('.settings-unlocked-body');
+                if (b && !document.getElementById('cfgExportRow')) {
+                    const r = document.createElement('div');
+                    r.id = 'cfgExportRow';
+                    r.className = 'cover-ctrl-row';
+                    r.innerHTML =
+                        '<button class="cover-action-btn" id="copyCfgBtn" type="button" data-allow-copy="1"><i class="ri-clipboard-line"></i> Copy config.json</button>' +
+                        '<button class="cover-action-btn" id="dlCfgBtn" type="button"><i class="ri-download-2-line"></i> Tải config.json</button>';
+                    b.prepend(r);
+                }
+
+                const syncCoverUi = () => {
+                    const c = settings.cover || defaultCoverCfg;
+                    const banner = document.getElementById('coverBanner');
+                    const img = document.getElementById('coverBannerImg');
+                    const u = document.getElementById('coverUrlInput');
+                    if (img && c.src) img.src = c.src;
+                    if (banner) {
+                        banner.style.setProperty('--cover-x', c.x + '%');
+                        banner.style.setProperty('--cover-y', c.y + '%');
+                        banner.style.setProperty('--cover-scale', String(c.scale));
+                        banner.style.setProperty('--cover-bright', String(c.bright));
+                        banner.style.setProperty('--cover-contrast', String(c.contrast));
+                        banner.style.setProperty('--cover-gray', String(c.gray));
+                    }
+                    if (u && document.activeElement !== u) {
+                        u.value = (c.src && !String(c.src).startsWith('data:')) ? c.src : '';
+                    }
+                    const map = [
+                        ['coverXRange', 'coverXVal', c.x + '%'],
+                        ['coverYRange', 'coverYVal', c.y + '%'],
+                        ['coverScaleRange', 'coverScaleVal', Number(c.scale).toFixed(2) + 'x'],
+                        ['coverBrightRange', 'coverBrightVal', Math.round(c.bright * 100) + '%'],
+                        ['coverContrastRange', 'coverContrastVal', Math.round(c.contrast * 100) + '%'],
+                        ['coverGrayRange', 'coverGrayVal', Math.round(c.gray * 100) + '%']
+                    ];
+                    const vals = [c.x, c.y, Math.round(c.scale * 100), Math.round(c.bright * 100), Math.round(c.contrast * 100), Math.round(c.gray * 100)];
+                    map.forEach(([id, vid, txt], i) => {
+                        const el = document.getElementById(id);
+                        const vl = document.getElementById(vid);
+                        if (el) el.value = String(vals[i]);
+                        if (vl) vl.textContent = txt;
+                    });
+                };
+
+                const renderBanks = () => {
+                    const list = document.getElementById('bankList');
+                    if (!list || !Array.isArray(banks)) return;
+                    list.innerHTML = '';
+                    banks.forEach((bk) => {
+                        const qr = 'https://img.vietqr.io/image/' + bk.bankBin + '-' + bk.stk + '-compact2.png?' + new URLSearchParams({ accountName: bk.owner, addInfo: bk.content }).toString();
+                        const card = document.createElement('div');
+                        card.className = 'bank-card';
+                        card.innerHTML =
+                            '<div class="bank-top"><span class="bank-badge" style="background:' + bk.badgeColor + '">' + bk.badge + '</span><div class="bank-actions"><button class="pill-btn btn-qr" type="button">QR</button><button class="pill-btn btn-stk" type="button" data-allow-copy="1">Copy STK</button></div></div>' +
+                            '<div class="bank-body"><div class="bank-info"><div class="stk-line">STK: ' + bk.stk + '</div><div class="bank-sub-line">Tên TK: <strong>' + bk.owner + '</strong></div><div class="bank-sub-line">Nội dung: <strong>' + bk.content + '</strong></div></div><div class="qr-box"><img src="' + qr + '" alt="QR" referrerpolicy="no-referrer"></div></div>';
+                        const openQr = () => {
+                            document.getElementById('qrModalTitle').textContent = bk.badge;
+                            document.getElementById('qrModalImg').src = qr;
+                            document.getElementById('qrModalStk').textContent = 'STK: ' + bk.stk;
+                            document.getElementById('qrModalSub').textContent = 'Chủ TK: ' + bk.owner;
+                            document.getElementById('qrModal').classList.add('open');
+                        };
+                        card.querySelector('.btn-qr')?.addEventListener('click', openQr);
+                        card.querySelector('.qr-box')?.addEventListener('click', openQr);
+                        card.querySelector('.btn-stk')?.addEventListener('click', () => copyText(bk.stk, 'STK'));
+                        list.appendChild(card);
+                    });
+                };
+
+                const snap = () => {
+                    const nameEl = document.querySelector('.name-row span:first-child');
+                    const statusHandle = document.querySelector('.status-247-handle');
+                    const statusSub = document.querySelector('.status-247-sub');
+                    const statusLink = document.getElementById('status247Card');
+                    return {
+                        meta: {
+                            theme: settings.theme,
+                            bg: settings.bg,
+                            volume: vol,
+                            trackIndex: currentTrack,
+                            repeatOne: !!settings.repeatOne,
+                            name: nameEl?.textContent?.trim() || '',
+                            statusHandle: statusHandle?.textContent?.trim() || '',
+                            statusSub: statusSub?.textContent?.trim() || '',
+                            statusHref: statusLink?.getAttribute('href') || ''
+                        },
+                        cover: Object.assign({}, defaultCoverCfg, settings.cover, (settings.cover?.src || '').startsWith('data:') ? { src: DEFAULT_COVER_URL } : {}),
+                        banks: banks,
+                        tracks: tracks.filter((t) => !(t.type === 'audio' && String(t.src || '').startsWith('blob:')))
+                    };
+                };
+
+                try {
+                    const res = await fetch('./config.json?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        const cfg = await res.json();
+                        const m = cfg?.meta || cfg;
+                        if (m && typeof m === 'object') {
+                            settings = Object.assign({}, settings, {
+                                theme: m.theme || settings.theme,
+                                bg: m.bg || settings.bg,
+                                repeatOne: !!m.repeatOne,
+                                trackIndex: Number(m.trackIndex) || 0,
+                                volume: typeof m.volume === 'number' ? m.volume : settings.volume,
+                                cover: Object.assign({}, defaultCoverCfg, cfg.cover)
+                            });
+                            if (typeof m.volume === 'number') {
+                                vol = Math.min(Math.max(m.volume, 0), 1);
+                                isMuted = vol === 0;
+                            }
+                            saveSettings();
+                            applyTheme();
+                            syncCoverUi();
+                            const nameEl = document.querySelector('.name-row span:first-child');
+                            const statusHandle = document.querySelector('.status-247-handle');
+                            const statusSub = document.querySelector('.status-247-sub');
+                            const statusLink = document.getElementById('status247Card');
+                            if (nameEl && m.name) nameEl.textContent = m.name;
+                            if (statusHandle && m.statusHandle) statusHandle.textContent = m.statusHandle;
+                            if (statusSub && m.statusSub) statusSub.textContent = m.statusSub;
+                            if (statusLink && m.statusHref) statusLink.setAttribute('href', m.statusHref);
+                        }
+                        if (Array.isArray(cfg?.banks) && cfg.banks.length) {
+                            banks.splice(0, banks.length, ...cfg.banks);
+                            renderBanks();
+                        }
+                        if (Array.isArray(cfg?.tracks)) {
+                            tracks = cfg.tracks.slice();
+                            saveTracks();
+                            currentTrack = tracks.length ? Math.min(Math.max(Number(m?.trackIndex) || 0, 0), tracks.length - 1) : -1;
+                            renderPlaylist();
+                            applyTrackHeader(currentTrack >= 0 ? tracks[currentTrack] : null);
+                            syncIcons();
+                        }
+                    }
+                } catch (_) {}
+
+                document.getElementById('copyCfgBtn')?.addEventListener('click', () => isUnlocked && copyText(JSON.stringify(snap(), null, 2), 'config.json'));
+                document.getElementById('dlCfgBtn')?.addEventListener('click', () => {
+                    if (!isUnlocked) return;
+                    const a = Object.assign(document.createElement('a'), {
+                        href: URL.createObjectURL(new Blob([JSON.stringify(snap(), null, 2)], { type: 'application/json' })),
+                        download: 'config.json'
+                    });
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+                    showToast('Đã tải config.json');
+                });
+            })();
         })();
     </script>
 </body>
